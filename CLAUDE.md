@@ -7,8 +7,18 @@ with a second, **Romanian practice section** (Román) for a Hungarian-speaking c
 Romanian school workbook. The two sections are switched by notebook tabs at the top of each home page.
 The whole app is **one self-contained file: `index.html`** (HTML + CSS + JS, ~3600 lines).
 
-There is **no build step, no package manager, no dependencies, no test suite, and no git repo**.
+There is **no build step, no package manager, no dependencies, and no test suite**.
 Do not introduce any of those unless explicitly asked.
+
+## Deployment
+
+GitHub Pages, the same way as the sibling `exam_learning` app: repo
+`dezsovarga/nyelvtanulo`, Pages serves the `main` branch root as-is, live at
+https://dezsovarga.github.io/nyelvtanulo/. To publish a change: commit and `git push`;
+Pages rebuilds in about a minute. Only `index.html`, `CLAUDE.md` and `.gitignore` are in the
+repo: the source photos (`images/`, `images_ro/`) are git-ignored on purpose (copyrighted book
+pages, school worksheets) and must never be committed. Progress lives in each browser's
+`localStorage`, so the hosted copy and a local `file://` copy keep separate progress.
 
 ## Running it
 
