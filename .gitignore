@@ -1,0 +1,7 @@
+.DS_Store
+.claude/
+# source photos (school worksheets, workbook pages): kept locally, never published
+images/
+images_ro/
+*.jpg
+*.jpeg

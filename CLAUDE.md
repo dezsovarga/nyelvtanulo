@@ -1,0 +1,342 @@
+# CLAUDE.md
+
+## What this is
+
+A German→Hungarian vocabulary learning game for kids — a Duolingo-style single-page web app —
+with a second, **Romanian practice section** (Román) for a Hungarian-speaking child doing a
+Romanian school workbook. The two sections are switched by notebook tabs at the top of each home page.
+The whole app is **one self-contained file: `index.html`** (HTML + CSS + JS, ~3600 lines).
+
+There is **no build step, no package manager, no dependencies, no test suite, and no git repo**.
+Do not introduce any of those unless explicitly asked.
+
+## Running it
+
+```
+open index.html
+```
+
+That's the entire workflow. Edit the file, reload the browser. Verification is manual — click
+through the affected game mode in the browser.
+
+## Files
+
+| Path | Role |
+|---|---|
+| `index.html` | The entire application |
+| `WhatsApp Image 2026-05-10 at *.jpeg` | Photos of the school worksheets the vocabulary was transcribed from — source material, not used at runtime |
+| `images_ro/*.jpg`, `images_ro/scenarios/*.jpg` | Pages of the child's Romanian workbook (grade 2, units 1–2). The Romanian exercise types and content are modelled on them, not copied — source material, not used at runtime |
+| `.claude/settings.local.json` | Permissions (allows `open *`) |
+
+The vocabulary in `WORDS` comes from those worksheet photos (e.g. the `tiere` list matches the
+"Tiere" sheet 1:1, in order). If asked to add words from a new photo, read the image and
+transcribe it into a new `WORDS` category the same way.
+
+## Architecture
+
+`index.html` has three parts, in order:
+
+1. **`<style>`** — all CSS, section-commented (`/* MATCHING */`, `/* SETTINGS */`, …).
+   See **Design system** below. Use the `:root` variables, never raw hex.
+2. **`<body>`** — the home screen is `.sheet-head` (title + stats) → `.daily` (word of the day)
+   → `.sheet-cols` (topics | play), then four more static screens, each `<div class="screen" id="...">`:
+   `homeScreen`, `leaderboardScreen`, `lessonScreen`, `resultsScreen`, `speedResultsScreen`.
+   Only one carries `.active` at a time; `showScreen(id)` swaps it. Plus a global toast
+   (`#toast`) and streak badge (`#streak`).
+3. **`<script>`** — data, state, the timed-round engine, and one render function per game mode.
+
+### Settings panels
+
+The home screen's two toggles (`Gyorskör mód`, `Szó mutatása`) share the `.setting-*` classes.
+Each panel sets its own `--accent` custom property (orange by default, `.blue` for the listen
+panel) and the switch, border and duration buttons all read that variable — add a third setting
+by copying the markup and giving it an accent class, not by duplicating the CSS.
+`renderTimedPanel()` paints both from state on every `renderHome()`.
+
+### State
+
+```js
+state            // points, wordsLearned (Set), bestStreak, currentStreak, current lesson progress
+matchState       // matching game
+memoryState      // memory game
+timed            // Gyorskör mód: on/seconds preference + the live clock
+showListenWord   // Hallgasd meg!: show the German word while it is spoken
+```
+
+Persistence is `localStorage` only, two keys:
+
+- `germanHunState` — `{ totalPoints, wordsLearned[], bestStreak }` via `loadState()` / `saveState()`.
+  Note `wordsLearned` is a `Set` in memory but serialized as an array. Also persists the player's
+  `timedOn` / `timedSeconds` / `showListenWord` preferences.
+- `germanHunScores` — ONE flat list of timed results, each `{mode, seconds, name, score, correct,
+  wrong, date}`. A "ranking list" is a filtered *view*, not its own storage: `boardFor(mode,
+  seconds)` filters and sorts, `addScore()` trims each `(mode, seconds)` bucket to 10. Duration is
+  part of a score's identity — ranking a 30s run against a 120s run would rank the clock, not the
+  player — so adding a value to `DURATIONS` creates new boards with no migration needed.
+- `germanHunRomanian` — the Romanian section's own progress; see **Romanian section** below.
+  `germanHunState` also persists `section`, the language tab that was open last.
+- `germanHunLeaderboard` — the retired pre-`MODES` key. `migrateOldLeaderboard()` folds it into
+  `germanHunScores` as `quiz`/60s on first load, then deletes it. Don't reintroduce this key.
+
+Both loads are wrapped in `try/catch` returning a default — keep that, corrupted storage must not
+break the app for a kid.
+
+### Game modes
+
+Five modes, declared in `MODES` (name, emoji, words-per-round):
+
+| Mode | Render fn | Board size |
+|---|---|---|
+| `match` (Párosítás) | `renderMatch()` | 8 |
+| `quiz` (Kvíz) | `renderQuiz()` | 10 |
+| `memory` (Memória) | `renderMemory()` | 6 |
+| `write` (Írás) | `renderWrite()` | 10 |
+| `listen` (Hallgasd meg!) | `renderListen()` | 10 |
+
+Hallgasd meg can run two ways, switched by the **Szó mutatása** toggle (`showListenWord`,
+default on): with the word shown (`#listenWord` beside the speaker) it is an audio+spelling
+pairing — hear and read the same word at once; with it off it is a pure listening test and the
+word is never rendered. Both are intentional, so don't "fix" either one; change the default only
+if asked.
+
+Írás can be answered by **typing or speaking**, switched by the **Válasz kimondása** toggle
+(`writeByVoice`, default off; the toggle disables itself when `SpeechRec` is missing). Voice mode
+keeps the same `#writeInput` — it just becomes read-only and the recogniser fills it, so
+`checkWrite()` scores a spoken answer through exactly the same path as a typed one.
+
+- Recognition language follows the answer (`data-lang` → `de-DE` / `hu-HU`), and all of
+  `maxAlternatives` are searched for a match before falling back to the engine's first guess.
+- **Spoken answers are article-forgiving** (`spokenMatches()`): recognisers routinely drop or
+  merge a short `der`/`die`/`das` or `a`/`az`, so "Affe" is accepted for "der Affe". Typed
+  answers stay strict — don't loosen those.
+- **Every failure path returns the keyboard.** `voiceFallback()` unlocks the input, relabels the
+  mic button to Ellenőrzés, rewrites the hint, and explains what happened, for no permission, no
+  speech, an engine error, or no `SpeechRec` at all. A child must never be stuck with a dead mic.
+- `abortVoice()` runs on re-render, on Segítség and on `goHome()`, so a live recogniser never
+  outlives its question.
+
+Note that microphone permission is generally **not granted to `file://` pages**, so voice input
+usually needs the app served over http (`python3 -m http.server`). The fallback covers it, but
+that is why the toggle is off by default.
+
+Írás has a second button, **Segítség** (`showWriteHelp()`): it reveals the answer and scores the
+word as a miss, so a learner who is stuck still sees the word instead of guessing blindly. It
+shares the wrong-answer path (`markWrong()`, no points, streak reset) but pauses 2500ms rather
+than 1500ms, because the point is to read a word you did not know. `writeAnswered()` guards both
+buttons so a stray Enter during the reveal cannot score the same word twice.
+
+`startLesson(mode)` is the single entry point for all of them, timed or not. Untimed, a mode
+advances with `state.lessonStep++` → `updateProgress()` → re-render, and calls `showResults()`
+once `lessonStep >= lessonWords.length`.
+
+### Gyorskör mód (timed rounds)
+
+The `timed` object (`{on, seconds, timeLeft, running, hidden}`) turns ANY mode into a clocked
+round. This replaced the old standalone `speed` mode, whose `speedState` and duplicated
+quiz/leaderboard code are gone. When `timed.on`:
+
+- `startTimedRound()` runs the 3-2-1 `showCountdown()`, then `startTimer()` + `renderCurrentMode()`
+- the header clock (`#lessonTimer`) shows the countdown, and `updateProgress()` repurposes the
+  progress bar as a draining timer bar instead of a step counter
+- the round never self-terminates: question modes (quiz/write/listen) call `refillIfNeeded()` to
+  reshuffle the pool, board modes (match/memory) call `finishBoard()` to deal a fresh board
+- `endTimedRound()` → `showTimedResults()` → name prompt + that board's ranking
+
+All modes share `markCorrect()`'s scoring, so timed scores are comparable within a mode. Any new
+mode must honour `timed.running` in its "round over" branch, or it will end early against the clock.
+
+### Scoring
+
+- Every mode, timed or not: `markCorrect()` awards `10 + min(currentStreak * 2, 20)` and saves
+  state. One formula everywhere is what makes a mode's ranking list meaningful — don't give a
+  mode its own scoring.
+- `markWrong()` resets `currentStreak` to 0. `bestStreak` only ever grows.
+
+## Romanian section (Román)
+
+Everything lives in one script block headed `ROMÂNĂ`, just before `// INIT`, plus the static
+`roHomeScreen`. It reuses the lesson screen, `markCorrect()` / `markWrong()` (same scoring formula),
+toasts, `matchClick()` and the results screen; it never touches `MODES`, the timed rounds or the
+leaderboards (Romanian rounds are always untimed: they are for learning, with explanations).
+
+- **`section`** (`'de'` | `'ro'`, persisted in `germanHunState`) decides which home `goHome()`
+  opens, and `stats()` returns `state` or `ro`, so points / learned words / best streak are kept
+  per section. `switchSection()` is the tab handler.
+- **Storage**: `germanHunRomanian` = `{ totalPoints, wordsLearned[], bestStreak, levels, miss,
+  readDone, only, tests }` via `loadRo()` / `saveRo()` (called from `loadState()` / `saveState()`).
+  `levels[mode]` is 1–3; `miss[word]` counts mistakes; `readDone[textId]` counts reads.
+- **Content** (data only, add freely):
+  - `RO_WORDS`: topics; each word is `[syllables, hungarian, emojiPicture]`, e.g.
+    `["ca-să", "ház", "\u{1F3E0}"]`. The hyphenated syllables are the single source: the plain
+    word, the syllable game and speech derive from them, so **syllabify correctly** (school rules:
+    `ia`, `ie`, `ea`, `oa`, `iu` stay in one syllable; a final short `i` is not its own syllable:
+    `luni`, `o-che-lari`). Same uniqueness rule as `WORDS`: no shared Hungarian meanings, and
+    keep pictures unique too. The `exercitii` topic teaches the workbook's instruction verbs.
+  - `RO_FILL` (gap fill, with a Hungarian `why`), `RO_ORDER` (sentence building), `RO_DIALOG`
+    (question/answer pairs), `RO_TEXTS` (reading texts with true/false and multiple-choice
+    questions; `o[0]` is the right option). Each item has `lvl` 1–3 and an optional topic `t`.
+  - `RO_SPOTS` / `RO_CONFUSE` / `RO_TIPS`: the letters drilled by Hiányzó betű, the
+    Hungarian-speaker mistakes used as wrong options, and the explanation for each.
+- **Exercise types** are `RO_MODES` entries: `build(level)` returns the round's items,
+  `render()` draws `state.lessonWords[state.lessonStep]`. Choice questions set `roRound.q` and
+  use `roChoiceHtml()` / `roChoose()`; tile exercises use `roDrawTiles()` / `roTileTap()`.
+  A new type is one entry plus a render function.
+- **Teaching loop**: every task shows its Romanian workbook-style instruction above a
+  Hungarian one (`roTask()`). A wrong answer goes through `roWrong()`: it shows an explanation,
+  waits for **Értem, tovább**, and re-asks the item once at the end of the round. `pickWords()`
+  puts missed and unlearned words first; the **Hibáim** topic appears when there are misses.
+  `roFinishRound()` raises a mode's level after a round of 80% or better, and lowers it below 40%.
+- **Csak románul** (`ro.only`, toggle on the Romanian home, default off, persisted in
+  `germanHunRomanian`): exercise screens drop every Hungarian helper (task line, translations,
+  the Magyarul button) and use Romanian explanations and buttons via `tr(hu, ro)`. So every
+  explanation needs both languages: `why` / `wr` on `RO_FILL` and reading questions, and
+  `RO_TIPS` / `RO_TIPS_RO`. Hungarian stays only where it *is* the exercise (Írás prompt,
+  Párosítás column, Hallgasd meg! options); Mondatépítés then hides its Hungarian prompt, so
+  give an `alt` for every other valid word order.
+- **Book lessons** (`images_ro/scenarios/`): a lesson is an `RO_WORDS` topic with `lesson:
+  "<photo path>"`, currently `talalkozas` (Találkozáskor / La întâlnire, `talalkozaskor.jpg`) and `culcare`
+  (Lefekvés / Vremea culcării, `lefekves.jpg`). Lessons are listed under **Leckék a könyvből** instead of the topic grid, and `roLesson()` makes the selection strict:
+  `pickItems()` and `roPickText()` use only items tagged `t: "<key>"` (lower levels first, the
+  rest when too few), dialogue distractors come from the lesson (and goodbye-type dialogues share `k: "bye"`), and the Dolgozat becomes that
+  lesson's test (its scores carry `lesson`, so it has its own best score). `uses: [ro…]`
+  borrows words another topic already has (same object, so no duplicate word and shared
+  progress; `getRoAll()` de-duplicates), and `phrases` fills the word list shown in
+  `renderRoLessonNote()`. To add a lesson: a topic with `lesson`, its words and phrases, and
+  `t`-tagged `RO_FILL` / `RO_ORDER` / `RO_DIALOG` / `RO_TEXTS` items, enough of each kind for
+  every exercise type at level 1.
+- **Dialogue meaning groups**: `RO_DIALOG` items that ask the same thing (`Cum te numești?` /
+  `Cum te cheamă?`) share a `k`, and are never offered as each other's wrong options.
+- **Dolgozat (test)**: `startRoTest()` takes one exercise of every `RO_MODES` type (`roTestPick()`:
+  one random item, or the whole board for `board` modes, falling back to all words if the topic
+  is too small) and splits exactly 100 points over them (`roTestPoints()`). The exercises are the
+  practice renderers themselves, run with `roRound.test = true`: the shared answer paths
+  (`roChoose`, `roCheckTiles`, `roCheckWrite`, and `roCheckPairs` for the neutral numbered pairing
+  that replaces `matchClick` in a test) then call `roTestAnswer({frac, given, right, explain})`
+  instead of giving feedback, so nothing turns green or red during a test. Tiles wait for a
+  **Kész, beadom** button instead of auto-checking, Segítség and Magyarul are hidden, and every
+  exercise can be skipped. `roTestGrade()` is the only place points are added up
+  (`round(frac * pts)`, capped per exercise and at 100). Partial credit: matching per right pair,
+  Írás half for a right word missing its ă â î ș ț. Results (`roTestScreen`) show the score, a
+  per-exercise breakdown and a Hungarian mistake review (explanations built through `roHu()`);
+  missed words go to Hibáim, and scores are kept in `ro.tests` (last 20). **A new exercise type
+  joins the test automatically** if its renderer sets `roRound.ask` (the question shown in the
+  review) and its answer path calls `roTestAnswer()` when `roRound.test` is set.
+- Typed Romanian is accent-forgiving (`normalizeStr()` folds ă â î ș ț and the cedilla ş ţ),
+  but a missing diacritic is still pointed out, and on-screen ă â î ș ț keys are provided.
+- Speech: `speakRomanian()` (`ro-RO`) shares `speakText()` / `getVoice(lang)` with `speakGerman()`.
+  macOS ships a Romanian voice (Ioana); check one is installed before debugging silence
+  (System Settings › Accessibility › Read & Speak, called Spoken Content on older macOS).
+  `getVoice()` prefers Enhanced/Premium voices. If no `ro` voice exists, `speakText()` refuses
+  to speak Romanian (toast) rather than let the browser read it with its default English voice,
+  and `renderRoVoiceHint()` on the Romanian home shows the voice in use, or install steps.
+
+## Design system — "Füzet"
+
+The app is styled as a page of a Hungarian squared exercise book (`kockás füzet`), the same
+object the vocabulary was photographed from. **Dark mode is the same notebook after dark: a
+classroom blackboard** — slate ground, chalk-drawn ruling, pastel chalk instead of coloured
+pencil. Both themes are one design, not two; neither is the dark Duolingo look it started as.
+
+**Every colour in component CSS is a token — there are zero literal hex values below `:root`.**
+That is what makes the theme a pure token swap, so keep it that way: a new component reads
+`var(--…)`, and a genuinely new colour gets a token in *all three* palette blocks.
+
+Themes live in three blocks that must stay in sync:
+1. `:root` — the light palette.
+2. `@media (prefers-color-scheme: dark) :root:not([data-theme="light"])` — dark, for the first
+   paint before JS runs (without it a dark-preferring machine flashes white).
+3. `:root[data-theme="dark"]` — dark, for an explicit choice from the 🌙/☀️ button.
+
+Blocks 2 and 3 are identical by design. `theme` (`null` = follow the system) persists in
+`germanHunState`; `applyTheme()` stamps `data-theme` on `<html>`, and a `matchMedia` listener
+re-applies on system change *only while the player has not chosen*.
+
+- **Paper and ruling.** `body` carries a real 24px CSS grid (`--u`), and layout spacing snaps to
+  that unit. `--paper`, `--paper-warm`, `--rule`, `--rule-soft` are the sheet; `--ink` /
+  `--ink-soft` are pen navy.
+- **Coloured pencils (chalk in dark), semantic.** `--blue` (interactive), `--green` (correct),
+  `--red` (wrong), `--yellow` (points), `--violet`, `--orange`, `--pink`. `--correct` /
+  `--wrong` / `--gold` alias these, so JS that adds `.correct` / `.wrong` needs no colour
+  knowledge. Fills pair with `--on-accent` for legible text on top, tinted states use
+  `--tint-*`, and raised surfaces use `--surface` — never `#fff`.
+- **Type.** `--display` (Arial Rounded MT Bold → Trebuchet MS) for headings, prompts, numbers and
+  the words themselves; `--body` (Trebuchet MS) for UI text. Two families, clearly distinct roles.
+- **Three component vocabularies — keep them distinct.** Topics are dashed cut-out boxes that go
+  solid-and-tinted when *circled* (`.cat-btn.selected`); modes are paper tabs with a coloured
+  left spine (`.mode-btn`); settings are quiet ruled boxes. Flattening these into one rounded
+  card style is what the design is avoiding.
+- **One bold thing.** The word of the day (`.daily`) is the hero on home; inside an exercise the
+  prompt word is. Everything else stays quiet. The write input is a writing line, not a box.
+- **Motion** is limited to answer feedback (star burst, shake) and respects
+  `prefers-reduced-motion`.
+
+Avoid the generated-page tells this design was checked against: ALL-CAPS eyebrow labels, meta
+strings joined with middle dots (say "Kvíz, 60 másodperc", not "Kvíz • 60s"), identical cards
+with one shadow everywhere, and `→` glued to button text.
+
+## Conventions — follow these exactly
+
+**Both languages are spelled correctly, with full accents.** Hungarian carries á é í ó ö ő ú ü ű
+(`"Tanulj németül!"`, `"Párosítás"`, `"a ló"`, `"hétfő"`) and German keeps its umlauts and ß
+(`"März"`, `"der Bär"`, `"die Gießkanne"`). Written literally as UTF-8 in the source — not as HTML
+entities or `\u` escapes. The file is UTF-8 and declares `<meta charset="UTF-8">`; keep it that way.
+(Earlier revisions used accent-free ASCII Hungarian; that is no longer the convention.)
+
+**Emoji are escaped, never literal.** In JS: `'\u{1F31F}'`. In HTML: `&#x1F600;`. Keep this —
+mixing in raw emoji breaks the file's consistency.
+
+**Answer checking is accent-insensitive** via `normalizeStr()`, which folds `ä ö ü ß`,
+`á é í ó ő ú ű` and Romanian `ă â î ș ț` (plus cedilla `ş ţ`) down to ASCII on both sides. A child typing `marz` for `März`, or `a lo` for
+`a ló`, is still correct — so displaying accents costs nothing in write mode. If you add a
+language feature that compares text, route it through `normalizeStr()`, and if you introduce a
+character it does not fold, add it there too.
+
+**Rendering style**: mode renderers build markup as a template literal and assign to
+`lessonArea.innerHTML`, wiring interaction through inline `onclick="..."` attributes. This is the
+house style — match it rather than introducing event delegation or a framework. When interpolating
+a word into an inline handler, escape quotes the way the existing code does:
+`o.de.replace(/'/g, "\\'")`.
+
+**Feedback on every answer**: correct → green class + `showToast(..., 'correct')` + `spawnStars(x, y)`;
+wrong → red class, reveal the right answer, `showToast(..., 'wrong')`. Keep new interactions
+consistent with this, and keep the ~600–1500ms delay before advancing so the kid can read it.
+
+## Adding vocabulary
+
+`WORDS` is the single source of truth. A category is:
+
+```js
+kulcs: {
+  name: "Magyar nev", emoji: "\u{1F600}", words: [
+    { de: "der Hund", hu: "a kutya" },
+  ]
+},
+```
+
+Add the key and it appears automatically — `renderHome()` builds the category grid from
+`Object.entries(WORDS)`, and the "Összes szó" button aggregates everything via `getAllWords()`.
+`renderDaily()` also picks the home page's word of the day from the same pool, keyed on the day
+number so it is stable for 24 hours. Nothing else needs touching.
+
+German nouns carry their article (`der`/`die`/`das`) and the Hungarian side carries `a`/`az` to
+match; verbs and phrases are bare (`tanzen` / `táncolni`). Never let two different German words
+share one Hungarian translation — a 4-choice question can then have two right answers but score
+only one (why `die Mauer` is `a kőfal`, and the two rabbits are `a házinyúl` / `a mezei nyúl`). Memory and quiz modes need at least
+4 words in the selected category to build distractors.
+
+## Text-to-speech (listen mode)
+
+`speakGerman()` uses the Web Speech API with `lang: 'de-DE'`, `rate: 0.85`, through the shared
+`speakText(text, btn, lang)`. `getVoice(lang)` caches one voice per language, preferring a local
+one, and the cache is cleared on `onvoiceschanged`. While an utterance
+plays it adds `.speaking` to the speaker button AND to `#listenWord` when that element shows the
+same text, clearing both on `onend` *and* `onerror` — without the error branch a machine with no
+German voice would leave the word lit forever. Availability
+varies by browser/OS — if listen mode seems broken, check the machine actually has a German voice
+installed before changing code.
+
+## Audience
+
+The user is a Hungarian speaker building this for a child learning German. Keep the UI simple,
+encouraging, and forgiving — no punishing mechanics, no dead ends, always a way back to
+`goHome()`.
