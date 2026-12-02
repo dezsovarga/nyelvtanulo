@@ -2,7 +2,7 @@
 
 ## What this is
 
-A German→Hungarian vocabulary learning game for kids — a Duolingo-style single-page web app —
+**Nyelvtanuló füzet**: a German→Hungarian vocabulary learning game for kids — a Duolingo-style single-page web app —
 with a second, **Romanian practice section** (Román) for a Hungarian-speaking child doing a
 Romanian school workbook. The two sections are switched by notebook tabs at the top of each home page.
 The whole app is **one self-contained file: `index.html`** (HTML + CSS + JS, ~3600 lines).
