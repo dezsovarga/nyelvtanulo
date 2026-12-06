@@ -970,6 +970,38 @@ button { font-family: var(--body); }
 .ro-themes { margin-top: var(--u); }
 .ro-themes summary { cursor: pointer; font-family: var(--display); font-size: 1.05rem; color: var(--ink); padding-bottom: 6px; border-bottom: 1px dashed var(--ink-soft); margin-bottom: 14px; }
 
+/* Szótagolás: the word with tappable gaps; Melyik szó hova?: sentences with gaps and one word list */
+.ro-split { display: flex; justify-content: center; align-items: stretch; font-family: var(--display); font-size: clamp(1.4rem, 5.5vw, 2.4rem); margin-bottom: var(--u); }
+.ro-split .ch { padding: 4px 0; }
+.ro-gap {
+  font: inherit; color: var(--blue); background: none; border: none; border-bottom: 3px dotted var(--rule);
+  min-width: 16px; padding: 0 2px; cursor: pointer; margin: 0 1px;
+}
+.ro-gap:hover { border-bottom-color: var(--blue); }
+.ro-gap.on { border-bottom-color: var(--blue); }
+.ro-gap.right { color: var(--green-dark); border-bottom-color: var(--green); }
+.ro-gap.wrong { color: var(--red); border-bottom-color: var(--red); }
+.ro-gap.missed { color: var(--orange); border-bottom: 3px solid var(--orange); }
+.ro-split.wrong { animation: shake .4s; }
+.ro-split.picked .ro-gap.on { color: var(--blue); }
+.ro-bank { text-align: left; max-width: 640px; margin: 0 auto var(--u); }
+.ro-bank-s { font-family: var(--display); font-size: clamp(1.05rem, 3.4vw, 1.35rem); line-height: 1.8; margin-bottom: 10px; }
+.ro-bank-s .ro-sub { font-family: var(--body); font-size: .85rem; line-height: 1.3; }
+.ro-slot {
+  font: inherit; color: var(--blue); background: none; border: none; border-bottom: 3px solid var(--blue);
+  min-width: 4.5em; padding: 0 6px; cursor: pointer;
+}
+.ro-slot.sel { background: var(--tint-blue); border-radius: 6px 6px 0 0; }
+.ro-slot.filled { color: var(--ink); }
+.ro-slot.correct { color: var(--green-dark); border-bottom-color: var(--green); background: var(--tint-green); }
+.ro-slot.wrong { color: var(--red); border-bottom-color: var(--red); background: var(--tint-red); }
+/* the school's marks, Foarte bine / Bine / Suficient / Insuficient */
+.ro-calif { font-family: var(--display); font-weight: bold; border: 2px solid currentColor; border-radius: 6px; padding: 0 6px; margin-left: 6px; }
+.ro-calif.fb { color: var(--green); }
+.ro-calif.b { color: var(--blue); }
+.ro-calif.s { color: var(--orange); }
+.ro-calif.i { color: var(--red); }
+
 /* ===================== ROMANIAN TEST ===================== */
 .mode-btn.spine-red { border-left-color: var(--red); }
 .ro-test-step { color: var(--ink-soft); font-size: .9rem; margin-bottom: 10px; }
@@ -3735,6 +3767,90 @@ const RO_DIALOG = [
   { l: "extra", q: "Cât este ceasul?", qh: "Hány óra van?", a: "Este ora opt.", ah: "Nyolc óra van.", lvl: 3, k: "ora" },
 ];
 
+// "Completează enunțurile cu cuvintele potrivite! Atenție, un cuvânt este în plus!" (textbook
+// page 43): one word list for three sentences, each word used once, one word left over.
+// items are [sentence with ___, answer, Hungarian]. Every word must fit exactly one gap, so
+// never offer two words that could swap (two adjectives of the same gender, two colours):
+// the extra word is chosen to fit no gap at all.
+const RO_BANK = [
+  { l: "u1_vacanta", lvl: 1, extra: "tabla", items: [
+    ["În vacanță am dormit într-un ___.", "cort", "A vakációban sátorban aludtam."],
+    ["La mare am făcut un castel de ___.", "nisip", "A tengernél homokvárat építettem."],
+    ["Am mers în parc cu ___.", "bicicleta", "Biciklivel mentem a parkba."]],
+    why: "A <b>tabla</b> (iskolai tábla) nem illik egyik mondatba sem.", wr: "Cuvântul <b>tabla</b> nu se potrivește în niciun enunț." },
+  { l: "u1_scoala", lvl: 1, extra: "pauza", items: [
+    ["Scriu tema în ___.", "caiet", "A házit a füzetbe írom."],
+    ["Tai hârtia cu ___.", "foarfeca", "Ollóval vágom a papírt."],
+    ["Colorez floarea cu ___ colorate.", "creioane", "Színes ceruzával színezem a virágot."]],
+    why: "A <b>pauza</b> (szünet) egyik mondatba sem illik.", wr: "Cuvântul <b>pauza</b> nu se potrivește în niciun enunț." },
+  { l: "u1_place", lvl: 1, extra: "cort", items: [
+    ["Îmi plac animalele ___.", "mici", "A kis állatokat szeretem."],
+    ["Când joc fotbal, am nevoie de ___.", "minge", "Amikor focizom, labda kell."],
+    ["Când sun pe mama, am nevoie de ___.", "telefon", "Amikor anyát hívom, telefon kell."]],
+    why: "A <b>cort</b> (sátor) egyik mondatba sem illik.", wr: "Cuvântul <b>cort</b> nu se potrivește în niciun enunț." },
+  { l: "u1_litere", lvl: 1, extra: "lingură", items: [
+    ["Ursul este ___.", "mare", "A medve nagy."],
+    ["Zmeul zboară pe ___.", "cer", "A papírsárkány az égen repül."],
+    ["Am un ___ roșu.", "balon", "Van egy piros léggömböm."]],
+    why: "A <b>lingură</b> (kanál) egyik mondatba sem illik.", wr: "Cuvântul <b>lingură</b> nu se potrivește în niciun enunț." },
+  { l: "u1_citesc", lvl: 1, extra: "drum", items: [
+    ["Pe cer este un ___ alb.", "nor", "Az égen egy fehér felhő van."],
+    ["Mănânc pâine cu ___.", "unt", "Vajas kenyeret eszem."],
+    ["La ziua mea am un ___ mare.", "tort", "A születésnapomra nagy tortám van."]],
+    why: "A <b>drum</b> (út) egyik mondatba sem illik.", wr: "Cuvântul <b>drum</b> nu se potrivește în niciun enunț." },
+  { l: "u2_a", lvl: 1, extra: "floare", items: [
+    ["Un balon, două ___.", "baloane", "Egy léggömb, két léggömb."],
+    ["Un avion, trei ___.", "avioane", "Egy repülő, három repülő."],
+    ["Un vapor, multe ___.", "vapoare", "Egy hajó, sok hajó."]],
+    why: "Több dolog után többes szám kell: baloane, avioane, vapoare, <b>oa</b>-val. A <b>floare</b> egyes számú (több: flori), ezért fölösleges.",
+    wr: "După două, trei, multe scriem pluralul, cu <b>oa</b>. <b>Floare</b> este la singular (mai multe: flori)." },
+  { l: "u2_e", lvl: 1, extra: "Ei", items: [
+    ["Emilia vine prima. ___ vede avionul.", "Ea", "Emilia érkezik elsőnek. Ő látja a repülőt."],
+    ["Eduard e la aeroport. ___ e pilot.", "El", "Eduard a repülőtéren van. Ő pilóta."],
+    ["Fetele au multe valize. ___ merg la mare.", "Ele", "A lányoknak sok bőröndjük van. Ők a tengerhez mennek."]],
+    why: "Egy lány: <b>ea</b>, egy fiú: <b>el</b>, több lány: <b>ele</b>. Az <b>ei</b> több fiút jelent, ilyen nincs a mondatokban.",
+    wr: "O fată: <b>ea</b>, un băiat: <b>el</b>, mai multe fete: <b>ele</b>. <b>Ei</b> înseamnă mai mulți băieți." },
+  { l: "u2_c", lvl: 2, extra: "raft", items: [
+    ["Crocodilul e un animal mare, lung și ___.", "puternic", "A krokodil nagy, hosszú és erős állat."],
+    ["Cangurul aude toate ___.", "zgomotele", "A kenguru minden zajt hall."],
+    ["Mama-cangur are un ___.", "buzunar", "A kengurumamának erszénye van."]],
+    why: "A <b>raft</b> (polc) egyik mondatba sem illik.", wr: "Cuvântul <b>raft</b> nu se potrivește în niciun enunț." },
+  { l: "u2_i", lvl: 2, extra: "copilul", items: [
+    ["Prietenul meu e un ___ de opt ani.", "copil", "A barátom egy nyolcéves gyerek."],
+    ["Patru ___ au venit la mine.", "copii", "Négy gyerek jött hozzám."],
+    ["Toți ___ din bloc merg la el.", "copiii", "A ház összes gyereke hozzá megy."]],
+    why: "Egy gyerek: <b>copil</b>. Több gyerek: <b>copii</b>. A gyerekek: <b>copiii</b>. A <b>copilul</b> (a gyerek) egyik mondatba sem illik.",
+    wr: "Un <b>copil</b>, mai mulți <b>copii</b>, copiii despre care vorbim: <b>copiii</b>. <b>Copilul</b> nu se potrivește." },
+  { l: "u2_s", lvl: 2, extra: "avion", items: [
+    ["Medicul lucrează la ___.", "spital", "Az orvos a kórházban dolgozik."],
+    ["Fotbalistul joacă pe ___.", "stadion", "A focista a stadionban játszik."],
+    ["Marinarul lucrează pe ___.", "vapor", "A tengerész a hajón dolgozik."]],
+    why: "Az <b>avion</b> a pilóta munkahelye lenne, de ő nincs a mondatok között.", wr: "<b>Avionul</b> este locul pilotului, care nu este în enunțuri." },
+  { l: "u2_ah", lvl: 2, extra: "stea", items: [
+    ["De la ora două tot ___.", "plouă", "Két óra óta folyton esik."],
+    ["De la magazin am luat nouă ___.", "ouă", "A boltból kilenc tojást hoztam."],
+    ["Am văzut o stea galbenă. Acum ___ e sus pe cer.", "steaua", "Láttam egy sárga csillagot. Most a csillag fent van az égen."]],
+    why: "„A csillag” névelővel <b>steaua</b>, ua-val; a puszta <b>stea</b> ezért fölösleges.",
+    wr: "Steaua despre care vorbim se scrie <b>steaua</b>, cu ua. <b>Stea</b> rămâne în plus." },
+  { l: "u2_j", lvl: 1, extra: "cadou", items: [
+    ["Copiii se joacă cu jocul ___.", "Lego", "A gyerekek legóval játszanak."],
+    ["Julieta a primit o ___ adevărată.", "pisică", "Julieta egy igazi macskát kapott."],
+    ["Jenica a făcut un teren de ___.", "joacă", "Jenica játszóteret épített."]],
+    why: "A <b>cadou</b> (ajándék) egyik mondatba sem illik: „o cadou” nem helyes, mert un cadou.", wr: "Cuvântul <b>cadou</b> nu se potrivește: spunem un cadou, nu o cadou." },
+  // textbook page 43, exercise 5, as it is in the book
+  { l: "u2_recap", lvl: 2, extra: "prăjitură", items: [
+    ["Ionel este ___ lui Irinel.", "prietenul", "Ionel Irinel barátja."],
+    ["Indienii au ___ colorate.", "haine", "Az indiánoknak színes ruháik vannak."],
+    ["Crocodilul este un animal ___.", "puternic", "A krokodil erős állat."]],
+    why: "A <b>prăjitură</b> (sütemény) egyik mondatba sem illik.", wr: "Cuvântul <b>prăjitură</b> nu se potrivește în niciun enunț." },
+  { l: "u2_recap", lvl: 1, extra: "veselă", items: [
+    ["Elefantul este mare, melcul este ___.", "mic", "Az elefánt nagy, a csiga kicsi."],
+    ["Ionel este trist, Sorin este ___.", "vesel", "Ionel szomorú, Sorin vidám."],
+    ["Paltonul Silviei este lung, paltonul lui Andrei este ___.", "scurt", "Silvia kabátja hosszú, Andreié rövid."]],
+    why: "A <b>veselă</b> nőnemű alak: csigára, Sorinra vagy kabátra nem mondhatjuk. Sorinra: vesel.",
+    wr: "<b>Veselă</b> se spune despre o fată sau o femeie. Despre Sorin spunem: vesel." },
+];
+
 // Short reading texts, like "Citește textul!" in the workbook. Questions are
 // true/false (tf, `ok` = the right answer) or multiple choice (o[0] is right).
 const RO_TEXTS = [
@@ -4073,6 +4189,9 @@ const RO_MODES = {
   syllables: { group: 'words', name: "Szótagokból szó", desc: "Rakd össze a szót darabokból", emoji: "\u{1F9E9}", spine: 'orange',
     task: ["Formează cuvântul din silabe!", "Rakd össze a szót a szótagokból!"],
     build: l => pickWords(roPool(), 8), render: renderRoSyllables },
+  split: { group: 'words', name: "Szótagolás", desc: "Bontsd szótagokra a szót", emoji: "\u{2702}\u{FE0F}", spine: 'green',
+    task: ["Desparte cuvântul în silabe!", "Bontsd szótagokra a szót! Koppints a betűk közé, ahol egy szótag véget ér."],
+    build: l => pickWords(roSplitPool(l), 8), render: renderRoSplit },
   write: { group: 'words', name: "Írás", desc: "Írd le a szót románul", emoji: "\u{270D}\u{FE0F}", spine: 'pink',
     task: ["Scrie cuvântul în limba română!", "Írd le a szót románul!"],
     build: l => pickWords(roPool(), 8), render: renderRoWrite },
@@ -4082,6 +4201,9 @@ const RO_MODES = {
   fill: { group: 'sentences', name: "Mondatkiegészítés", desc: "Melyik szó illik a mondatba?", emoji: "\u{1F4DD}", spine: 'blue',
     task: ["Completează enunțul cu cuvântul potrivit!", "Egészítsd ki a mondatot a megfelelő szóval!"],
     build: l => pickItems(RO_FILL, l, 8), render: renderRoFill },
+  bank: { group: 'sentences', name: "Melyik szó hova?", desc: "Közös szólista, egy szó fölösleges", emoji: "\u{1F9FA}", spine: 'pink',
+    task: ["Completează enunțurile cu cuvintele potrivite! Atenție, un cuvânt este în plus!", "Egészítsd ki a mondatokat a szavakkal! Figyelj, egy szó fölösleges."],
+    build: l => pickItems(RO_BANK, l, 3), render: renderRoBank },
   order: { group: 'sentences', name: "Mondatépítés", desc: "Rakd sorba a szavakat", emoji: "\u{1F9F1}", spine: 'green',
     task: ["Alcătuiește enunțul din cuvinte!", "Rakd sorba a szavakat, hogy ez legyen a mondat:"],
     build: l => pickItems(RO_ORDER, l, 6), render: renderRoOrder },
@@ -4267,7 +4389,7 @@ function renderRoHome() {
         const best = bestOf(l.key);
         const later = taught && !taught.includes(l.key);
         const extra = (l.parts ? `<span class="cat-parts">${l.parts.join(', ')}</span>` : '') +
-          (best === null ? '' : `<span class="cat-best">Dolgozat: ${best} pont</span>`);
+          (best === null ? '' : `<span class="cat-best">Dolgozat: ${best} pont ${roCalif(best).html}</span>`);
         return card(l.key, l.emoji, l.ro, `${pages(l.pages)} oldal, ${l.wordObjs.length} szó, ${items(it => l.covers.has(it.l))} feladat`,
           extra, `ro-book-btn${l.kind === 'recap' ? ' recap' : ''}${later ? ' later' : ''}`);
       }).join('')}</div>
@@ -4661,6 +4783,149 @@ function roCheckTiles() {
   } else {
     line.classList.add('wrong');
     roWrong(r.word, r.explain());
+  }
+}
+
+// ---------- split into syllables (textbook page 43: "Desparte cuvintele în silabe!") ----------
+// The word is shown whole; the child taps the gaps between letters where a syllable ends.
+// Only one-word entries of two or more syllables, short ones at the lower levels.
+function roSplitPool(level) {
+  const max = [7, 9, 13][level - 1];
+  const all = roPool().filter(w => !w.ro.includes(' ') && w.syl.includes('-'));
+  const fit = all.filter(w => w.ro.length <= max);
+  return fit.length >= 4 ? fit : all;
+}
+function renderRoSplit() {
+  const word = state.lessonWords[state.lessonStep];
+  const right = new Set();
+  let pos = 0;
+  for (const part of word.syl.split('-').slice(0, -1)) { pos += part.length; right.add(pos); }
+  const n = word.syl.split('-').length;
+  Object.assign(roRound, { word, splitRight: right, splitOn: new Set(),
+    explain: () => tr(
+      `Helyesen: <b>${word.syl}</b> = ${word.hu}. ${sayBtn(word.ro)}<br>Ez ${n} szótag. Minden szótagban egy magánhangzó (vagy egy ea, oa, ia, ie csoport) van, tapsold el!`,
+      `Corect: <b>${word.syl}</b> ${sayBtn(word.ro)}<br>Sunt ${n} silabe. Fiecare silabă are o vocală (sau un grup ea, oa, ia, ie). Bate din palme!`) });
+  roRound.ask = `${word.pic || ''} <b>${word.ro}</b> (${word.hu})`;
+  document.getElementById('lessonArea').innerHTML = `<div class="ro-ex">
+    ${roTask('split')}
+    ${roRound.level < 3 && word.pic ? `<div class="ro-pic">${word.pic}</div>` : ''}
+    ${ro.only ? '' : `<div class="ro-sub">${word.hu}</div>`}
+    <div class="ro-split" id="roSplit"></div>
+    <div class="ro-feedback" id="roFeedback"></div></div>`;
+  roDrawSplit(false);
+}
+function roDrawSplit(show) {
+  const r = roRound, w = r.word.ro;
+  let h = '';
+  for (let i = 0; i < w.length; i++) {
+    h += `<span class="ch">${w[i]}</span>`;
+    if (i === w.length - 1) break;
+    const p = i + 1, on = r.splitOn.has(p), ok = r.splitRight.has(p);
+    const cls = !show ? (on ? 'on' : '') : on ? (ok ? 'on right' : 'on wrong') : ok ? 'missed' : '';
+    h += `<button class="ro-gap ${cls}" onclick="roSplitTap(${p})" ${show ? 'disabled' : ''} aria-label="${tr('elválasztás', 'despărțire')}">${on || (show && ok) ? '-' : ''}</button>`;
+  }
+  document.getElementById('roSplit').innerHTML = h;
+  if (!show) document.getElementById('roFeedback').innerHTML =
+    `<button class="check-btn" onclick="roCheckSplit()">${r.test ? tr('Kész, beadom', 'Gata') : tr('Ellenőrzés', 'Verifică')}</button>`;
+}
+function roSplitTap(p) {
+  const r = roRound;
+  if (!r || r.answered) return;
+  if (r.splitOn.has(p)) r.splitOn.delete(p); else r.splitOn.add(p);
+  roDrawSplit(false);
+}
+function roCheckSplit() {
+  const r = roRound;
+  if (!r || r.answered) return;
+  const w = r.word.ro;
+  const given = [...w].map((c, i) => (r.splitOn.has(i) ? '-' : '') + c).join('');
+  const ok = r.splitOn.size === r.splitRight.size && [...r.splitOn].every(p => r.splitRight.has(p));
+  if (r.test) {
+    document.getElementById('roSplit').classList.add('picked');
+    roTestAnswer({ frac: ok ? 1 : 0, given, right: r.word.syl, word: r.word, explain: roHu(r.explain) });
+    return;
+  }
+  roDrawSplit(true);
+  document.getElementById('roFeedback').innerHTML = '';
+  if (ok) {
+    const b = document.getElementById('roSplit').getBoundingClientRect();
+    roRight({ clientX: b.left + b.width / 2, clientY: b.top + 10 }, r.word);
+    speakRomanian(r.word.ro);
+    roAdvance(1500);
+  } else {
+    document.getElementById('roSplit').classList.add('wrong');
+    roWrong(r.word, r.explain());
+  }
+}
+
+// ---------- shared word list, one word too many (textbook page 43, exercise 5) ----------
+// Tap a word to put it in the first empty gap (or the gap you tapped); tap a filled gap to take it back.
+function renderRoBank() {
+  const it = state.lessonWords[state.lessonStep];
+  Object.assign(roRound, { bankItem: it, bank: scramble([...it.items.map(x => x[1]), it.extra]),
+    slots: it.items.map(() => null), sel: null });
+  roRound.ask = it.items.map(([s]) => s).join('<br>') + `<br><small>${roRound.bank.join(' / ')}</small>`;
+  document.getElementById('lessonArea').innerHTML = `<div class="ro-ex">
+    ${roTask('bank')}
+    <div class="ro-bank" id="roBank"></div>
+    <div class="ro-tiles" id="roTiles"></div>
+    <div class="ro-feedback" id="roFeedback"></div></div>`;
+  roDrawBank(false);
+}
+function roDrawBank(show) {
+  const r = roRound, it = r.bankItem;
+  document.getElementById('roBank').innerHTML = it.items.map(([s, a, hu], k) => {
+    const b = r.slots[k], text = b === null ? '…' : r.bank[b];
+    const cls = (r.sel === k ? ' sel' : '') + (show ? (r.bank[b] === a ? ' correct' : ' wrong') : '') + (b === null ? '' : ' filled');
+    const slot = `<button class="ro-slot${cls}" onclick="roBankSlot(${k})" ${show ? 'disabled' : ''}>${text}</button>`;
+    return `<div class="ro-bank-s">${k + 1}. ${s.replace('___', slot)}${ro.only ? '' : `<div class="ro-sub">${hu}</div>`}</div>`;
+  }).join('');
+  document.getElementById('roTiles').innerHTML = r.bank.map((w, i) => r.slots.includes(i)
+    ? `<span class="ro-tile ghost">${w}</span>`
+    : `<button class="ro-tile" onclick="roBankWord(${i})" ${show ? 'disabled' : ''}>${w}</button>`).join('');
+  if (!show) document.getElementById('roFeedback').innerHTML =
+    `<button class="check-btn" onclick="roCheckBank()" ${r.slots.includes(null) ? 'disabled' : ''}>${r.test ? tr('Kész, beadom', 'Gata') : tr('Ellenőrzés', 'Verifică')}</button>`;
+}
+function roBankWord(i) {
+  const r = roRound;
+  if (!r || r.answered) return;
+  const k = r.sel !== null && r.slots[r.sel] === null ? r.sel : r.slots.indexOf(null);
+  if (k < 0) return;
+  r.slots[k] = i; r.sel = null;
+  roDrawBank(false);
+}
+function roBankSlot(k) {
+  const r = roRound;
+  if (!r || r.answered) return;
+  if (r.slots[k] !== null) r.slots[k] = null;   // take the word back
+  r.sel = k;
+  roDrawBank(false);
+}
+function roCheckBank() {
+  const r = roRound;
+  if (!r || r.answered || r.slots.includes(null)) return;
+  const it = r.bankItem;
+  const fill = (s, w) => s.replace('___', `<b>${w}</b>`);
+  const good = it.items.filter(([, a], k) => r.bank[r.slots[k]] === a).length;
+  const given = it.items.map(([s], k) => fill(s, r.bank[r.slots[k]])).join('<br>');
+  const right = it.items.map(([s, a]) => fill(s, a)).join('<br>');
+  const explain = () => tr(
+    `Helyesen:<br>${right}<br>A fölösleges szó: <s>${it.extra}</s>. ${it.why || ''}`,
+    `Corect:<br>${right}<br>Cuvântul în plus: <s>${it.extra}</s>. ${it.wr || ''}`);
+  if (r.test) {
+    document.getElementById('roBank').classList.add('picked');
+    roTestAnswer({ frac: good / it.items.length, given, right: `${right}<br>(${it.extra}: fölösleges)`, explain: roHu(explain) });
+    return;
+  }
+  roDrawBank(true);
+  document.getElementById('roFeedback').innerHTML = '';
+  if (good === it.items.length) {
+    const b = document.getElementById('roBank').getBoundingClientRect();
+    roRight({ clientX: b.left + b.width / 2, clientY: b.top + 10 }, null);
+    speakRomanian(it.items.map(([s, a]) => s.replace('___', a)).join(' '));
+    roAdvance(2600);
+  } else {
+    roWrong(null, explain());
   }
 }
 
@@ -5117,6 +5382,13 @@ function roTestFinish() {
   roTestRender(g);
 }
 
+// The school's marks (calificative), as on the textbook's Evaluare pages: Foarte bine, Bine,
+// Suficient, Insuficient. The book counts smileys per exercise; here they come from the points.
+const RO_CALIF = [[85, 'FB', 'Foarte bine', 'fb'], [65, 'B', 'Bine', 'b'], [45, 'S', 'Suficient', 's'], [0, 'I', 'Insuficient', 'i']];
+function roCalif(pct) {
+  const [, short, name, cls] = RO_CALIF.find(([min]) => pct >= min);
+  return { short, name, cls, html: `<span class="ro-calif ${cls}" title="${name}">${short}</span>` };
+}
 function roTestRender(g) {
   const [emoji, title, sub] = g.score === 100 ? ['\u{1F3C6}', 'Hibátlan dolgozat!', 'Minden feladat tökéletes lett.']
     : g.score >= 80 ? ['\u{1F31F}', 'Szuper dolgozat!', 'Már csak egy-két apróság hiányzik.']
@@ -5142,9 +5414,10 @@ function roTestRender(g) {
     <p style="color: var(--ink-soft);">${sub}</p>
     <div class="results-stats">
       <div class="results-stat"><div class="ro-score"><b>${g.score}</b>/100</div><div class="rs-label">pont</div></div>
-      <div class="results-stat"><div class="rs-num" style="color: var(--blue);">${g.score}%</div><div class="rs-label">eredmény</div></div>
+      <div class="results-stat"><div class="rs-num"><span class="ro-calif ${roCalif(g.score).cls}">${roCalif(g.score).short}</span></div><div class="rs-label">${roCalif(g.score).name}</div></div>
       <div class="results-stat"><div class="rs-num" style="color: var(--correct);">${g.perfect}/${g.rows.length}</div><div class="rs-label">hibátlan feladat</div></div>
     </div>
+    <p class="setting-hint always">Calificativul obținut: <b>${roCalif(g.score).name}</b>. A minősítés a pontokból jön, mint az iskolai dolgozatokon: Foarte bine 85 ponttól, Bine 65-től, Suficient 45-től.</p>
     <div class="results-btns">
       <button class="result-btn again" onclick="startRoTest()">\u{1F504} Új dolgozat</button>
       ${mistakes.length ? `<button class="result-btn home-btn" onclick="document.getElementById('roReview').scrollIntoView({ behavior: 'smooth' })">\u{1F50D} Hibák átnézése</button>` : ''}
@@ -5152,7 +5425,7 @@ function roTestRender(g) {
     </div>
     <div class="ro-breakdown">
       ${g.rows.map(r => `<div class="ro-brow ${r.got === r.pts ? '' : r.got > 0 ? 'part' : 'bad'}">
-        <span>${mark(r)} ${RO_MODES[r.mode].emoji} ${RO_MODES[r.mode].name}</span><span class="pts">${r.got} / ${r.pts} pont</span></div>`).join('')}
+        <span>${mark(r)} ${RO_MODES[r.mode].emoji} ${RO_MODES[r.mode].name}</span><span class="pts">${r.got} / ${r.pts} pont${roCalif(r.pts ? 100 * r.got / r.pts : 0).html}</span></div>`).join('')}
     </div>
     <section class="ro-review" id="roReview">
       <h3>${mistakes.length ? `\u{1F50D} Nézzük meg a hibákat (${mistakes.length})` : '\u{1F389} Nem volt hiba, minden válasz helyes!'}</h3>

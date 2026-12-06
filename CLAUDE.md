@@ -241,6 +241,16 @@ leaderboards (Romanian rounds are always untimed: they are for learning, with ex
     and `l`-tagged `RO_FILL` / `RO_ORDER` / `RO_DIALOG` / `RO_TEXTS` items, enough of each kind for
     every exercise type at level 1. Test scores carry `lesson` = the key, so each lesson, unit and
     extra lesson keeps its own best score (`roLessonInfo()` names them, also old keys).
+- **Types taken from the Evaluare page (textbook 43)**: **Szótagolás** (`split`, `renderRoSplit()`):
+  the child taps the gaps where syllables end; right only if every break matches `syl` (one-word
+  entries of 2+ syllables, `roSplitPool()`). **Melyik szó hova?** (`bank`, `renderRoBank()`, data
+  `RO_BANK`): one word list for three sentences, each word used once, one word left over (`extra`);
+  practice and test both hand in with a button, the test scores per right sentence. Write every
+  `RO_BANK` set so each word fits exactly one gap and the extra word fits none (never two
+  adjectives of one gender or two colours that could swap); each set has `l`, `lvl`, `why` / `wr`.
+- **Calificative**: Dolgozat results also show the school mark (`roCalif()`, `RO_CALIF`):
+  Foarte bine from 85 points, Bine from 65, Suficient from 45, else Insuficient, overall and per
+  exercise, and beside a lesson's best score.
 - **Dialogue meaning groups**: `RO_DIALOG` items that ask the same thing (`Cum te numești?` /
   `Cum te cheamă?`) share a `k`, and are never offered as each other's wrong options.
 - **Dolgozat (test)**: `startRoTest()` takes one exercise of every `RO_MODES` type (`roTestPick()`:
