@@ -259,7 +259,8 @@ leaderboards (Romanian rounds are always untimed: they are for learning, with ex
   (`roEvalOrderFits()`, `roNames()`: capitalised words found mid-sentence, plus a short list of
   names that only ever start one; add a new character's name there if it only starts sentences). Both tests share `roStartTest()`; a
   Felmérő score is saved with `kind: 'eval'` and has its own best score.
-  **Milyen színű?** (`colors`, `renderRoColors()`, data `RO_COLOR_NOUNS` / `RO_COLORS`): a picture
+  **Milyen színű?** (`colors`, `renderRoColors()`, data `RO_COLOR_NOUNS` / `RO_COLORS`; only
+  things that really come in any colour, never animals or people, and the selected lesson's own come first): a picture
   (one or three of a thing, plural half the time at every level) and a colour square; the options
   are another colour and the other number in the same colour (level 3 adds a fourth), so the colour
   has to agree with the noun, and the Felmérő always has one singular and one plural (`roColorPhrase()`: a neuter noun takes the

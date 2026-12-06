@@ -3874,6 +3874,16 @@ const RO_COLOR_NOUNS = [
   ["palton", "paltoane", "n", "\u{1F9E5}", "kabát"], ["umbrelă", "umbrele", "f", "\u{2602}\u{FE0F}", "esernyő"],
   ["bluză", "bluze", "f", "\u{1F45A}", "blúz"], ["caiet", "caiete", "n", "\u{1F4D3}", "füzet"],
   ["scaun", "scaune", "n", "\u{1FA91}", "szék"], ["pantof", "pantofi", "m", "\u{1F45E}", "cipő"],
+  // Unit II words that come in any colour, so a lesson's own things are asked first
+  ["fular", "fulare", "n", "\u{1F9E3}", "sál"], ["pantalon", "pantaloni", "m", "\u{1F456}", "nadrág"],
+  ["pălărie", "pălării", "f", "\u{1F452}", "kalap"], ["pat", "paturi", "n", "\u{1F6CF}\u{FE0F}", "ágy"],
+  ["lingură", "linguri", "f", "\u{1F944}", "kanál"], ["găleată", "găleți", "f", "\u{1FAA3}", "vödör"],
+  ["casă", "case", "f", "\u{1F3E0}", "ház"], ["cutie", "cutii", "f", "\u{1F4E6}", "doboz"],
+  ["piesă", "piese", "f", "\u{1F9F1}", "legóelem"], ["cadou", "cadouri", "n", "\u{1F381}", "ajándék"],
+  ["trandafir", "trandafiri", "m", "\u{1F339}", "rózsa"], ["lalea", "lalele", "f", "\u{1F337}", "tulipán"],
+  ["avion", "avioane", "n", "\u{2708}\u{FE0F}", "repülő"], ["vapor", "vapoare", "n", "\u{1F6A2}", "hajó"],
+  ["scuter", "scutere", "n", "\u{1F6F5}", "robogó"], ["carte", "cărți", "f", "\u{1F4D6}", "könyv"],
+  ["ardei", "ardei", "m", "\u{1FAD1}", "paprika"], ["acadea", "acadele", "f", "\u{1F36D}", "nyalóka"],
 ];
 // a colour: [masc. sg, fem. sg, masc. pl, fem. pl], its colour square, its Hungarian name
 const RO_COLORS = [
@@ -4795,12 +4805,13 @@ function roPicWritePool() {
   const mine = roPool().filter(ok);
   return mine.length >= 4 ? mine : getRoAll().filter(ok);
 }
-// a thing (its own words first, else any), one or three of it (plural half the time, at every
+// a thing (the lesson's own first, then any), one or three of it (plural half the time, at every
 // level: frunză verde / frunze verzi), and a colour
 function roColorItems(level, n) {
   const words = new Set(roPool().map(w => w.ro));
   const mine = RO_COLOR_NOUNS.filter(c => words.has(c[0]));
-  const nouns = shuffle(mine.length >= 3 ? mine : RO_COLOR_NOUNS).slice(0, n);
+  // the lesson's own things first, then the rest of the list
+  const nouns = [...shuffle(mine), ...shuffle(RO_COLOR_NOUNS.filter(c => !mine.includes(c)))].slice(0, n);
   return nouns.map(noun => ({ noun, pl: Math.random() < 0.5, color: RO_COLORS[Math.floor(Math.random() * RO_COLORS.length)] }));
 }
 function renderRoColors() {
