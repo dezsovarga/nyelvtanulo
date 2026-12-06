@@ -3582,6 +3582,14 @@ const RO_ORDER = [
   { l: "u2_ah", s: "Mădălina este harnică.", hu: "Mădălina szorgalmas.", lvl: 1 },
   { l: "u2_ah", s: "Călin are patru ani.", hu: "Călin négyéves.", lvl: 1 },
   { l: "u2_j", s: "Julieta are o pisică.", hu: "Julietának van egy macskája.", lvl: 1 },
+  // and short ones without names, which the Felmérő can show in lower case
+  { l: "u2_i", s: "Copiii văd un film.", hu: "A gyerekek filmet néznek.", lvl: 1 },
+  { l: "u2_i", s: "Iepurele mănâncă iarbă.", hu: "A nyúl füvet eszik.", lvl: 1 },
+  { l: "u2_s", s: "Pompierul salvează case.", hu: "A tűzoltó házakat ment.", lvl: 1 },
+  { l: "u2_ah", s: "Papagalul are pene colorate.", hu: "A papagájnak színes tollai vannak.", lvl: 1 },
+  { l: "u2_ah", s: "Mama cumpără făină.", hu: "Anya lisztet vesz.", lvl: 1 },
+  { l: "u2_j", s: "Copiii se joacă.", hu: "A gyerekek játszanak.", lvl: 1 },
+  { l: "u2_j", s: "Piesele sunt colorate.", hu: "Az elemek színesek.", lvl: 1 },
   { l: "u2_e", s: "Emilia vede avionul.", hu: "Emilia meglátja a repülőt.", lvl: 1 },
   { l: "u2_e", s: "Eduard e pilot.", hu: "Eduard pilóta.", lvl: 1 },
   { l: "u2_e", s: "Fetele merg la mare.", hu: "A lányok a tengerhez mennek.", lvl: 1 },
@@ -5058,15 +5066,16 @@ function renderRoSyllables() {
 
 function renderRoOrder() {
   const it = state.lessonWords[state.lessonStep];
-  const words = it.s.split(' ');
+  const evalTest = !!(roRound.test && roTest && roTest.kind === 'eval');
+  const words = evalTest ? roPlainWords(it.s) : it.s.split(' ');
   let extra = null;
-  if (roRound.level === 3 && !(roRound.test && roTest && roTest.kind === 'eval')) {   // the workbook's "Taie cuvintele care nu se potrivesc"
+  if (roRound.level === 3 && !evalTest) {   // the workbook's "Taie cuvintele care nu se potrivesc"
     const lower = words.map(x => x.toLowerCase());
     const w = shuffle(getRoAll()).find(w => !w.ro.includes(' ') && !lower.includes(w.ro));
     extra = w && w.ro;
   }
   Object.assign(roRound, {
-    word: null, targets: [words, ...(it.alt || []).map(a => a.split(' '))],
+    word: null, targets: [words, ...(it.alt || []).map(a => evalTest ? roPlainWords(a) : a.split(' '))],
     tiles: scramble(extra ? [...words, extra] : words), placed: [], joiner: ' ', say: it.s,
     explain: () => ro.only
       ? `Enunțul corect: <b>${it.s}</b> ${sayBtn(it.s)}<br>
@@ -5392,11 +5401,29 @@ const RO_EVAL = [
   ['bank', "Completează enunțurile cu cuvintele potrivite! Atenție, un cuvânt este în plus!"],
 ];
 const RO_EVAL_ORDER_MAX = 4;   // words in a Felmérő sentence, as on the book's page
+// Names, which would be wrong in lower case: every capitalised word found inside a sentence
+// anywhere in the content, plus those that only ever start one.
+let roNameSet = null;
+function roNames() {
+  if (roNameSet) return roNameSet;
+  roNameSet = new Set(["Eduard", "Julieta", "Simona", "Jenica", "Silvia", "Claudiu", "Mădălina", "Călin", "Ionel", "Irinel", "Sorin", "Sandu"]);
+  const texts = [...RO_ORDER.map(x => x.s), ...RO_FILL.map(x => x.s), ...RO_DIALOG.flatMap(x => [x.q, x.a]), ...RO_TEXTS.map(x => x.text)];
+  for (const t of texts) for (const sen of t.split(/[.!?…]+\s*|[„”]/))
+    for (const w of sen.trim().split(/\s+/).slice(1)) { const x = w.replace(/[^\p{L}-]/gu, ''); if (/^\p{Lu}/u.test(x)) roNameSet.add(x); }
+  return roNameSet;
+}
+// a sentence the Felmérő can show in lower case: short, and without any name in it
+function roEvalOrderFits(it) {
+  const w = it.s.split(' ');
+  return w.length <= RO_EVAL_ORDER_MAX && !w.slice(1).some(x => /^\p{Lu}/u.test(x)) && !roNames().has(w[0].replace(/[^\p{L}-]/gu, ''));
+}
+// textbook page 43 gives the words in lower case and without the full stop: the order comes from the meaning
+function roPlainWords(s) { return s.replace(/[.!?,;:„”]/g, '').split(' ').filter(Boolean).map(w => w.toLocaleLowerCase('ro')); }
 function roEvalPick(mode, n) {
   const m = RO_MODES[mode], bl = RO_LESSONS[ro.topic];
   // short sentences only, taken straight from the list so a lesson's few short ones are all found
   const source = mode === 'order'
-    ? () => { const sc = roScope(); return shuffle((sc.has ? RO_ORDER.filter(sc.has) : RO_ORDER).filter(it => it.s.split(' ').length <= RO_EVAL_ORDER_MAX)); }
+    ? () => { const sc = roScope(); return shuffle((sc.has ? RO_ORDER.filter(sc.has) : RO_ORDER).filter(roEvalOrderFits)); }
     : () => m.build(roLevel(mode));
   const recap = bl && bl.unit.lessons.find(l => l.kind === 'recap');
   const scopes = [ro.topic, recap && recap.key, null];
