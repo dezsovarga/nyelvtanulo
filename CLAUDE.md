@@ -252,7 +252,8 @@ leaderboards (Romanian rounds are always untimed: they are for learning, with ex
   Evaluare page (textbook 43): its five exercise types (`colors`, `picwrite`, `split`, `order`,
   `bank`), three of each, 15 exercises for 100 points, graded per type like the book's five
   evaluation boxes plus an overall calificativ. `roEvalPick()` takes three distinct items from the
-  selected lesson, then its unit, then everything taught. Both tests share `roStartTest()`; a
+  selected lesson, then its unit, then everything taught. Its sentence building uses only sentences of at most
+  `RO_EVAL_ORDER_MAX` (4) words, like the book's page, and never adds the level-3 extra word. Both tests share `roStartTest()`; a
   Felmérő score is saved with `kind: 'eval'` and has its own best score.
   **Milyen színű?** (`colors`, `renderRoColors()`, data `RO_COLOR_NOUNS` / `RO_COLORS`): a picture
   (one or three of a thing) and a colour square; the options differ in colour and, from level 2,
