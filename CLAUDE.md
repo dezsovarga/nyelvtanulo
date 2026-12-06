@@ -35,7 +35,7 @@ through the affected game mode in the browser.
 |---|---|
 | `index.html` | The entire application |
 | `WhatsApp Image 2026-05-10 at *.jpeg` | Photos of the school worksheets the vocabulary was transcribed from — source material, not used at runtime |
-| `images_ro/work_book/<page>.jpg` | The child's Romanian workbook (caiet, grade 2, units 1–2, pages 3–26), with his own answers written in. The Romanian exercise types and content are modelled on them, not copied |
+| `images_ro/work_book/<page>.jpg` | The child's Romanian workbook (caiet, grade 2, units 1–2, pages 3–35), with his own answers written in. The Romanian exercise types and content are modelled on them, not copied |
 | `images_ro/book/<page>.jpg` | The matching Romanian textbook (manual, pages 9–43). Workbook tasks often say "pe baza textului din manual" and refer to these pages |
 | `images_ro/scenarios/*.jpg` | Single scenes from the book that each became a **Book lesson** (see the Romanian section) |
 | `.claude/settings.local.json` | Permissions (allows `open *`) |
