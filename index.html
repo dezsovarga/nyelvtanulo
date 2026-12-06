@@ -3590,6 +3590,17 @@ const RO_ORDER = [
   { l: "u2_ah", s: "Mama cumpără făină.", hu: "Anya lisztet vesz.", lvl: 1 },
   { l: "u2_j", s: "Copiii se joacă.", hu: "A gyerekek játszanak.", lvl: 1 },
   { l: "u2_j", s: "Piesele sunt colorate.", hu: "Az elemek színesek.", lvl: 1 },
+  // 4 to 6 words without names, for the Felmérő's exercise 4
+  { l: "u1_litere", s: "Delfinul înoată în mare.", hu: "A delfin a tengerben úszik.", lvl: 1 },
+  { l: "u1_citesc", s: "Pe cer este un nor.", hu: "Az égen egy felhő van.", lvl: 1 },
+  { l: "u1_citesc", s: "Mănânc pâine cu unt.", hu: "Vajas kenyeret eszem.", lvl: 1 },
+  { l: "u2_e", s: "Avionul alb zboară departe.", hu: "A fehér repülő messzire repül.", lvl: 2 },
+  { l: "u2_i", s: "Iarna cad fulgi de zăpadă.", hu: "Télen hópelyhek hullanak.", lvl: 2 },
+  { l: "u2_i", s: "Indienii au cai rapizi.", hu: "Az indiánoknak gyors lovaik vannak.", lvl: 2 },
+  { l: "u2_s", s: "Medicul lucrează la spital.", hu: "Az orvos a kórházban dolgozik.", lvl: 1 },
+  { l: "u2_s", s: "Fotbalistul joacă pe stadion.", hu: "A focista a stadionban játszik.", lvl: 1 },
+  { l: "u2_ah", s: "Mama cumpără făină și lapte.", hu: "Anya lisztet és tejet vesz.", lvl: 2 },
+  { l: "u2_j", s: "Copiii construiesc case din lego.", hu: "A gyerekek legóból házakat építenek.", lvl: 2 },
   { l: "u2_e", s: "Emilia vede avionul.", hu: "Emilia meglátja a repülőt.", lvl: 1 },
   { l: "u2_e", s: "Eduard e pilot.", hu: "Eduard pilóta.", lvl: 1 },
   { l: "u2_e", s: "Fetele merg la mare.", hu: "A lányok a tengerhez mennek.", lvl: 1 },
@@ -5400,7 +5411,7 @@ const RO_EVAL = [
   ['order', "Ordonează cuvintele pentru a forma propoziții corecte!"],
   ['bank', "Completează enunțurile cu cuvintele potrivite! Atenție, un cuvânt este în plus!"],
 ];
-const RO_EVAL_ORDER_MAX = 4;   // words in a Felmérő sentence, as on the book's page
+const RO_EVAL_ORDER_MIN = 4, RO_EVAL_ORDER_MAX = 6;   // words in a Felmérő sentence
 // Names, which would be wrong in lower case: every capitalised word found inside a sentence
 // anywhere in the content, plus those that only ever start one.
 let roNameSet = null;
@@ -5412,10 +5423,10 @@ function roNames() {
     for (const w of sen.trim().split(/\s+/).slice(1)) { const x = w.replace(/[^\p{L}-]/gu, ''); if (/^\p{Lu}/u.test(x)) roNameSet.add(x); }
   return roNameSet;
 }
-// a sentence the Felmérő can show in lower case: short, and without any name in it
+// a sentence the Felmérő can show in lower case: 4 to 6 words, and without any name in it
 function roEvalOrderFits(it) {
   const w = it.s.split(' ');
-  return w.length <= RO_EVAL_ORDER_MAX && !w.slice(1).some(x => /^\p{Lu}/u.test(x)) && !roNames().has(w[0].replace(/[^\p{L}-]/gu, ''));
+  return w.length >= RO_EVAL_ORDER_MIN && w.length <= RO_EVAL_ORDER_MAX && !w.slice(1).some(x => /^\p{Lu}/u.test(x)) && !roNames().has(w[0].replace(/[^\p{L}-]/gu, ''));
 }
 // textbook page 43 gives the words in lower case and without the full stop: the order comes from the meaning
 function roPlainWords(s) { return s.replace(/[.!?,;:„”]/g, '').split(' ').filter(Boolean).map(w => w.toLocaleLowerCase('ro')); }

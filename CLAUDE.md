@@ -252,8 +252,8 @@ leaderboards (Romanian rounds are always untimed: they are for learning, with ex
   Evaluare page (textbook 43): its five exercise types (`colors`, `picwrite`, `split`, `order`,
   `bank`), three of each, 15 exercises for 100 points, graded per type like the book's five
   evaluation boxes plus an overall calificativ. `roEvalPick()` takes three distinct items from the
-  selected lesson, then its unit, then everything taught. Its sentence building uses only sentences of at most
-  `RO_EVAL_ORDER_MAX` (4) words, like the book's page, and never adds the level-3 extra word.
+  selected lesson, then its unit, then everything taught. Its sentence building uses only sentences of
+  `RO_EVAL_ORDER_MIN`–`RO_EVAL_ORDER_MAX` (4–6) words, and never adds the level-3 extra word.
   As on the page, its words are shown in lower case and without the final mark (`roPlainWords()`),
   so the order has to come from the meaning; sentences with a name are skipped there
   (`roEvalOrderFits()`, `roNames()`: capitalised words found mid-sentence, plus a short list of
