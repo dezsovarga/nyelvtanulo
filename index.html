@@ -3215,6 +3215,17 @@ const RO_LESSON_ORDER = [];
 // Fill the gap. `why` is the explanation shown after a wrong answer, in simple
 // Hungarian. `lvl` 1-3 is the difficulty, `t` an optional RO_WORDS topic.
 const RO_FILL = [
+  // ---- from the workbook, not taken over yet
+  { l: "u2_e", s: "Ele merg la mare. ___ e departe.", a: "Marea", o: ["Marea", "Mare", "Mări"], hu: "A tengerhez mennek. A tenger messze van.", lvl: 3,
+    why: "„A tenger” névelővel: <b>marea</b>. A névelő a szó végére kerül: mare, marea.", wr: "Mare, iar cu articol: <b>marea</b>." },
+  { l: "u2_e", s: "Imediat e noapte. ___ e frig.", a: "Noaptea", o: ["Noaptea", "Noapte", "Nopți"], hu: "Mindjárt éjszaka van. Éjjel hideg van.", lvl: 3,
+    why: "„Az éjszaka” névelővel: <b>noaptea</b>. Ugyanígy: vreme, vremea.", wr: "Noapte, iar cu articol: <b>noaptea</b>." },
+  { l: "u2_recap", s: "Mălina udă florile de la ___.", a: "fereastră", o: ["fereastră", "cămilă", "scoică"], hu: "Mălina az ablakban lévő virágokat locsolja.", lvl: 1,
+    why: "A virágok az <b>ablakban</b> (fereastră) vannak.", wr: "Florile sunt la <b>fereastră</b>." },
+  { l: "u2_recap", s: "La Zoo am văzut o ___.", a: "cămilă", o: ["cămilă", "coafeză", "fereastră"], hu: "Az állatkertben láttam egy tevét.", lvl: 1,
+    why: "Az állatkertben <b>állatot</b> látunk: cămilă (teve).", wr: "La Zoo vedem animale: o <b>cămilă</b>." },
+  { l: "u2_recap", s: "Mama m-a rugat ___ cumpăr fructe.", a: "să", o: ["să", "că", "și"], hu: "Anya megkért, hogy vegyek gyümölcsöt.", lvl: 3,
+    why: "Kérés után <b>să</b> jön: m-a rugat <b>să</b> cumpăr (megkért, hogy vegyek).", wr: "După „m-a rugat” urmează <b>să</b>: să cumpăr." },
   { l: "u2_c", s: "Mama-cangur are un ___.", a: "buzunar", o: ["buzunar", "cort", "tort"], hu: "A kengurumamának erszénye van.", lvl: 1,
     why: "A kengurumama a kicsinyét a <b>zsebében</b> (erszényében) hordja: buzunar.", wr: "Mama-cangur are un <b>buzunar</b>." },
   // Unit I, lessons with little material of their own (textbook 9, 12-17)
@@ -3573,6 +3584,59 @@ const RO_FILL = [
 // punctuation pin the ends, so each sentence has one right order (`alt` lists
 // any other accepted order).
 const RO_ORDER = [
+  // ---- from the workbook (munkafüzet) pages not taken over yet, and 5-6 word ones for lessons e and s
+  // workbook 8: drum lung, glob rotund, fotoliu nou, nor gri
+  { l: "u1_citesc", s: "Globul este rotund.", hu: "A földgömb kerek.", lvl: 1 },
+  { l: "u1_citesc", s: "Norul este gri.", hu: "A felhő szürke.", lvl: 1 },
+  { l: "u1_citesc", s: "Fotoliul bunicului este nou.", hu: "A nagypapa fotelje új.", lvl: 2 },
+  // workbook 9 and 11
+  { l: "u2_a", s: "Mama are o bluză roz.", hu: "Anyának rózsaszín blúza van.", lvl: 1 },
+  { l: "u2_a", s: "Fata adoarme repede.", hu: "A lány gyorsan elalszik.", lvl: 1 },
+  { l: "u2_a", s: "Oana vine de la patinoar.", hu: "Oana a korcsolyapályáról jön.", lvl: 2 },
+  { l: "u2_a", s: "Pe patinoar sunt multe fete.", hu: "A korcsolyapályán sok lány van.", lvl: 2 },
+  // workbook 13 and 14
+  { l: "u2_e", s: "Fetele vor zbura la mare.", hu: "A lányok a tengerhez fognak repülni.", lvl: 2 },
+  { l: "u2_e", s: "Eduard va pilota avionul.", hu: "Eduard fogja vezetni a repülőt.", lvl: 2 },
+  { l: "u2_e", s: "Marea e departe, dealul e aproape.", hu: "A tenger messze van, a domb közel.", lvl: 3 },
+  { l: "u2_e", s: "Pilotul vede avionul cel mare.", hu: "A pilóta látja a nagy repülőt.", lvl: 2 },
+  { l: "u2_e", s: "Fetele au multe valize grele.", hu: "A lányoknak sok nehéz bőröndjük van.", lvl: 2 },
+  { l: "u2_e", s: "Avionul alb este foarte mare.", hu: "A fehér repülő nagyon nagy.", lvl: 2 },
+  // workbook 15-17: melc mic, covor colorat, copil cuminte; the animal riddles; Croco
+  { l: "u2_c", s: "Melcul este mic.", hu: "A csiga kicsi.", lvl: 1 },
+  { l: "u2_c", s: "Covorul este colorat.", hu: "A szőnyeg színes.", lvl: 1 },
+  { l: "u2_c", s: "Copilul este cuminte.", hu: "A gyerek szófogadó.", lvl: 1 },
+  { l: "u2_c", s: "Cangurul nu vede prea bine.", hu: "A kenguru nem lát túl jól.", lvl: 2 },
+  { l: "u2_c", s: "Elefantul e un animal mare.", hu: "Az elefánt nagy állat.", lvl: 2 },
+  { l: "u2_c", s: "Furnica e un animal foarte harnic.", hu: "A hangya nagyon szorgalmas állat.", lvl: 3 },
+  { l: "u2_c", s: "Croco nu are prieten.", hu: "Crocónak nincs barátja.", lvl: 2 },
+  // workbook 20
+  { l: "u2_i", s: "Ei merg la teatru luni.", hu: "Ők hétfőn színházba mennek.", lvl: 2 },
+  { l: "u2_i", s: "Tu ai luat ieri ardei.", hu: "Te tegnap paprikát vettél.", lvl: 2 },
+  // workbook 21-23, and 5-6 word ones for lesson s
+  { l: "u2_s", s: "Sania lui Sebastian este verde.", hu: "Sebastian szánkója zöld.", lvl: 2 },
+  { l: "u2_s", s: "Soarele s-a ascuns printre nori.", hu: "A nap elbújt a felhők között.", lvl: 2 },
+  { l: "u2_s", s: "Pisica s-a urcat pe balansoar.", hu: "A macska felmászott a mérleghintára.", lvl: 2 },
+  { l: "u2_s", s: "Silvia va vindeca bolnavii.", hu: "Silvia meggyógyítja majd a betegeket.", lvl: 2 },
+  { l: "u2_s", s: "Pompierul va stinge focul.", hu: "A tűzoltó el fogja oltani a tüzet.", lvl: 1 },
+  { l: "u2_s", s: "Medicul va lucra la un spital.", hu: "Az orvos egy kórházban fog dolgozni.", lvl: 2 },
+  { l: "u2_s", s: "Scriitorul scrie povești pentru copii.", hu: "Az író meséket ír gyerekeknek.", lvl: 2 },
+  { l: "u2_s", s: "Pompierul salvează multe case.", hu: "A tűzoltó sok házat ment meg.", lvl: 1 },
+  // workbook 25, 26 and 28
+  { l: "u2_ah", s: "Barza neagră stă pe casă.", hu: "A fekete gólya a házon áll.", lvl: 2 },
+  { l: "u2_ah", s: "Căprioara fricoasă fuge în pădure.", hu: "A félős őz beszalad az erdőbe.", lvl: 2 },
+  { l: "u2_ah", s: "Cureaua nouă e din piele.", hu: "Az új öv bőrből van.", lvl: 2 },
+  { l: "u2_ah", s: "El este atent la ore.", hu: "Ő figyel az órákon.", lvl: 2 },
+  { l: "u2_ah", s: "Ea este o fată frumoasă.", hu: "Ő egy szép lány.", lvl: 2 },
+  { l: "u2_ah", s: "Coco este pasărea lui Călin.", hu: "Coco Călin madara.", lvl: 2 },
+  // workbook 31
+  { l: "u2_j", s: "Copiii se pot juca la club.", hu: "A gyerekek a klubban játszhatnak.", lvl: 2 },
+  // workbook 33-35
+  { l: "u2_recap", s: "Pe plajă am găsit o scoică.", hu: "A strandon találtam egy kagylót.", lvl: 2 },
+  { l: "u2_recap", s: "Mama m-a rugat să cumpăr fructe.", hu: "Anya megkért, hogy vegyek gyümölcsöt.", lvl: 3 },
+  { l: "u2_recap", s: "Mă duc să joc fotbal.", hu: "Megyek focizni.", lvl: 2 },
+  { l: "u2_recap", s: "Bluza elegantă este nouă.", hu: "Az elegáns blúz új.", lvl: 1 },
+  { l: "u2_recap", s: "Clătitele sunt foarte gustoase.", hu: "A palacsinta nagyon finom.", lvl: 1 },
+  { l: "u2_recap", s: "Găleata este plină cu apă.", hu: "A vödör tele van vízzel.", lvl: 2 },
   // short ones, at most 4 words like the Evaluare page (textbook 43), for lessons that had too few
   { l: "u1_vacanta", s: "Am dormit în cort.", hu: "Sátorban aludtam.", lvl: 1 },
   { l: "u1_vacanta", s: "Merg la mare.", hu: "A tengerhez megyek.", lvl: 1 },
@@ -5417,7 +5481,7 @@ const RO_EVAL_ORDER_MIN = 4, RO_EVAL_ORDER_MAX = 6;   // words in a Felmérő se
 let roNameSet = null;
 function roNames() {
   if (roNameSet) return roNameSet;
-  roNameSet = new Set(["Eduard", "Julieta", "Simona", "Jenica", "Silvia", "Claudiu", "Mădălina", "Călin", "Ionel", "Irinel", "Sorin", "Sandu"]);
+  roNameSet = new Set(["Eduard", "Julieta", "Simona", "Jenica", "Silvia", "Claudiu", "Mădălina", "Călin", "Ionel", "Irinel", "Sorin", "Sandu", "Oana", "Croco"]);
   const texts = [...RO_ORDER.map(x => x.s), ...RO_FILL.map(x => x.s), ...RO_DIALOG.flatMap(x => [x.q, x.a]), ...RO_TEXTS.map(x => x.text)];
   for (const t of texts) for (const sen of t.split(/[.!?…]+\s*|[„”]/))
     for (const w of sen.trim().split(/\s+/).slice(1)) { const x = w.replace(/[^\p{L}-]/gu, ''); if (/^\p{Lu}/u.test(x)) roNameSet.add(x); }
