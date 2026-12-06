@@ -995,6 +995,8 @@ button { font-family: var(--body); }
 .ro-slot.filled { color: var(--ink); }
 .ro-slot.correct { color: var(--green-dark); border-bottom-color: var(--green); background: var(--tint-green); }
 .ro-slot.wrong { color: var(--red); border-bottom-color: var(--red); background: var(--tint-red); }
+.ro-pic.ro-colorpic { font-size: clamp(2.4rem, 10vw, 4rem); letter-spacing: .1em; }
+.ro-swatch { margin-left: 18px; padding-left: 18px; border-left: 2px dashed var(--rule); }
 /* the school's marks, Foarte bine / Bine / Suficient / Insuficient */
 .ro-calif { font-family: var(--display); font-weight: bold; border: 2px solid currentColor; border-radius: 6px; padding: 0 6px; margin-left: 6px; }
 .ro-calif.fb { color: var(--green); }
@@ -2603,7 +2605,7 @@ function showResults() {
 }
 
 function replayLesson() {
-  if (state.currentMode === 'ro:test') startRoTest();
+  if (state.currentMode === 'ro:test') (roTest && roTest.kind === 'eval' ? startRoEval : startRoTest)();
   else if (state.currentMode.startsWith('ro:')) startRoLesson(state.currentMode.slice(3));
   else startLesson(state.currentMode);
 }
@@ -3767,6 +3769,34 @@ const RO_DIALOG = [
   { l: "extra", q: "Cât este ceasul?", qh: "Hány óra van?", a: "Este ora opt.", ah: "Nyolc óra van.", lvl: 3, k: "ora" },
 ];
 
+// "Citește! Scrie cuvintele care denumesc desenele!" (textbook page 43, exercise 1): a thing
+// and its colour, where the colour agrees with the noun (valiză maro, frunză neagră, frunze verzi).
+// A noun is [singular, plural, gender, picture, Hungarian]; a neuter noun (n) takes the masculine
+// form in the singular and the feminine one in the plural (un balon roșu, două baloane roșii).
+const RO_COLOR_NOUNS = [
+  ["valiză", "valize", "f", "\u{1F9F3}", "bőrönd"], ["fluture", "fluturi", "m", "\u{1F98B}", "pillangó"],
+  ["frunză", "frunze", "f", "\u{1F343}", "falevél"], ["floare", "flori", "f", "\u{1F338}", "virág"],
+  ["minge", "mingi", "f", "\u{26BD}", "labda"], ["balon", "baloane", "n", "\u{1F388}", "léggömb"],
+  ["mașină", "mașini", "f", "\u{1F697}", "autó"], ["creion", "creioane", "n", "\u{270F}\u{FE0F}", "ceruza"],
+  ["pisică", "pisici", "f", "\u{1F431}", "macska"], ["câine", "câini", "m", "\u{1F436}", "kutya"],
+  ["palton", "paltoane", "n", "\u{1F9E5}", "kabát"], ["umbrelă", "umbrele", "f", "\u{2602}\u{FE0F}", "esernyő"],
+  ["bluză", "bluze", "f", "\u{1F45A}", "blúz"], ["caiet", "caiete", "n", "\u{1F4D3}", "füzet"],
+  ["scaun", "scaune", "n", "\u{1FA91}", "szék"], ["pantof", "pantofi", "m", "\u{1F45E}", "cipő"],
+];
+// a colour: [masc. sg, fem. sg, masc. pl, fem. pl], its colour square, its Hungarian name
+const RO_COLORS = [
+  [["roșu", "roșie", "roșii", "roșii"], "\u{1F7E5}", "piros"], [["albastru", "albastră", "albaștri", "albastre"], "\u{1F7E6}", "kék"],
+  [["verde", "verde", "verzi", "verzi"], "\u{1F7E9}", "zöld"], [["galben", "galbenă", "galbeni", "galbene"], "\u{1F7E8}", "sárga"],
+  [["alb", "albă", "albi", "albe"], "\u{2B1C}", "fehér"], [["negru", "neagră", "negri", "negre"], "\u{2B1B}", "fekete"],
+  [["maro", "maro", "maro", "maro"], "\u{1F7EB}", "barna"], [["mov", "mov", "mov", "mov"], "\u{1F7EA}", "lila"],
+  [["portocaliu", "portocalie", "portocalii", "portocalii"], "\u{1F7E7}", "narancssárga"],
+];
+function roColorPhrase(noun, pl, color) {
+  const [sg, plural, g] = noun;
+  const k = pl ? (g === 'm' ? 2 : 3) : (g === 'f' ? 1 : 0);
+  return `${pl ? plural : sg} ${color[0][k]}`;
+}
+
 // "Completează enunțurile cu cuvintele potrivite! Atenție, un cuvânt este în plus!" (textbook
 // page 43): one word list for three sentences, each word used once, one word left over.
 // items are [sentence with ___, answer, Hungarian]. Every word must fit exactly one gap, so
@@ -4189,6 +4219,12 @@ const RO_MODES = {
   syllables: { group: 'words', name: "Szótagokból szó", desc: "Rakd össze a szót darabokból", emoji: "\u{1F9E9}", spine: 'orange',
     task: ["Formează cuvântul din silabe!", "Rakd össze a szót a szótagokból!"],
     build: l => pickWords(roPool(), 8), render: renderRoSyllables },
+  colors: { group: 'words', name: "Milyen színű?", desc: "Tárgy és szín: valiză maro, frunze verzi", emoji: "\u{1F3A8}", spine: 'violet',
+    task: ["Citește! Alege cuvintele care denumesc desenul!", "Olvasd el, és válaszd ki, mi van a rajzon, és milyen színű!"],
+    build: l => roColorItems(l, 8), render: renderRoColors },
+  picwrite: { group: 'words', name: "Írd le a rajzot!", desc: "Csak a rajz látszik, magyar szó nélkül", emoji: "\u{1F58D}\u{FE0F}", spine: 'pink',
+    task: ["Scrie denumirea desenului!", "Írd le románul, mi van a rajzon!"],
+    build: l => pickWords(roPicWritePool(), 8), render: () => renderRoWrite(true) },
   split: { group: 'words', name: "Szótagolás", desc: "Bontsd szótagokra a szót", emoji: "\u{2702}\u{FE0F}", spine: 'green',
     task: ["Desparte cuvântul în silabe!", "Bontsd szótagokra a szót! Koppints a betűk közé, ahol egy szótag véget ér."],
     build: l => pickWords(roSplitPool(l), 8), render: renderRoSplit },
@@ -4369,7 +4405,8 @@ function renderRoHome() {
       <span class="emoji">${emoji}</span><span class="cat-name">${name}</span>${extra}<span class="cat-count">${sub}</span>
     </button>`;
   const items = has => [RO_FILL, RO_ORDER, RO_DIALOG, RO_TEXTS].reduce((n, l) => n + l.filter(has).length, 0);
-  const bestOf = key => { const m = ro.tests.filter(t => t.lesson === key); return m.length ? Math.max(...m.map(t => t.score)) : null; };
+  // best scores: the normal Dolgozat and the Felmérő (kind: 'eval') are kept apart
+  const bestOf = (key, kind) => { const m = ro.tests.filter(t => (t.lesson || null) === key && (t.kind || null) === (kind || null)); return m.length ? Math.max(...m.map(t => t.score)) : null; };
   const pages = ([a, b]) => a === b ? `${a}.` : `${a}–${b}.`;
 
   // "Eddig tanultuk": the lesson he has reached; later lessons stay open but greyed
@@ -4428,9 +4465,11 @@ function renderRoHome() {
   // a book lesson, a unit's Recapitulare (= Evaluare) and an extra lesson each have their own test and best score
   const lesson = roLesson(), info = lesson && roLessonInfo(lesson);
   const recap = lesson && RO_LESSONS[lesson] && RO_LESSONS[lesson].kind === 'recap';
-  const best = lesson ? bestOf(lesson) : (() => { const m = ro.tests.filter(t => !t.lesson); return m.length ? Math.max(...m.map(t => t.score)) : null; })();
+  const best = bestOf(lesson), bestEval = bestOf(lesson, 'eval');
   document.getElementById('roTestModes').innerHTML = `<button class="mode-btn spine-red" onclick="startRoTest()">
-    \u{1F4CB} ${recap ? `Evaluare: ${RO_LESSONS[lesson].unit.unit}. egység` : `Dolgozat${lesson ? `: ${info.name}` : ''}`}<span class="mode-desc">${recap ? 'Az egység minden leckéjéből' : lesson ? 'A lecke minden feladatfajtájából' : taught ? 'Az eddig tanult leckékből, minden feladatfajtából' : 'Minden feladatfajtából'} egy, összesen 100 pont${best === null ? '' : `. Legjobb eredményed: ${best} pont`}</span></button>`;
+    \u{1F4CB} ${recap ? `Dolgozat: ${RO_LESSONS[lesson].unit.unit}. egység` : `Dolgozat${lesson ? `: ${info.name}` : ''}`}<span class="mode-desc">${recap ? 'Az egység minden leckéjéből' : lesson ? 'A lecke minden feladatfajtájából' : taught ? 'Az eddig tanult leckékből, minden feladatfajtából' : 'Minden feladatfajtából'} egy, összesen 100 pont${best === null ? '' : `. Legjobb eredményed: ${best} pont`}</span></button>
+    <button class="mode-btn spine-red" onclick="startRoEval()">
+    \u{1F4DD} Evaluare – Felmérő${recap ? `: ${RO_LESSONS[lesson].unit.unit}. egység` : lesson ? `: ${info.name}` : ''}<span class="mode-desc">Mint a tankönyv 43. oldala: öt feladatfajta, mindegyikből három, 15 feladat, 100 pont, minősítéssel${bestEval === null ? '' : `. Legjobb eredményed: ${bestEval} pont ${roCalif(bestEval).short}`}</span></button>`;
 
   const all = getRoAll();
   const w = all[Math.floor(Date.now() / 86400000) % all.length];
@@ -4655,6 +4694,48 @@ function renderRoPic() {
   roRound.ask = `${word.pic} Mi van a rajzon?`;
   document.getElementById('lessonArea').innerHTML = `<div class="ro-ex">
     ${roTask('pic')}<div class="ro-pic">${word.pic}</div>${roChoiceHtml(roRound.q)}</div>`;
+}
+
+// pictures that name one clear thing: no phrases, verbs, qualities, colours, days or instruction words
+function roPicWritePool() {
+  const skip = new Set(['culori', 'insusiri', 'actiuni', 'exercitii', 'zile'].flatMap(k => RO_WORDS[k].words));
+  const ok = w => w.pic && !w.ro.includes(' ') && !skip.has(w);
+  const mine = roPool().filter(ok);
+  return mine.length >= 4 ? mine : getRoAll().filter(ok);
+}
+// a thing (its own words first, else any), one or three of it (from level 2), and a colour
+function roColorItems(level, n) {
+  const words = new Set(roPool().map(w => w.ro));
+  const mine = RO_COLOR_NOUNS.filter(c => words.has(c[0]));
+  const nouns = shuffle(mine.length >= 3 ? mine : RO_COLOR_NOUNS).slice(0, n);
+  return nouns.map(noun => ({ noun, pl: level > 1 && Math.random() < 0.5, color: RO_COLORS[Math.floor(Math.random() * RO_COLORS.length)] }));
+}
+function renderRoColors() {
+  const it = state.lessonWords[state.lessonStep];
+  const { noun, pl, color } = it;
+  const right = roColorPhrase(noun, pl, color);
+  const otherColor = shuffle(RO_COLORS.filter(c => c !== color));
+  // wrong options: the same thing in another colour, and (from level 2) the other number in the same colour
+  const wrong = [roColorPhrase(noun, pl, otherColor[0]),
+    roRound.level > 1 ? roColorPhrase(noun, !pl, color) : roColorPhrase(noun, pl, otherColor[1])];
+  const opts = shuffle([right, ...wrong]);
+  const one = roColorPhrase(noun, false, color), many = roColorPhrase(noun, true, color);
+  const pics = pl ? noun[3].repeat(3) : noun[3];
+  roRound.q = {
+    word: null, opts, correct: opts.indexOf(right), cls: 'stack',
+    onRight: () => speakRomanian(right),
+    explain: () => tr(
+      `A rajzon ${pl ? 'több' : 'egy'} ${color[2]} ${noun[4]} van: <b>${right}</b> ${sayBtn(right)}<br>
+       A szín igazodik a szóhoz: egy: <b>${one}</b>, több: <b>${many}</b>.`,
+      `În desen ${pl ? 'sunt mai multe' : 'este un singur lucru'}: <b>${right}</b> ${sayBtn(right)}<br>
+       Culoarea se potrivește cu cuvântul: unul: <b>${one}</b>, mai multe: <b>${many}</b>.`),
+  };
+  roRound.ask = `${pics} ${color[1]}`;
+  document.getElementById('lessonArea').innerHTML = `<div class="ro-ex">
+    ${roTask('colors')}
+    <div class="ro-pic ro-colorpic">${pics}<span class="ro-swatch" title="${tr('színe', 'culoarea')}">${color[1]}</span></div>
+    ${ro.only ? '' : `<div class="ro-sub">${tr('A négyzet mutatja a színét.', '')}</div>`}
+    ${roChoiceHtml(roRound.q)}</div>`;
 }
 
 function renderRoListen() {
@@ -5114,14 +5195,15 @@ function renderRoRead() {
 // keyboard is never a dead end; a missing ă/ș/ț is still pointed out.
 function roCanon(s) { return s.toLowerCase().trim().replace(/\s+/g, ' ').replace(/ş/g, 'ș').replace(/ţ/g, 'ț'); }
 
-function renderRoWrite() {
+// picOnly: "Scrie denumirea fiecărui desen!" (textbook page 43), the picture without the Hungarian word
+function renderRoWrite(picOnly) {
   const word = state.lessonWords[state.lessonStep];
   const hint = [...word.ro].map((c, i) => i === 0 ? c : c === ' ' ? '&nbsp;' : '_').join(' ');
-  Object.assign(roRound, { ask: `${word.pic || ''} ${word.hu}`, right: word.ro, word });
+  Object.assign(roRound, { ask: picOnly ? `${word.pic} ?` : `${word.pic || ''} ${word.hu}`, right: word.ro, word });
   document.getElementById('lessonArea').innerHTML = `<div class="ro-ex">
-    ${roTask('write')}
-    ${word.pic ? `<div class="ro-pic">${word.pic}</div>` : ''}
-    <div class="write-prompt">${word.hu}</div>
+    ${roTask(picOnly ? 'picwrite' : 'write')}
+    ${word.pic ? `<div class="ro-pic${picOnly ? ' big' : ''}">${word.pic}</div>` : ''}
+    ${picOnly ? '' : `<div class="write-prompt">${word.hu}</div>`}
     ${roRound.level === 1 ? `<div class="ro-sub">${hint}</div>` : ''}
     <div class="write-input-row">
       <input class="write-input" id="roInput" type="text" placeholder="${tr('román szó...', 'cuvântul în română...')}" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -5287,12 +5369,48 @@ function roTestPick(mode) {
   return m.board ? items : [items[Math.floor(Math.random() * items.length)]];
 }
 
+// "Evaluare – Felmérő": the textbook's Evaluare page (43) as a test, three exercises of each of
+// its five types, grouped like the book's five evaluation boxes. A lesson too small for three
+// draws the rest from its unit, then from everything taught so far.
+const RO_EVAL = [
+  ['colors', "Citește! Alege cuvintele care denumesc desenele!"],
+  ['picwrite', "Scrie denumirea fiecărui desen!"],
+  ['split', "Desparte cuvintele în silabe!"],
+  ['order', "Ordonează cuvintele pentru a forma propoziții corecte!"],
+  ['bank', "Completează enunțurile cu cuvintele potrivite! Atenție, un cuvânt este în plus!"],
+];
+function roEvalPick(mode, n) {
+  const m = RO_MODES[mode], bl = RO_LESSONS[ro.topic];
+  const recap = bl && bl.unit.lessons.find(l => l.kind === 'recap');
+  const scopes = [ro.topic, recap && recap.key, null];
+  const key = it => it.noun ? it.noun[0] : it.ro || it.s || it.items && it.items[0][0];
+  const got = [], seen = new Set(), saved = ro.topic;
+  try {
+    for (const sc of scopes) {
+      if (got.length >= n) break;
+      ro.topic = sc === undefined ? null : sc;
+      for (const it of m.build(roLevel(mode))) {
+        if (got.length >= n) break;
+        if (!seen.has(key(it))) { seen.add(key(it)); got.push(it); }
+      }
+    }
+  } finally { ro.topic = saved; }
+  return got;
+}
+function startRoEval() {
+  const exercises = [];
+  RO_EVAL.forEach(([mode], g) => roEvalPick(mode, 3).forEach(it => exercises.push({ mode, items: [it], group: g })));
+  roStartTest(exercises, 'eval');
+}
+
 function startRoTest() {
+  roStartTest(Object.keys(RO_MODES).map(mode => ({ mode, items: roTestPick(mode) })).filter(e => e.items), null);
+}
+function roStartTest(exercises, kind) {
   stopTimer();
   abortVoice();
-  const exercises = Object.keys(RO_MODES).map(mode => ({ mode, items: roTestPick(mode) })).filter(e => e.items);
   roTestPoints(exercises.length).forEach((p, i) => exercises[i].pts = p);
-  roTest = { exercises, step: 0, answers: [], lesson: roLesson() };
+  roTest = { exercises, step: 0, answers: [], lesson: roLesson(), kind };
   roRound = null;
   state.currentMode = 'ro:test';
   showScreen('lessonScreen');
@@ -5302,9 +5420,12 @@ function startRoTest() {
   document.getElementById('lessonScore').textContent = `0/${exercises.length}`;
   document.getElementById('lessonArea').innerHTML = `<div class="ro-test-intro">
     <div class="results-emoji">\u{1F4CB}</div>
-    <h2>${tr('Dolgozat', 'Test')}${roTest.lesson ? `: ${roLessonInfo(roTest.lesson).name}` : ''}</h2>
-    <p>${tr(`${exercises.length} feladat jön, minden feladatfajtából egy. Összesen 100 pontot lehet szerezni.`,
-            `Urmează ${exercises.length} exerciții, câte unul din fiecare fel. Poți obține 100 de puncte.`)}</p>
+    <h2>${kind === 'eval' ? 'Evaluare – Felmérő' : tr('Dolgozat', 'Test')}${roTest.lesson ? `: ${roLessonInfo(roTest.lesson).name}` : ''}</h2>
+    <p>${kind === 'eval'
+      ? tr(`${exercises.length} feladat jön, mint a tankönyv 43. oldalán: öt feladatfajta, mindegyikből három. Összesen 100 pontot lehet szerezni, a végén minősítéssel (Foarte bine, Bine, Suficient).`,
+           `Urmează ${exercises.length} exerciții, ca la pagina 43: cinci feluri, câte trei din fiecare. Poți obține 100 de puncte și un calificativ.`)
+      : tr(`${exercises.length} feladat jön, minden feladatfajtából egy. Összesen 100 pontot lehet szerezni.`,
+           `Urmează ${exercises.length} exerciții, câte unul din fiecare fel. Poți obține 100 de puncte.`)}</p>
     <ul>
       <li>${tr('Közben nem mondom meg, jó-e a válasz, úgyhogy gondold át nyugodtan!', 'Nu îți spun pe parcurs dacă ai răspuns bine. Gândește-te liniștit!')}</li>
       <li>${tr('Ha valamit nem tudsz, kihagyhatod.', 'Dacă nu știi ceva, poți sări peste.')}</li>
@@ -5321,6 +5442,7 @@ function roTestShow() {
   roRound = { mode: ex.mode, level: roLevel(ex.mode), test: true, answered: false, requeued: new Set(), showHu: false };
   RO_MODES[ex.mode].render();
   const area = document.querySelector('#lessonArea .ro-ex');
+  if (ex.group !== undefined) area.insertAdjacentHTML('afterbegin', `<div class="ro-test-step">${tr(`<b>${ex.group + 1}. feladat</b> a tankönyv 43. oldaláról`, `<b>Exercițiul ${ex.group + 1}</b> de la pagina 43`)}</div>`);
   area.insertAdjacentHTML('afterbegin', `<div class="ro-test-step">${tr(
     `Feladat: <b>${t.step + 1}</b> / ${n}, ${ex.pts} pont`, `Exercițiul <b>${t.step + 1}</b> din ${n}, ${ex.pts} puncte`)}</div>`);
   area.insertAdjacentHTML('beforeend', `<button class="ro-skip" onclick="roTestSkip()">${tr('Nem tudom, kihagyom', 'Nu știu, sar peste')}</button>`);
@@ -5375,8 +5497,10 @@ function roTestFinish() {
   g.noted = g.rows.flatMap(r => r.a.missed || (r.got < r.pts && r.a.word ? [r.a.word.ro] : []));
   g.noted.forEach(roNoteMiss);
   g.lesson = roTest.lesson;
+  g.kind = roTest.kind;
   const entry = { date: new Date().toISOString().slice(0, 10), score: g.score };
   if (g.lesson) entry.lesson = g.lesson;
+  if (g.kind) entry.kind = g.kind;
   ro.tests = [...ro.tests, entry].slice(-20);
   saveState();
   roTestRender(g);
@@ -5409,7 +5533,7 @@ function roTestRender(g) {
   };
   document.getElementById('roTestRes').innerHTML = `
     <div class="results-emoji">${emoji}</div>
-    <h2>Kész a dolgozat! ${title}</h2>
+    <h2>${g.kind === 'eval' ? 'Kész a felmérő!' : 'Kész a dolgozat!'} ${title}</h2>
     ${g.lesson ? `<p class="res-mode">${roLessonInfo(g.lesson).emoji} Lecke: ${roLessonInfo(g.lesson).name}</p>` : ''}
     <p style="color: var(--ink-soft);">${sub}</p>
     <div class="results-stats">
@@ -5419,12 +5543,17 @@ function roTestRender(g) {
     </div>
     <p class="setting-hint always">Calificativul obținut: <b>${roCalif(g.score).name}</b>. A minősítés a pontokból jön, mint az iskolai dolgozatokon: Foarte bine 85 ponttól, Bine 65-től, Suficient 45-től.</p>
     <div class="results-btns">
-      <button class="result-btn again" onclick="startRoTest()">\u{1F504} Új dolgozat</button>
+      <button class="result-btn again" onclick="${g.kind === 'eval' ? 'startRoEval()' : 'startRoTest()'}">\u{1F504} ${g.kind === 'eval' ? 'Új felmérő' : 'Új dolgozat'}</button>
       ${mistakes.length ? `<button class="result-btn home-btn" onclick="document.getElementById('roReview').scrollIntoView({ behavior: 'smooth' })">\u{1F50D} Hibák átnézése</button>` : ''}
       <button class="result-btn home-btn" onclick="goHome()">\u{1F3E0} Főoldal</button>
     </div>
     <div class="ro-breakdown">
-      ${g.rows.map(r => `<div class="ro-brow ${r.got === r.pts ? '' : r.got > 0 ? 'part' : 'bad'}">
+      ${g.kind === 'eval' ? RO_EVAL.map(([mode, text], i) => {
+        const rows = g.rows.filter(r => r.group === i), got = rows.reduce((n, r) => n + r.got, 0), pts = rows.reduce((n, r) => n + r.pts, 0);
+        if (!rows.length) return '';
+        return `<div class="ro-brow ${got === pts ? '' : got > 0 ? 'part' : 'bad'}">
+          <span>${i + 1}. ${RO_MODES[mode].emoji} ${text}</span><span class="pts">${got} / ${pts} pont${roCalif(pts ? 100 * got / pts : 0).html}</span></div>`;
+      }).join('') : g.rows.map(r => `<div class="ro-brow ${r.got === r.pts ? '' : r.got > 0 ? 'part' : 'bad'}">
         <span>${mark(r)} ${RO_MODES[r.mode].emoji} ${RO_MODES[r.mode].name}</span><span class="pts">${r.got} / ${r.pts} pont${roCalif(r.pts ? 100 * r.got / r.pts : 0).html}</span></div>`).join('')}
     </div>
     <section class="ro-review" id="roReview">

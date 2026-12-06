@@ -248,6 +248,18 @@ leaderboards (Romanian rounds are always untimed: they are for learning, with ex
   practice and test both hand in with a button, the test scores per right sentence. Write every
   `RO_BANK` set so each word fits exactly one gap and the extra word fits none (never two
   adjectives of one gender or two colours that could swap); each set has `l`, `lvl`, `why` / `wr`.
+- **Evaluare – Felmérő** (`startRoEval()`, `RO_EVAL`): a second test button that reproduces the
+  Evaluare page (textbook 43): its five exercise types (`colors`, `picwrite`, `split`, `order`,
+  `bank`), three of each, 15 exercises for 100 points, graded per type like the book's five
+  evaluation boxes plus an overall calificativ. `roEvalPick()` takes three distinct items from the
+  selected lesson, then its unit, then everything taught. Both tests share `roStartTest()`; a
+  Felmérő score is saved with `kind: 'eval'` and has its own best score.
+  **Milyen színű?** (`colors`, `renderRoColors()`, data `RO_COLOR_NOUNS` / `RO_COLORS`): a picture
+  (one or three of a thing) and a colour square; the options differ in colour and, from level 2,
+  in number, so the colour has to agree with the noun (`roColorPhrase()`: a neuter noun takes the
+  masculine form in the singular and the feminine one in the plural). **Írd le a rajzot!**
+  (`picwrite`): Írás with the picture only (`renderRoWrite(true)`, `roPicWritePool()` skips
+  qualities, verbs, colours, days and instruction words).
 - **Calificative**: Dolgozat results also show the school mark (`roCalif()`, `RO_CALIF`):
   Foarte bine from 85 points, Bine from 65, Suficient from 45, else Insuficient, overall and per
   exercise, and beside a lesson's best score.
