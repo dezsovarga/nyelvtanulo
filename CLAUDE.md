@@ -209,7 +209,10 @@ leaderboards (Romanian rounds are always untimed: they are for learning, with ex
   give an `alt` for every other valid word order.
 - **Book lessons** (`images_ro/scenarios/`): a lesson is an `RO_WORDS` topic with `lesson:
   "<photo path>"`, currently `talalkozas` (Találkozáskor / La întâlnire, `talalkozaskor.jpg`) and `culcare`
-  (Lefekvés / Vremea culcării, `lefekves.jpg`). Lessons are listed under **Leckék a könyvből** instead of the topic grid, and `roLesson()` makes the selection strict:
+  (Lefekvés / Vremea culcării, `lefekves.jpg`), plus `joaca` (Játszunk! / Hai la joacă!), built from
+  workbook pages 27–35 rather than one scene: the letter j, the groups ua/uă, the Lego and Surpriza texts,
+  masculine/feminine adjectives (rotund/rotundă) and o grădină / grădina mea. An optional `src` ("munkafüzet, 27–35. oldal")
+  is shown in the lesson note. The letter drill (`RO_SPOTS`) gained `j` (sounds like Hungarian zs) and `uă` for it. Lessons are listed under **Leckék a könyvből** instead of the topic grid, and `roLesson()` makes the selection strict:
   `pickItems()` and `roPickText()` use only items tagged `t: "<key>"` (lower levels first, the
   rest when too few), dialogue distractors come from the lesson (and goodbye-type dialogues share `k: "bye"`), and the Dolgozat becomes that
   lesson's test (its scores carry `lesson`, so it has its own best score). `uses: [ro…]`
