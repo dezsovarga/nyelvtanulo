@@ -35,8 +35,12 @@ through the affected game mode in the browser.
 |---|---|
 | `index.html` | The entire application |
 | `WhatsApp Image 2026-05-10 at *.jpeg` | Photos of the school worksheets the vocabulary was transcribed from — source material, not used at runtime |
-| `images_ro/*.jpg`, `images_ro/scenarios/*.jpg` | Pages of the child's Romanian workbook (grade 2, units 1–2). The Romanian exercise types and content are modelled on them, not copied — source material, not used at runtime |
+| `images_ro/work_book/<page>.jpg` | The child's Romanian workbook (caiet, grade 2, units 1–2, pages 3–26), with his own answers written in. The Romanian exercise types and content are modelled on them, not copied |
+| `images_ro/book/<page>.jpg` | The matching Romanian textbook (manual, pages 9–43). Workbook tasks often say "pe baza textului din manual" and refer to these pages |
+| `images_ro/scenarios/*.jpg` | Single scenes from the book that each became a **Book lesson** (see the Romanian section) |
 | `.claude/settings.local.json` | Permissions (allows `open *`) |
+
+All `images_ro/` photos are source material, never loaded at runtime (only the `lesson` path is shown as text). Files in `book/` and `work_book/` are named by the page number printed on the page, so the two folders share numbers; when adding photos, rename them the same way.
 
 The vocabulary in `WORDS` comes from those worksheet photos (e.g. the `tiere` list matches the
 "Tiere" sheet 1:1, in order). If asked to add words from a new photo, read the image and
