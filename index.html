@@ -4712,21 +4712,24 @@ function roPicWritePool() {
   const mine = roPool().filter(ok);
   return mine.length >= 4 ? mine : getRoAll().filter(ok);
 }
-// a thing (its own words first, else any), one or three of it (from level 2), and a colour
+// a thing (its own words first, else any), one or three of it (plural half the time, at every
+// level: frunză verde / frunze verzi), and a colour
 function roColorItems(level, n) {
   const words = new Set(roPool().map(w => w.ro));
   const mine = RO_COLOR_NOUNS.filter(c => words.has(c[0]));
   const nouns = shuffle(mine.length >= 3 ? mine : RO_COLOR_NOUNS).slice(0, n);
-  return nouns.map(noun => ({ noun, pl: level > 1 && Math.random() < 0.5, color: RO_COLORS[Math.floor(Math.random() * RO_COLORS.length)] }));
+  return nouns.map(noun => ({ noun, pl: Math.random() < 0.5, color: RO_COLORS[Math.floor(Math.random() * RO_COLORS.length)] }));
 }
 function renderRoColors() {
   const it = state.lessonWords[state.lessonStep];
   const { noun, pl, color } = it;
   const right = roColorPhrase(noun, pl, color);
   const otherColor = shuffle(RO_COLORS.filter(c => c !== color));
-  // wrong options: the same thing in another colour, and (from level 2) the other number in the same colour
-  const wrong = [roColorPhrase(noun, pl, otherColor[0]),
-    roRound.level > 1 ? roColorPhrase(noun, !pl, color) : roColorPhrase(noun, pl, otherColor[1])];
+  // wrong options, as on textbook page 43: the same thing in another colour, and the other number
+  // in the same colour (frunză verde for frunze verzi), so he has to count and match the ending;
+  // level 3 adds the other number in another colour
+  const wrong = [roColorPhrase(noun, pl, otherColor[0]), roColorPhrase(noun, !pl, color)];
+  if (roRound.level === 3) wrong.push(roColorPhrase(noun, !pl, otherColor[1]));
   const opts = shuffle([right, ...wrong]);
   const one = roColorPhrase(noun, false, color), many = roColorPhrase(noun, true, color);
   const pics = pl ? noun[3].repeat(3) : noun[3];
@@ -5413,7 +5416,12 @@ function roEvalPick(mode, n) {
 }
 function startRoEval() {
   const exercises = [];
-  RO_EVAL.forEach(([mode], g) => roEvalPick(mode, 3).forEach(it => exercises.push({ mode, items: [it], group: g })));
+  RO_EVAL.forEach(([mode], g) => {
+    const items = roEvalPick(mode, 3);
+    // exercise 1 always has both a singular and a plural (valiză maro, frunze verzi)
+    if (mode === 'colors') items.forEach((it, i) => { if (i < 2) it.pl = i === 1; });
+    items.forEach(it => exercises.push({ mode, items: [it], group: g }));
+  });
   roStartTest(exercises, 'eval');
 }
 

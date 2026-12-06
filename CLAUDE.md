@@ -256,8 +256,9 @@ leaderboards (Romanian rounds are always untimed: they are for learning, with ex
   `RO_EVAL_ORDER_MAX` (4) words, like the book's page, and never adds the level-3 extra word. Both tests share `roStartTest()`; a
   Felmérő score is saved with `kind: 'eval'` and has its own best score.
   **Milyen színű?** (`colors`, `renderRoColors()`, data `RO_COLOR_NOUNS` / `RO_COLORS`): a picture
-  (one or three of a thing) and a colour square; the options differ in colour and, from level 2,
-  in number, so the colour has to agree with the noun (`roColorPhrase()`: a neuter noun takes the
+  (one or three of a thing, plural half the time at every level) and a colour square; the options
+  are another colour and the other number in the same colour (level 3 adds a fourth), so the colour
+  has to agree with the noun, and the Felmérő always has one singular and one plural (`roColorPhrase()`: a neuter noun takes the
   masculine form in the singular and the feminine one in the plural). **Írd le a rajzot!**
   (`picwrite`): Írás with the picture only (`renderRoWrite(true)`, `roPicWritePool()` skips
   qualities, verbs, colours, days and instruction words).
