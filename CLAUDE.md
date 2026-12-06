@@ -37,7 +37,8 @@ through the affected game mode in the browser.
 | `WhatsApp Image 2026-05-10 at *.jpeg` | Photos of the school worksheets the vocabulary was transcribed from — source material, not used at runtime |
 | `images_ro/work_book/<page>.jpg` | The child's Romanian workbook (caiet, grade 2, units 1–2, pages 3–35), with his own answers written in. The Romanian exercise types and content are modelled on them, not copied |
 | `images_ro/book/<page>.jpg` | The matching Romanian textbook (manual, pages 9–43). Workbook tasks often say "pe baza textului din manual" and refer to these pages |
-| `images_ro/scenarios/*.jpg` | Single scenes from the book that each became a **Book lesson** (see the Romanian section) |
+| `images_ro/scenarios/*.jpg` | Two single picture scenes that became the **extra lessons** Találkozáskor and Lefekvés |
+| `images_ro/cuprins.jpg` | The textbook's table of contents (page 4), the source of `RO_BOOK` |
 | `.claude/settings.local.json` | Permissions (allows `open *`) |
 
 All `images_ro/` photos are source material, never loaded at runtime (only the `lesson` path is shown as text). Files in `book/` and `work_book/` are named by the page number printed on the page, so the two folders share numbers; when adding photos, rename them the same way.
@@ -177,10 +178,12 @@ leaderboards (Romanian rounds are always untimed: they are for learning, with ex
   opens, and `stats()` returns `state` or `ro`, so points / learned words / best streak are kept
   per section. `switchSection()` is the tab handler.
 - **Storage**: `germanHunRomanian` = `{ totalPoints, wordsLearned[], bestStreak, levels, miss,
-  readDone, only, tests }` via `loadRo()` / `saveRo()` (called from `loadState()` / `saveState()`).
-  `levels[mode]` is 1–3; `miss[word]` counts mistakes; `readDone[textId]` counts reads.
+  readDone, only, tests, topic, upTo }` via `loadRo()` / `saveRo()` (called from `loadState()` / `saveState()`).
+  `levels[mode]` is 1–3; `miss[word]` counts mistakes; `readDone[textId]` counts reads; `topic` is
+  the selected lesson / theme and `upTo` the "Eddig tanultuk" lesson (both dropped on load if the
+  key no longer exists).
 - **Content** (data only, add freely):
-  - `RO_WORDS`: topics; each word is `[syllables, hungarian, emojiPicture]`, e.g.
+  - `RO_WORDS`: themes (and the two extra lessons); every word lives in exactly one theme. Each word is `[syllables, hungarian, emojiPicture]`, e.g.
     `["ca-să", "ház", "\u{1F3E0}"]`. The hyphenated syllables are the single source: the plain
     word, the syllable game and speech derive from them, so **syllabify correctly** (school rules:
     `ia`, `ie`, `ea`, `oa`, `iu` stay in one syllable; a final short `i` is not its own syllable:
@@ -188,7 +191,8 @@ leaderboards (Romanian rounds are always untimed: they are for learning, with ex
     keep pictures unique too. The `exercitii` topic teaches the workbook's instruction verbs.
   - `RO_FILL` (gap fill, with a Hungarian `why`), `RO_ORDER` (sentence building), `RO_DIALOG`
     (question/answer pairs), `RO_TEXTS` (reading texts with true/false and multiple-choice
-    questions; `o[0]` is the right option). Each item has `lvl` 1–3 and an optional topic `t`.
+    questions; `o[0]` is the right option). Each item has `lvl` 1–3, its book lesson `l` (an
+    `RO_BOOK` key, or `"extra"` for material not tied to the book) and an optional theme `t`.
   - `RO_SPOTS` / `RO_CONFUSE` / `RO_TIPS`: the letters drilled by Hiányzó betű, the
     Hungarian-speaker mistakes used as wrong options, and the explanation for each.
 - **Exercise types** are `RO_MODES` entries: `build(level)` returns the round's items,
@@ -207,31 +211,40 @@ leaderboards (Romanian rounds are always untimed: they are for learning, with ex
   `RO_TIPS` / `RO_TIPS_RO`. Hungarian stays only where it *is* the exercise (Írás prompt,
   Párosítás column, Hallgasd meg! options); Mondatépítés then hides its Hungarian prompt, so
   give an `alt` for every other valid word order.
-- **Book lessons** (`images_ro/scenarios/`): a lesson is an `RO_WORDS` topic with `lesson:
-  "<photo path>"`, currently `talalkozas` (Találkozáskor / La întâlnire, `talalkozaskor.jpg`) and `culcare`
-  (Lefekvés / Vremea culcării, `lefekves.jpg`), plus `joaca` (Játszunk! / Hai la joacă!), built from
-  workbook pages 27–35 rather than one scene: the letter j, the groups ua/uă, the Lego and Surpriza texts,
-  masculine/feminine adjectives (rotund/rotundă) and o grădină / grădina mea. An optional `src` ("munkafüzet, 27–35. oldal")
-  is shown in the lesson note. The letter drill (`RO_SPOTS`) gained `j` (sounds like Hungarian zs) and `uă` for it.
-  And `manual` (Tankönyv / Din manual, `src` "tankönyv, 9–43. oldal"): the textbook's own reading texts, retold in
-  short sentences with the same characters and facts (Paltonul nou, La aeroport, Cartea cu animale preferate,
-  Filmul, Meseriile preferate, Copiii ascultători, Miau-Miau și Ham-Ham), so the workbook's A/F questions about
-  them work as reading questions; plus the question cubes Cine? / Ce? / Unde? / Cum este?, opposites,
-  este / nu este, jobs and their places, meu / mea, and the words of the letter pages. Retell, never copy,
-  textbook texts: the repo is public. Lessons are listed under **Leckék a könyvből** instead of the topic grid, and `roLesson()` makes the selection strict:
-  `pickItems()` and `roPickText()` use only items tagged `t: "<key>"` (lower levels first, the
-  rest when too few), dialogue distractors come from the lesson (and goodbye-type dialogues share `k: "bye"`), and the Dolgozat becomes that
-  lesson's test (its scores carry `lesson`, so it has its own best score). `uses: [ro…]`
-  borrows words another topic already has (same object, so no duplicate word and shared
-  progress; `getRoAll()` de-duplicates), and `phrases` fills the word list shown in
-  `renderRoLessonNote()`. To add a lesson: a topic with `lesson`, its words and phrases, and
-  `t`-tagged `RO_FILL` / `RO_ORDER` / `RO_DIALOG` / `RO_TEXTS` items, enough of each kind for
-  every exercise type at level 1.
+- **The book** (`RO_BOOK`, from `images_ro/cuprins.jpg`): the Romanian home follows the textbook's
+  table of contents, units → lessons, in the order he learns them at school. Unit I *Din nou la
+  școală* (textbook 9–19, workbook 3–8): `u1_vacanta`, `u1_scoala`, `u1_place`, `u1_litere`,
+  `u1_citesc`, `u1_recap`; Unit II *Sunetele și literele a, e, c, i, s, ă, j* (20–43, workbook 9–35):
+  `u2_a` (Paltonul nou, oa), `u2_e` (La aeroport, ea), `u2_c` (Cartea cu animale preferate), `u2_i`
+  (Filmul, ia/ie), `u2_s` (Meseriile preferate), `u2_ah` (Copiii ascultători, ua/uă), `u2_j`
+  (Jocul Lego, Hai la joacă!, Surpriza), `u2_recap`. A lesson has `pages` (textbook), `wb`
+  (workbook), optional `parts`, `phrases` and `letters`, and `words`: a space-separated list of
+  Romanian spellings (multi-word expressions set off with `|`) that resolves to the theme's word
+  objects, so a word exists once and its progress is shared. It owns every item with `l: "<key>"`.
+  A `kind: "recap"` lesson covers its whole unit plus its own items, and its Dolgozat is the unit's
+  Evaluare. `RO_LESSONS` / `RO_LESSON_ORDER` are built from it.
+  - **Selection** is one function, `roScope()`: a book lesson, a unit recap, an extra lesson, a
+    theme, Hibáim, or everything (limited to the lessons up to **Eddig tanultuk**, `ro.upTo`, when
+    it is set). It returns `{ words, has(item), strict, test }`, and `roPool`, `pickItems`,
+    `roOptionsFor`, `roPickText`, the dialogue distractors, `roTestPick` and `startRoTest` all ask
+    it. Lessons are strict (never borrow other content); a theme too small for an exercise borrows
+    from everything. An exercise type with no material in the selected lesson is hidden on the home
+    page and left out of the test (e.g. Olvasás in Unit I, which has no reading texts).
+  - **Letters**: a lesson's `letters` (II.4: `ia`, `ie`) are drilled first by Hiányzó betű
+    (`roFocus()`, `roLetterPool()`); they must be `RO_SPOTS` keys.
+  - **Extra lessons**: `talalkozas` (Találkozáskor) and `culcare` (Lefekvés), from
+    `images_ro/scenarios/`, stay `RO_WORDS` topics with `lesson`, `uses` and `phrases`; their items
+    keep `t: "<key>"` and `l: "extra"`. Themes sit in the folded **Témák** box under the book.
+  - **Texts** from the textbook are retold in short sentences with the same characters and facts,
+    so the workbook's A/F questions about them still work. Retell, never copy: the repo is public.
+  - **To add a book lesson** (Unit III and later): its entry in `RO_BOOK`, any new words in a theme,
+    and `l`-tagged `RO_FILL` / `RO_ORDER` / `RO_DIALOG` / `RO_TEXTS` items, enough of each kind for
+    every exercise type at level 1. Test scores carry `lesson` = the key, so each lesson, unit and
+    extra lesson keeps its own best score (`roLessonInfo()` names them, also old keys).
 - **Dialogue meaning groups**: `RO_DIALOG` items that ask the same thing (`Cum te numești?` /
   `Cum te cheamă?`) share a `k`, and are never offered as each other's wrong options.
 - **Dolgozat (test)**: `startRoTest()` takes one exercise of every `RO_MODES` type (`roTestPick()`:
-  one random item, or the whole board for `board` modes, falling back to all words if the topic
-  is too small) and splits exactly 100 points over them (`roTestPoints()`). The exercises are the
+  one random item, or the whole board for `board` modes, from `roScope()`) and splits exactly 100 points over them (`roTestPoints()`). The exercises are the
   practice renderers themselves, run with `roRound.test = true`: the shared answer paths
   (`roChoose`, `roCheckTiles`, `roCheckWrite`, and `roCheckPairs` for the neutral numbered pairing
   that replaces `matchClick` in a test) then call `roTestAnswer({frac, given, right, explain})`
