@@ -281,8 +281,10 @@ leaderboards (Romanian rounds are always untimed: they are for learning, with ex
   exercise, and beside a lesson's best score.
 - **Dialogue meaning groups**: `RO_DIALOG` items that ask the same thing (`Cum te numești?` /
   `Cum te cheamă?`) share a `k`, and are never offered as each other's wrong options.
-- **Dolgozat (test)**: `startRoTest()` takes one exercise of every `RO_MODES` type (`roTestPick()`:
-  one random item, or the whole board for `board` modes, from `roScope()`) and splits exactly 100 points over them (`roTestPoints()`). The exercises are the
+- **Dolgozat (test)**: `startRoTest()` asks 27 questions covering every `RO_MODES` type:
+  `RO_TEST_COUNT` says how many of each (unlisted types get one). `roTestPick()` takes that many different
+  random items, or the whole board for `board` modes, from `roScope()` (a lesson with too little material
+  gets fewer; the Olvasás questions share one story), and splits exactly 100 points over them (`roTestPoints()`). The exercises are the
   practice renderers themselves, run with `roRound.test = true`: the shared answer paths
   (`roChoose`, `roCheckTiles`, `roCheckWrite`, and `roCheckPairs` for the neutral numbered pairing
   that replaces `matchClick` in a test) then call `roTestAnswer({frac, given, right, explain})`
@@ -291,7 +293,7 @@ leaderboards (Romanian rounds are always untimed: they are for learning, with ex
   exercise can be skipped. `roTestGrade()` is the only place points are added up
   (`round(frac * pts)`, capped per exercise and at 100). Partial credit: matching per right pair,
   Írás half for a right word missing its ă â î ș ț. Results (`roTestScreen`) show the score, a
-  per-exercise breakdown and a Hungarian mistake review (explanations built through `roHu()`);
+  breakdown with one line per type and a Hungarian mistake review (explanations built through `roHu()`);
   missed words go to Hibáim, and scores are kept in `ro.tests` (last 20). No word is asked twice in
   one test (`roUsed`; only a lesson too small for that repeats one), in the Felmérő too. **A new exercise type
   joins the test automatically** if its renderer sets `roRound.ask` (the question shown in the

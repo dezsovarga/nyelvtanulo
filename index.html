@@ -5066,7 +5066,7 @@ function renderRoHome() {
   const recap = lesson && RO_LESSONS[lesson] && RO_LESSONS[lesson].kind === 'recap';
   const best = bestOf(lesson), bestEval = bestOf(lesson, 'eval');
   document.getElementById('roTestModes').innerHTML = `<button class="mode-btn spine-red" onclick="startRoTest()">
-    \u{1F4CB} ${recap ? `Dolgozat: ${RO_LESSONS[lesson].unit.unit}. egység` : `Dolgozat${lesson ? `: ${info.name}` : ''}`}<span class="mode-desc">${recap ? 'Az egység minden leckéjéből' : lesson ? 'A lecke minden feladatfajtájából' : taught ? 'Az eddig tanult leckékből, minden feladatfajtából' : 'Minden feladatfajtából'} egy, összesen 100 pont${best === null ? '' : `. Legjobb eredményed: ${best} pont`}</span></button>
+    \u{1F4CB} ${recap ? `Dolgozat: ${RO_LESSONS[lesson].unit.unit}. egység` : `Dolgozat${lesson ? `: ${info.name}` : ''}`}<span class="mode-desc">${recap ? 'Az egység minden leckéjéből' : lesson ? 'A lecke minden feladatfajtájából' : taught ? 'Az eddig tanult leckékből, minden feladatfajtából' : 'Minden feladatfajtából'}, összesen 100 pont${best === null ? '' : `. Legjobb eredményed: ${best} pont`}</span></button>
     <button class="mode-btn spine-red" onclick="startRoEval()">
     \u{1F4DD} Evaluare – Felmérő${recap ? `: ${RO_LESSONS[lesson].unit.unit}. egység` : lesson ? `: ${info.name}` : ''}<span class="mode-desc">Mint a tankönyv 43. oldala: öt feladatfajta, mindegyikből három, 15 feladat, 100 pont, minősítéssel${bestEval === null ? '' : `. Legjobb eredményed: ${bestEval} pont ${roCalif(bestEval).short}`}</span></button>`;
 
@@ -5948,7 +5948,7 @@ function roCheckPairs() {
 }
 
 // ---------- test (Dolgozat) ----------
-// One exercise of every RO_MODES type, worth 100 points together. The exercises
+// Every RO_MODES type, RO_TEST_COUNT questions of each, worth 100 points together. The exercises
 // are the practice renderers themselves; with roRound.test set, the shared answer
 // paths (roChoose, roCheckTiles, roCheckWrite, roCheckPairs) hand the answer to
 // roTestAnswer() instead of giving feedback. A new exercise type joins the test
@@ -5967,21 +5967,27 @@ function roTestPoints(n) {
   return Array.from({ length: n }, (_, i) => base + (i < extra ? 1 : 0));
 }
 
-// One exercise of a type: the whole board for board modes, one random item otherwise.
-// Falls back to all words when the chosen topic is too small for this type.
+// How many questions a Dolgozat asks of each type; a type not listed here gets one (27 in all).
+const RO_TEST_COUNT = { pic: 2, picwrite: 2, split: 2, write: 3, listen: 3, bank: 2, order: 3, dialog: 2, read: 3 };
+
+// The questions of one type, each a list of items as its renderer wants them: the whole board for
+// board modes, else RO_TEST_COUNT different random items. Three Olvasás questions share one story.
 function roTestPick(mode) {
   const m = RO_MODES[mode];
   const build = () => { const it = m.build(roLevel(mode)); return it.length >= (m.min || 1) ? it : null; };
   let items = build();
   // a theme too small for this exercise borrows from everything; a lesson never does (the type is left out)
   if (!items && ro.topic && !roScope().strict) { const t = ro.topic; ro.topic = null; try { items = build(); } finally { ro.topic = t; } }
-  if (!items) return null;
-  if (!m.board) {   // a word the test does not ask yet, if there is one
-    const fresh = roUsed ? items.filter(it => !roUsed.has(roItemKey(it))) : [];
-    items = [shuffle(fresh.length ? fresh : items)[0]];
+  if (!items) return [];
+  if (!m.board) {   // words the test does not ask yet come first; never the same question twice
+    const all = items, asked = it => roUsed && roUsed.has(roItemKey(it));
+    items = [...shuffle(all.filter(it => !asked(it))), ...shuffle(all.filter(asked))]
+      .filter((it, k, a) => a.findIndex(x => roItemKey(x) === roItemKey(it)) === k)
+      .slice(0, RO_TEST_COUNT[mode] || 1)
+      .sort((a, b) => all.indexOf(a) - all.indexOf(b));
   }
   if (roUsed) items.forEach(it => roUsed.add(roItemKey(it)));
-  return items;
+  return m.board ? [items] : items.map(it => [it]);
 }
 // what an exercise item asks: its word, its coloured thing or its sentence
 function roItemKey(it) { return it.noun ? it.noun[0] : it.ro || it.s || it.q || it.items && it.items[0][0]; }
@@ -6063,7 +6069,7 @@ function startRoTest() {
   try {
     for (const mode of [...first, ...modes.filter(m => !first.includes(m))]) picked[mode] = roTestPick(mode);
   } finally { roUsed = null; }
-  roStartTest(modes.map(mode => ({ mode, items: picked[mode] })).filter(e => e.items), null);
+  roStartTest(modes.flatMap(mode => picked[mode].map(items => ({ mode, items }))), null);
 }
 function roStartTest(exercises, kind) {
   stopTimer();
@@ -6083,8 +6089,8 @@ function roStartTest(exercises, kind) {
     <p>${kind === 'eval'
       ? tr(`${exercises.length} feladat jön, mint a tankönyv 43. oldalán: öt feladatfajta, mindegyikből három. Összesen 100 pontot lehet szerezni, a végén minősítéssel (Foarte bine, Bine, Suficient).`,
            `Urmează ${exercises.length} exerciții, ca la pagina 43: cinci feluri, câte trei din fiecare. Poți obține 100 de puncte și un calificativ.`)
-      : tr(`${exercises.length} feladat jön, minden feladatfajtából egy. Összesen 100 pontot lehet szerezni.`,
-           `Urmează ${exercises.length} exerciții, câte unul din fiecare fel. Poți obține 100 de puncte.`)}</p>
+      : tr(`${exercises.length} feladat jön, minden feladatfajtából legalább egy. Összesen 100 pontot lehet szerezni.`,
+           `Urmează ${exercises.length} exerciții, cel puțin unul din fiecare fel. Poți obține 100 de puncte.`)}</p>
     <ul>
       <li>${tr('Közben nem mondom meg, jó-e a válasz, úgyhogy gondold át nyugodtan!', 'Nu îți spun pe parcurs dacă ai răspuns bine. Gândește-te liniștit!')}</li>
       <li>${tr('Ha valamit nem tudsz, kihagyhatod.', 'Dacă nu știi ceva, poți sări peste.')}</li>
@@ -6180,9 +6186,9 @@ function roTestRender(g) {
   const mistakes = g.rows.filter(r => r.got < r.pts);
   const mark = r => r.got === r.pts ? '\u{2705}' : r.a.skipped ? '\u{23ED}\u{FE0F}' : r.got > 0 ? '\u{1F7E0}' : '\u{274C}';
   const card = r => {
-    const m = RO_MODES[r.mode];
+    const m = RO_MODES[r.mode], nr = g.rows.indexOf(r) + 1;
     return `<div class="ro-mistake">
-      <h4>${m.emoji} ${m.name}, ${r.got} / ${r.pts} pont</h4>
+      <h4>${nr}. feladat: ${m.emoji} ${m.name}, ${r.got} / ${r.pts} pont</h4>
       <div class="ro-m-task">${m.task[0]}<br>${m.task[1]}</div>
       ${r.a.ask ? `<div class="ro-m-ask">${r.a.ask}</div>` : ''}
       <div class="ro-m-line yours">A te válaszod: <b>${r.a.skipped ? 'kihagytad' : r.a.given || 'nem válaszoltál'}</b></div>
@@ -6212,8 +6218,11 @@ function roTestRender(g) {
         if (!rows.length) return '';
         return `<div class="ro-brow ${got === pts ? '' : got > 0 ? 'part' : 'bad'}">
           <span>${i + 1}. ${RO_MODES[mode].emoji} ${text}</span><span class="pts">${got} / ${pts} pont${roCalif(pts ? 100 * got / pts : 0).html}</span></div>`;
-      }).join('') : g.rows.map(r => `<div class="ro-brow ${r.got === r.pts ? '' : r.got > 0 ? 'part' : 'bad'}">
-        <span>${mark(r)} ${RO_MODES[r.mode].emoji} ${RO_MODES[r.mode].name}</span><span class="pts">${r.got} / ${r.pts} pont${roCalif(r.pts ? 100 * r.got / r.pts : 0).html}</span></div>`).join('')}
+      }).join('') : [...new Set(g.rows.map(r => r.mode))].map(mode => {   // one line per type, a mark per question
+        const rows = g.rows.filter(r => r.mode === mode), got = rows.reduce((n, r) => n + r.got, 0), pts = rows.reduce((n, r) => n + r.pts, 0);
+        return `<div class="ro-brow ${got === pts ? '' : got > 0 ? 'part' : 'bad'}">
+          <span>${rows.map(mark).join('')} ${RO_MODES[mode].emoji} ${RO_MODES[mode].name}</span><span class="pts">${got} / ${pts} pont${roCalif(pts ? 100 * got / pts : 0).html}</span></div>`;
+      }).join('')}
     </div>
     <section class="ro-review" id="roReview">
       <h3>${mistakes.length ? `\u{1F50D} Nézzük meg a hibákat (${mistakes.length})` : '\u{1F389} Nem volt hiba, minden válasz helyes!'}</h3>
