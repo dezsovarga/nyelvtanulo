@@ -211,8 +211,10 @@ leaderboards (Romanian rounds are always untimed: they are for learning, with ex
   the Magyarul button) and use Romanian explanations and buttons via `tr(hu, ro)`. So every
   explanation needs both languages: `why` / `wr` on `RO_FILL` and reading questions, and
   `RO_TIPS` / `RO_TIPS_RO`. Hungarian stays only where it *is* the exercise (Írás prompt,
-  Párosítás column, Hallgasd meg! options); Mondatépítés then hides its Hungarian prompt, so
-  give an `alt` for every other valid word order.
+  Párosítás column, Hallgasd meg! options); Mondatépítés then hides its Hungarian
+  prompt. Its tiles never show which word comes first: `roPlainWords()` drops the punctuation and
+  the capitals (names keep theirs), in practice and in both tests, so give an `alt` for every
+  other valid word order.
 - **The book** (`RO_BOOK`, from `images_ro/cuprins.jpg`): the Romanian home follows the textbook's
   table of contents, units → lessons, in the order he learns them at school. Unit I *Din nou la
   școală* (textbook 9–19, workbook 3–8): `u1_vacanta`, `u1_scoala`, `u1_place`, `u1_litere`,
