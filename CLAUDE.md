@@ -229,7 +229,8 @@ leaderboards (Romanian rounds are always untimed: they are for learning, with ex
     `roOptionsFor`, `roPickText`, the dialogue distractors, `roTestPick` and `startRoTest` all ask
     it. Lessons are strict (never borrow other content); a theme too small for an exercise borrows
     from everything. An exercise type with no material in the selected lesson is hidden on the home
-    page and left out of the test (e.g. Olvasás in Unit I, which has no reading texts).
+    page and left out of the test (every book lesson has
+    material for Olvasás: at least two reading texts).
   - **Letters**: a lesson's `letters` (II.4: `ia`, `ie`) are drilled first by Hiányzó betű
     (`roFocus()`, `roLetterPool()`); they must be `RO_SPOTS` keys.
   - **Extra lessons**: `talalkozas` (Találkozáskor) and `culcare` (Lefekvés), from
@@ -237,6 +238,8 @@ leaderboards (Romanian rounds are always untimed: they are for learning, with ex
     keep `t: "<key>"` and `l: "extra"`. Themes sit in the folded **Témák** box under the book.
   - **Texts** from the textbook are retold in short sentences with the same characters and facts,
     so the workbook's A/F questions about them still work. Retell, never copy: the repo is public.
+    The other `RO_TEXTS` stories are our own, written around the lesson's words. A text has 6–7
+    questions (a round asks them all), and each `why` / `wr` quotes the sentence that answers it.
   - **To add a book lesson** (Unit III and later): its entry in `RO_BOOK`, any new words in a theme,
     and `l`-tagged `RO_FILL` / `RO_ORDER` / `RO_DIALOG` / `RO_TEXTS` items, enough of each kind for
     every exercise type at level 1. Test scores carry `lesson` = the key, so each lesson, unit and
