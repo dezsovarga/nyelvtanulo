@@ -292,7 +292,8 @@ leaderboards (Romanian rounds are always untimed: they are for learning, with ex
   (`round(frac * pts)`, capped per exercise and at 100). Partial credit: matching per right pair,
   Írás half for a right word missing its ă â î ș ț. Results (`roTestScreen`) show the score, a
   per-exercise breakdown and a Hungarian mistake review (explanations built through `roHu()`);
-  missed words go to Hibáim, and scores are kept in `ro.tests` (last 20). **A new exercise type
+  missed words go to Hibáim, and scores are kept in `ro.tests` (last 20). No word is asked twice in
+  one test (`roUsed`; only a lesson too small for that repeats one), in the Felmérő too. **A new exercise type
   joins the test automatically** if its renderer sets `roRound.ask` (the question shown in the
   review) and its answer path calls `roTestAnswer()` when `roRound.test` is set.
 - Typed Romanian is accent-forgiving (`normalizeStr()` folds ă â î ș ț and the cedilla ş ţ),

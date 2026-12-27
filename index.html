@@ -4941,9 +4941,11 @@ function roPool() { return [...roScope().words]; }
 
 // Mistakes first, then words not learned yet, with enough randomness that a
 // round never feels repeated. This is the "reinforce what you got wrong" loop.
+// While a test is put together, words it already asks (roUsed) come last.
+let roUsed = null;
 function pickWords(pool, n) {
   return shuffle(pool
-    .map(w => ({ w, s: (ro.miss[w.ro] || 0) * 3 + (ro.wordsLearned.has(w.ro) ? 0 : 1.5) + Math.random() * 2.5 }))
+    .map(w => ({ w, s: (roUsed && roUsed.has(w.ro) ? -1000 : 0) + (ro.miss[w.ro] || 0) * 3 + (ro.wordsLearned.has(w.ro) ? 0 : 1.5) + Math.random() * 2.5 }))
     .sort((a, b) => b.s - a.s)
     .slice(0, n)
     .map(x => x.w));
@@ -5322,7 +5324,9 @@ function renderRoColors() {
   // level 3 adds the other number in another colour
   const wrong = [roColorPhrase(noun, pl, otherColor[0]), roColorPhrase(noun, !pl, color)];
   if (roRound.level === 3) wrong.push(roColorPhrase(noun, !pl, otherColor[1]));
-  const opts = shuffle([right, ...wrong]);
+  // un ardei mov, doi ardei mov: where the other number looks the same, a further colour steps in
+  const spare = otherColor.slice(2).map(c => roColorPhrase(noun, pl, c));
+  const opts = shuffle([...new Set([right, ...wrong, ...spare])].slice(0, wrong.length + 1));
   const one = roColorPhrase(noun, false, color), many = roColorPhrase(noun, true, color);
   const pics = pl ? noun[3].repeat(3) : noun[3];
   roRound.q = {
@@ -5972,8 +5976,15 @@ function roTestPick(mode) {
   // a theme too small for this exercise borrows from everything; a lesson never does (the type is left out)
   if (!items && ro.topic && !roScope().strict) { const t = ro.topic; ro.topic = null; try { items = build(); } finally { ro.topic = t; } }
   if (!items) return null;
-  return m.board ? items : [items[Math.floor(Math.random() * items.length)]];
+  if (!m.board) {   // a word the test does not ask yet, if there is one
+    const fresh = roUsed ? items.filter(it => !roUsed.has(roItemKey(it))) : [];
+    items = [shuffle(fresh.length ? fresh : items)[0]];
+  }
+  if (roUsed) items.forEach(it => roUsed.add(roItemKey(it)));
+  return items;
 }
+// what an exercise item asks: its word, its coloured thing or its sentence
+function roItemKey(it) { return it.noun ? it.noun[0] : it.ro || it.s || it.q || it.items && it.items[0][0]; }
 
 // "Evaluare – Felmérő": the textbook's Evaluare page (43) as a test, three exercises of each of
 // its five types, grouped like the book's five evaluation boxes. A lesson too small for three
@@ -6007,7 +6018,8 @@ function roEvalOrderFits(it) {
 function roPlainWords(s) {
   return s.replace(/[.!?,;:„”]/g, '').split(' ').filter(Boolean).map(w => roNames().has(w) ? w : w.toLocaleLowerCase('ro'));
 }
-function roEvalPick(mode, n) {
+// `seen` is shared by the whole Felmérő, so no word is asked twice in it.
+function roEvalPick(mode, n, seen) {
   const m = RO_MODES[mode], bl = RO_LESSONS[ro.topic];
   // short sentences only, taken straight from the list so a lesson's few short ones are all found
   const source = mode === 'order'
@@ -6015,24 +6027,26 @@ function roEvalPick(mode, n) {
     : () => m.build(roLevel(mode));
   const recap = bl && bl.unit.lessons.find(l => l.kind === 'recap');
   const scopes = [ro.topic, recap && recap.key, null];
-  const key = it => it.noun ? it.noun[0] : it.ro || it.s || it.items && it.items[0][0];
-  const got = [], seen = new Set(), saved = ro.topic;
+  const got = [], saved = ro.topic;
+  roUsed = seen;
   try {
     for (const sc of scopes) {
       if (got.length >= n) break;
       ro.topic = sc === undefined ? null : sc;
       for (const it of source()) {
         if (got.length >= n) break;
-        if (!seen.has(key(it))) { seen.add(key(it)); got.push(it); }
+        if (!seen.has(roItemKey(it))) { seen.add(roItemKey(it)); got.push(it); }
       }
     }
-  } finally { ro.topic = saved; }
+  } finally { ro.topic = saved; roUsed = null; }
   return got;
 }
 function startRoEval() {
-  const exercises = [];
+  const exercises = [], seen = new Set(), picked = {};
+  // the types with the fewest words to choose from pick first
+  for (const mode of ['picwrite', 'split', 'colors', 'order', 'bank']) picked[mode] = roEvalPick(mode, 3, seen);
   RO_EVAL.forEach(([mode], g) => {
-    const items = roEvalPick(mode, 3);
+    const items = picked[mode];
     // exercise 1 always has both a singular and a plural (valiză maro, frunze verzi)
     if (mode === 'colors') items.forEach((it, i) => { if (i < 2) it.pl = i === 1; });
     items.forEach(it => exercises.push({ mode, items: [it], group: g }));
@@ -6041,7 +6055,15 @@ function startRoEval() {
 }
 
 function startRoTest() {
-  roStartTest(Object.keys(RO_MODES).map(mode => ({ mode, items: roTestPick(mode) })).filter(e => e.items), null);
+  // no word is asked twice while the lesson has enough of them: the types with the fewest words to
+  // choose from pick first, the matching board takes from what is left
+  const first = ['picwrite', 'letters', 'split', 'pic', 'listen', 'write', 'syllables', 'colors', 'match'];
+  const modes = Object.keys(RO_MODES), picked = {};
+  roUsed = new Set();
+  try {
+    for (const mode of [...first, ...modes.filter(m => !first.includes(m))]) picked[mode] = roTestPick(mode);
+  } finally { roUsed = null; }
+  roStartTest(modes.map(mode => ({ mode, items: picked[mode] })).filter(e => e.items), null);
 }
 function roStartTest(exercises, kind) {
   stopTimer();
