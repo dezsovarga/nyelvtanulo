@@ -5354,13 +5354,14 @@ function renderRoListen() {
       „${opts[i].hu}” în limba română este: <b>${opts[i].ro}</b>.`),
   };
   roRound.ask = `Ezt hallottad: <b>${word.ro}</b> ${sayBtn(word.ro)}`;
-  // at the first level the word is shown while it is spoken: hearing and spelling together
+  // audio only, at every level; the word is written out only where no Romanian voice can say it
+  const mute = typeof speechSynthesis === 'undefined' || (speechSynthesis.getVoices().length > 0 && !getVoice('ro-RO'));
   document.getElementById('lessonArea').innerHTML = `<div class="ro-ex">
     ${roTask('listen')}
     <button class="speaker-btn" id="speakerBtn" data-say="${attr(word.ro)}" onclick="roSay(this)">\u{1F50A}</button>
-    ${roRound.level === 1 ? `<div class="listen-word" id="listenWord">${word.ro}</div>` : ''}
-    <div class="listen-hint">${roRound.level === 1
-      ? tr('Hallgasd meg és olvasd el!', 'Ascultă și citește!')
+    ${mute ? `<div class="listen-word">${word.ro}</div>` : ''}
+    <div class="listen-hint">${mute
+      ? tr('Ezen a gépen nincs román hang, ezért olvasd el!', 'Nu există voce română pe acest dispozitiv, așa că citește!')
       : tr('Nyomd meg a gombot, ha újra hallanád!', 'Apasă butonul ca să asculți din nou!')}</div>
     ${roChoiceHtml(roRound.q)}</div>`;
   const r = roRound;

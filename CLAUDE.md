@@ -297,6 +297,8 @@ leaderboards (Romanian rounds are always untimed: they are for learning, with ex
   review) and its answer path calls `roTestAnswer()` when `roRound.test` is set.
 - Typed Romanian is accent-forgiving (`normalizeStr()` folds ă â î ș ț and the cedilla ş ţ),
   but a missing diacritic is still pointed out, and on-screen ă â î ș ț keys are provided.
+- The Romanian **Hallgasd meg!** (`renderRoListen()`) is audio only at every level: the written word
+  appears only after a wrong answer, or when the device has no Romanian voice.
 - Speech: `speakRomanian()` (`ro-RO`) shares `speakText()` / `getVoice(lang)` with `speakGerman()`.
   macOS ships a Romanian voice (Ioana); check one is installed before debugging silence
   (System Settings › Accessibility › Read & Speak, called Spoken Content on older macOS).
