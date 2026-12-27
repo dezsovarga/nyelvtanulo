@@ -188,7 +188,9 @@ leaderboards (Romanian rounds are always untimed: they are for learning, with ex
     word, the syllable game and speech derive from them, so **syllabify correctly** (school rules:
     `ia`, `ie`, `ea`, `oa`, `iu` stay in one syllable; a final short `i` is not its own syllable:
     `luni`, `o-che-lari`). Same uniqueness rule as `WORDS`: no shared Hungarian meanings, and
-    keep pictures unique too. The `exercitii` topic teaches the workbook's instruction verbs.
+    keep pictures unique too. A picture is an emoji, a few emoji (`pădure` is three trees), or
+    an `RO_DRAW` entry: a small inline SVG for things no emoji shows clearly. Drawings keep their
+    own fill colours in both themes; only the outline is a token (`--draw-line`). The `exercitii` topic teaches the workbook's instruction verbs.
   - `RO_FILL` (gap fill, with a Hungarian `why`), `RO_ORDER` (sentence building), `RO_DIALOG`
     (question/answer pairs), `RO_TEXTS` (reading texts with true/false and multiple-choice
     questions; `o[0]` is the right option). Each item has `lvl` 1–3, its book lesson `l` (an
@@ -269,7 +271,9 @@ leaderboards (Romanian rounds are always untimed: they are for learning, with ex
   has to agree with the noun, and the Felmérő always has one singular and one plural (`roColorPhrase()`: a neuter noun takes the
   masculine form in the singular and the feminine one in the plural). **Írd le a rajzot!**
   (`picwrite`): Írás with the picture only (`renderRoWrite(true)`, `roPicWritePool()` skips
-  qualities, verbs, colours, days and instruction words).
+  qualities, verbs, colours, days and instruction words, and `RO_NOT_DRAWABLE`: words like `vârstă`
+  whose picture only makes sense beside the word). The picture must be nameable on its own, so
+  view a new one at full size, without its word, before adding it.
 - **Calificative**: Dolgozat results also show the school mark (`roCalif()`, `RO_CALIF`):
   Foarte bine from 85 points, Bine from 65, Suficient from 45, else Insuficient, overall and per
   exercise, and beside a lesson's best score.
