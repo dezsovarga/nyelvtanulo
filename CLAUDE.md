@@ -55,7 +55,8 @@ transcribe it into a new `WORDS` category the same way.
    See **Design system** below. Use the `:root` variables, never raw hex.
 2. **`<body>`** — the home screen is `.sheet-head` (title + stats) → `.daily` (word of the day)
    → `.sheet-cols` (topics | play), then four more static screens, each `<div class="screen" id="...">`:
-   `homeScreen`, `leaderboardScreen`, `lessonScreen`, `resultsScreen`, `speedResultsScreen`.
+   `homeScreen`, `leaderboardScreen`, `lessonScreen`, `resultsScreen`, `speedResultsScreen`
+   (and, for Romanian, `roHomeScreen`, `roTestScreen` and `settingsScreen`).
    Only one carries `.active` at a time; `showScreen(id)` swaps it. Plus a global toast
    (`#toast`) and streak badge (`#streak`).
 3. **`<script>`** — data, state, the timed-round engine, and one render function per game mode.
@@ -178,7 +179,7 @@ leaderboards (Romanian rounds are always untimed: they are for learning, with ex
   opens, and `stats()` returns `state` or `ro`, so points / learned words / best streak are kept
   per section. `switchSection()` is the tab handler.
 - **Storage**: `germanHunRomanian` = `{ totalPoints, wordsLearned[], bestStreak, levels, miss,
-  readDone, only, tests, topic, upTo }` via `loadRo()` / `saveRo()` (called from `loadState()` / `saveState()`).
+  readDone, roOnly, tests, topic, upTo }` via `loadRo()` / `saveRo()` (called from `loadState()` / `saveState()`).
   `levels[mode]` is 1–3; `miss[word]` counts mistakes; `readDone[textId]` counts reads; `topic` is
   the selected lesson / theme and `upTo` the "Eddig tanultuk" lesson (both dropped on load if the
   key no longer exists).
@@ -208,8 +209,11 @@ leaderboards (Romanian rounds are always untimed: they are for learning, with ex
   waits for **Értem, tovább**, and re-asks the item once at the end of the round. `pickWords()`
   puts missed and unlearned words first; the **Hibáim** topic appears when there are misses.
   `roFinishRound()` raises a mode's level after a round of 80% or better, and lowers it below 40%.
-- **Csak románul** (`ro.only`, toggle on the Romanian home, default off, persisted in
-  `germanHunRomanian`): exercise screens drop every Hungarian helper (task line, translations,
+- **Settings page** (`settingsScreen`, `showSettingsPage()` / `renderSettingsPage()`): opened with the gear on the
+  Romanian home; for now it holds only Csak románul. Put further Romanian preferences there as `.setting-panel`s.
+- **Csak románul** (`ro.only`, toggle on the settings page, **default on**, persisted in
+  `germanHunRomanian` as `roOnly`; the old `only` key is ignored on purpose, since it held `false` on every
+  device that never chose): exercise screens drop every Hungarian helper (task line, translations,
   the Magyarul button) and use Romanian explanations and buttons via `tr(hu, ro)`. So every
   explanation needs both languages: `why` / `wr` on `RO_FILL` and reading questions, and
   `RO_TIPS` / `RO_TIPS_RO`. Hungarian stays only where it *is* the exercise (Írás prompt,

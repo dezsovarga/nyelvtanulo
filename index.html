@@ -196,7 +196,7 @@ button { font-family: var(--body); }
 
 .head-right { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
 
-.theme-btn {
+.theme-btn, .gear-btn {
   width: 42px; height: 42px;
   border-radius: 50%;
   border: 2px solid var(--rule);
@@ -206,7 +206,10 @@ button { font-family: var(--body); }
   line-height: 1;
   flex-shrink: 0;
 }
-.theme-btn:hover { border-color: var(--ink); }
+.theme-btn:hover, .gear-btn:hover { border-color: var(--ink); }
+.head-btns { display: flex; gap: 10px; }
+.settings-page h2 { margin-bottom: 16px; }
+.settings-page .setting-panel { width: 100%; text-align: left; }
 
 /* marks in the margin, not three big boxes */
 .stats-bar { display: flex; gap: calc(var(--u) * 1.25); flex-wrap: wrap; }
@@ -1186,7 +1189,10 @@ button { font-family: var(--body); }
           <div class="stat green"><span class="number" id="roLearned">0</span><span class="label">tanult szó</span></div>
           <div class="stat blue"><span class="number" id="roBest">0</span><span class="label">leghosszabb sorozat</span></div>
         </div>
-        <button class="theme-btn" onclick="toggleTheme()">&#x1F319;</button>
+        <div class="head-btns">
+          <button class="theme-btn" onclick="toggleTheme()">&#x1F319;</button>
+          <button class="gear-btn" onclick="showSettingsPage()" title="Beállítások" aria-label="Beállítások">&#x2699;&#xFE0F;</button>
+        </div>
       </div>
     </header>
 
@@ -1220,14 +1226,6 @@ button { font-family: var(--body); }
         <div class="mode-btns" id="roSentenceModes"></div>
         <h2 class="col-title second">Teszt</h2>
         <div class="mode-btns" id="roTestModes"></div>
-        <div class="setting-panel blue" id="roOnlyPanel" style="margin-top: var(--u)">
-          <label class="setting-toggle">
-            <input type="checkbox" id="roOnlyToggle" onchange="setRoOnly(this.checked)">
-            <span class="setting-switch"></span>
-            <span class="setting-label">&#x1F1F7;&#x1F1F4; Csak románul</span>
-          </label>
-          <div class="setting-hint always" id="roOnlyHint"></div>
-        </div>
         <div class="setting-hint" id="roVoiceHint"></div>
         <div class="setting-hint">A csillagok a játék szintjét mutatják. Ha egy kör szinte hibátlan, a következő nehezebb lesz; ha sok a hiba, könnyebb.</div>
       </section>
@@ -1236,6 +1234,24 @@ button { font-family: var(--body); }
 </div>
 
 <!-- LEADERBOARD SCREEN -->
+<!-- SETTINGS: opened with the gear on the Romanian home -->
+<div class="screen" id="settingsScreen">
+  <div class="speed-results-screen settings-page">
+    <h2>&#x2699;&#xFE0F; Beállítások</h2>
+    <div class="setting-panel blue" id="roOnlyPanel">
+      <label class="setting-toggle">
+        <input type="checkbox" id="roOnlyToggle" onchange="setRoOnly(this.checked)">
+        <span class="setting-switch"></span>
+        <span class="setting-label">&#x1F1F7;&#x1F1F4; Csak románul</span>
+      </label>
+      <div class="setting-hint always" id="roOnlyHint"></div>
+    </div>
+    <div class="results-btns" style="margin-top: 16px;">
+      <button class="result-btn home-btn" onclick="goHome()">&#x2190; Vissza</button>
+    </div>
+  </div>
+</div>
+
 <div class="screen" id="leaderboardScreen">
   <div class="speed-results-screen">
     <h2 style="margin-bottom: 12px;">&#x1F3C6; Ranglista</h2>
@@ -5412,11 +5428,11 @@ const RO_MODES = {
 let section = 'de';                  // 'de' = Német, 'ro' = Román; persisted in germanHunState
 const RO_KEY = 'germanHunRomanian';
 // levels: mode -> 1..3; miss: word -> times missed (drives review); readDone: text id -> times read
-// only: "Csak románul", exercises without any Hungarian helper text
+// only: "Csak románul" (on by default, settings page), exercises without any Hungarian helper text
 // tests: the last test scores, [{date: 'YYYY-MM-DD', score: 0..100, lesson?: RO_LESSONS / lesson topic key}]
 // topic: the selected book lesson, extra lesson, theme or 'miss' (null = everything); saved
 // upTo: "Eddig tanultuk", the last book lesson he has reached (null = the whole book)
-const ro = { totalPoints: 0, wordsLearned: new Set(), bestStreak: 0, levels: {}, miss: {}, readDone: {}, topic: null, upTo: null, only: false, tests: [] };
+const ro = { totalPoints: 0, wordsLearned: new Set(), bestStreak: 0, levels: {}, miss: {}, readDone: {}, topic: null, upTo: null, only: true, tests: [] };
 let roRound = null;                  // the round in progress; null once the child leaves it
 
 function loadRo() {
@@ -5429,7 +5445,8 @@ function loadRo() {
     ro.levels = s.levels || {};
     ro.miss = s.miss || {};
     ro.readDone = s.readDone || {};
-    ro.only = s.only === true;
+    // saved as `roOnly`; the old `only` key is ignored, because it held false on every device that never chose
+    if (typeof s.roOnly === 'boolean') ro.only = s.roOnly;
     ro.tests = Array.isArray(s.tests) ? s.tests : [];
     // a key that no longer exists (an old lesson) just falls back to "everything"
     ro.topic = s.topic === 'miss' || RO_LESSONS[s.topic] || RO_WORDS[s.topic] ? s.topic : null;
@@ -5445,7 +5462,7 @@ function saveRo() {
     levels: ro.levels,
     miss: ro.miss,
     readDone: ro.readDone,
-    only: ro.only,
+    roOnly: ro.only,
     tests: ro.tests,
     topic: ro.topic,
     upTo: ro.upTo,
@@ -5644,12 +5661,6 @@ function renderRoHome() {
     <button class="daily-say" data-say="${attr(w.ro)}" onclick="roSay(this)">\u{1F50A} Meghallgatom</button>
   `;
   renderRoVoiceHint();
-
-  document.getElementById('roOnlyToggle').checked = ro.only;
-  document.getElementById('roOnlyPanel').classList.toggle('on', ro.only);
-  document.getElementById('roOnlyHint').textContent = ro.only
-    ? 'A feladatok utasítása, a magyarázatok és a gombok csak románul jelennek meg. Magyar szó csak ott marad, ahol maga a feladat a fordítás (Írás, Párosítás, Hallgasd meg!).'
-    : 'A feladatok románul és magyarul is látszanak. Kapcsold be, ha már csak románul gyakorolna, mint az iskolában.';
 }
 
 function setRoTopic(key) { ro.topic = key; saveRo(); renderRoHome(); }
@@ -5681,7 +5692,17 @@ function renderRoLessonNote() {
     </details>`;
 }
 
-function setRoOnly(on) { ro.only = on; saveState(); renderRoHome(); }
+function setRoOnly(on) { ro.only = on; saveState(); renderSettingsPage(); }
+
+// ---------- settings page ----------
+function showSettingsPage() { showScreen('settingsScreen'); renderSettingsPage(); window.scrollTo(0, 0); }
+function renderSettingsPage() {
+  document.getElementById('roOnlyToggle').checked = ro.only;
+  document.getElementById('roOnlyPanel').classList.toggle('on', ro.only);
+  document.getElementById('roOnlyHint').textContent = ro.only
+    ? 'A feladatok utasítása, a magyarázatok és a gombok csak románul jelennek meg. Magyar szó csak ott marad, ahol maga a feladat a fordítás (Írás, Párosítás, Hallgasd meg!).'
+    : 'A feladatok románul és magyarul is látszanak. Kapcsold be, ha már csak románul gyakorolna, mint az iskolában.';
+}
 
 // "Csak románul": the exercise screens drop every Hungarian helper line and
 // use the Romanian wording, like the school workbook. tr(hu, ro) picks one.
