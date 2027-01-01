@@ -5,7 +5,7 @@
 **Nyelvtanuló füzet**: a German→Hungarian vocabulary learning game for kids — a Duolingo-style single-page web app —
 with a second, **Romanian practice section** (Román) for a Hungarian-speaking child doing a
 Romanian school workbook. The two sections are switched by notebook tabs at the top of each home page.
-The whole app is **one self-contained file: `index.html`** (HTML + CSS + JS, ~3600 lines).
+The whole app is **one self-contained file: `index.html`** (HTML + CSS + JS, ~6800 lines).
 
 There is **no build step, no package manager, no dependencies, and no test suite**.
 Do not introduce any of those unless explicitly asked.
@@ -35,9 +35,9 @@ through the affected game mode in the browser.
 |---|---|
 | `index.html` | The entire application |
 | `WhatsApp Image 2026-05-10 at *.jpeg` | Photos of the school worksheets the vocabulary was transcribed from — source material, not used at runtime |
-| `images_ro/work_book/<page>.jpg` | The child's Romanian workbook (caiet, grade 2, units 1–2, pages 3–35), with his own answers written in. The Romanian exercise types and content are modelled on them, not copied |
-| `images_ro/book/<page>.jpg` | The matching Romanian textbook (manual, pages 9–43). Workbook tasks often say "pe baza textului din manual" and refer to these pages |
-| `images_ro/scenarios/*.jpg` | Two single picture scenes that became the **extra lessons** Találkozáskor and Lefekvés |
+| `images_ro/work_book/<page>.jpg` | The child's Romanian workbook (caiet, grade 2, units I–III, pages 3–41), with his own answers written in. The Romanian exercise types and content are modelled on them, not copied |
+| `images_ro/book/<page>.jpg` | The matching Romanian textbook (manual, pages 9–49). Workbook tasks often say "pe baza textului din manual" and refer to these pages |
+| `images_ro/scenarios/*.jpg` | Picture-dictionary spreads (not from the textbook) that became the **extra lessons** Találkozáskor, Lefekvés and Bevásárlás. Named by topic, not page number: their printed numbers belong to another book and would clash with `book/` |
 | `images_ro/cuprins.jpg` | The textbook's table of contents (page 4), the source of `RO_BOOK` |
 | `.claude/settings.local.json` | Permissions (allows `open *`) |
 
@@ -183,12 +183,14 @@ leaderboards (Romanian rounds are always untimed: they are for learning, with ex
   the selected lesson / theme and `upTo` the "Eddig tanultuk" lesson (both dropped on load if the
   key no longer exists).
 - **Content** (data only, add freely):
-  - `RO_WORDS`: themes (and the two extra lessons); every word lives in exactly one theme. Each word is `[syllables, hungarian, emojiPicture]`, e.g.
+  - `RO_WORDS`: themes (and the three extra lessons); every word lives in exactly one theme. Each word is `[syllables, hungarian, emojiPicture]`, e.g.
     `["ca-să", "ház", "\u{1F3E0}"]`. The hyphenated syllables are the single source: the plain
     word, the syllable game and speech derive from them, so **syllabify correctly** (school rules:
     `ia`, `ie`, `ea`, `oa`, `iu` stay in one syllable; a final short `i` is not its own syllable:
     `luni`, `o-che-lari`). Same uniqueness rule as `WORDS`: no shared Hungarian meanings, and
-    keep pictures unique too. A picture is an emoji, a few emoji (`pădure` is three trees), or
+    keep pictures unique too. Leave the
+    picture `""` when it would be mistaken for another word's (`motan` beside `pisică`, every diminutive but `ursuleț`);
+    shops are `\u{1F3EA}` plus what they sell. A picture is an emoji, a few emoji (`pădure` is three trees), or
     an `RO_DRAW` entry: a small inline SVG for things no emoji shows clearly. Drawings keep their
     own fill colours in both themes; only the outline is a token (`--draw-line`). The `exercitii` topic teaches the workbook's instruction verbs.
   - `RO_FILL` (gap fill, with a Hungarian `why`), `RO_ORDER` (sentence building), `RO_DIALOG`
@@ -221,7 +223,12 @@ leaderboards (Romanian rounds are always untimed: they are for learning, with ex
   `u1_citesc`, `u1_recap`; Unit II *Sunetele și literele a, e, c, i, s, ă, j* (20–43, workbook 9–35):
   `u2_a` (Paltonul nou, oa), `u2_e` (La aeroport, ea), `u2_c` (Cartea cu animale preferate), `u2_i`
   (Filmul, ia/ie), `u2_s` (Meseriile preferate), `u2_ah` (Copiii ascultători, ua/uă), `u2_j`
-  (Jocul Lego, Hai la joacă!, Surpriza), `u2_recap`. A lesson has `pages` (textbook), `wb`
+  (Jocul Lego, Hai la joacă!, Surpriza), `u2_recap`; Unit III *Sunetele și literele ș, ț* (44–49,
+  workbook 36–41) so far: `u3_sh` (Cocoșelul și șarpele; s / ș, singular and plural `frumos / frumoși`,
+  past tense) and `u3_tz` (Invitația; t / ț, diminutives `casă / căsuță`, plurals `robot / roboți`, future
+  `ne vom juca`). **Unit III is unfinished**: its title lists only the letters covered so far (the book goes on
+  to î, â and the ce/ci groups), and it has no `recap` until those pages are photographed. When they are, extend the
+  unit's `ro`, `hu` and `pages` and add `u3_recap`; `roEvalPick()` copes with a unit that has no recap. A lesson has `pages` (textbook), `wb`
   (workbook), optional `parts`, `phrases` and `letters`, and `words`: a space-separated list of
   Romanian spellings (multi-word expressions set off with `|`) that resolves to the theme's word
   objects, so a word exists once and its progress is shared. It owns every item with `l: "<key>"`.
@@ -237,16 +244,20 @@ leaderboards (Romanian rounds are always untimed: they are for learning, with ex
     material for Olvasás: at least two reading texts).
   - **Letters**: a lesson's `letters` (II.4: `ia`, `ie`) are drilled first by Hiányzó betű
     (`roFocus()`, `roLetterPool()`); they must be `RO_SPOTS` keys.
-  - **Extra lessons**: `talalkozas` (Találkozáskor) and `culcare` (Lefekvés), from
+    `s` is otherwise drilled only from level 2, and `t` only in a lesson that lists it (`u3_tz`), see `roSpots()`.
+  - **Extra lessons**: `talalkozas` (Találkozáskor), `culcare` (Lefekvés) and `bevasarlas` (Bevásárlás), from
     `images_ro/scenarios/`, stay `RO_WORDS` topics with `lesson`, `uses` and `phrases`; their items
-    keep `t: "<key>"` and `l: "extra"`. Themes sit in the folded **Témák** box under the book.
+    keep `t: "<key>"` and `l: "extra"` (only `bevasarlas` has `RO_BANK` sets, so the other two leave
+    Melyik szó hova? out and their Dolgozat has 25 questions). A Romanian spelling may exist only once in all of `RO_WORDS`:
+    `casă` is the house, so the till is the entry `la casă`. Themes sit in the folded **Témák** box under the book.
   - **Texts** from the textbook are retold in short sentences with the same characters and facts,
     so the workbook's A/F questions about them still work. Retell, never copy: the repo is public.
     The other `RO_TEXTS` stories are our own, written around the lesson's words. A text has 6–7
     questions (a round asks them all), and each `why` / `wr` quotes the sentence that answers it.
-  - **To add a book lesson** (Unit III and later): its entry in `RO_BOOK`, any new words in a theme,
+  - **To add a book lesson** (the rest of Unit III and later): its entry in `RO_BOOK`, any new words in a theme,
     and `l`-tagged `RO_FILL` / `RO_ORDER` / `RO_DIALOG` / `RO_TEXTS` items, enough of each kind for
-    every exercise type at level 1. Test scores carry `lesson` = the key, so each lesson, unit and
+    every exercise type at level 1 (Unit III lessons have 18 fill, 15 order, 12 dialogue, 4 bank and 3 texts each), and
+    `RO_BANK` sets and `RO_COLOR_NOUNS` for its things. Verify as described under **Checking Romanian content**. Test scores carry `lesson` = the key, so each lesson, unit and
     extra lesson keeps its own best score (`roLessonInfo()` names them, also old keys).
 - **Types taken from the Evaluare page (textbook 43)**: **Szótagolás** (`split`, `renderRoSplit()`):
   the child taps the gaps where syllables end; right only if every break matches `syl` (one-word
@@ -276,6 +287,12 @@ leaderboards (Romanian rounds are always untimed: they are for learning, with ex
   qualities, verbs, colours, days and instruction words, and `RO_NOT_DRAWABLE`: words like `vârstă`
   whose picture only makes sense beside the word). The picture must be nameable on its own, so
   view a new one at full size, without its word, before adding it.
+- **Checking Romanian content**: there is no test suite, so after adding data run a throwaway script in the
+  browser console that checks: no duplicate `ro` / `hu` / `pic` in `getRoAll()`; every `RO_BOOK` word resolves (the
+  app also logs `RO_BOOK: unknown word`); each `RO_ORDER` `alt` uses exactly the words of `s`; `a` is in `o`; for each
+  lesson every `RO_MODES[m].build(1..3)` returns items; `startRoTest()` gives 27 and `startRoEval()` 15 exercises
+  worth 100 points with no `roItemKey()` repeated. Names that only start sentences go in `roNames()`. This adds
+  points and scores to that browser's `localStorage`, so never run it where the child's real progress is.
 - **Calificative**: Dolgozat results also show the school mark (`roCalif()`, `RO_CALIF`):
   Foarte bine from 85 points, Bine from 65, Suficient from 45, else Insuficient, overall and per
   exercise, and beside a lesson's best score.

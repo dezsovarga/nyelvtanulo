@@ -1062,7 +1062,7 @@ button { font-family: var(--body); }
 
 /* ===================== RESPONSIVE ===================== */
 @media (max-width: 860px) {
-  .sheet-cols { grid-template-columns: 1fr; }
+  .sheet-cols { grid-template-columns: minmax(0, 1fr); }   /* not 1fr: a long <select> would widen the page */
   .home { padding: var(--u) 16px calc(var(--u) * 2); }
   .sheet-head { align-items: flex-start; flex-direction: column; gap: 14px; }
   .stats-bar { gap: var(--u); }
@@ -2651,6 +2651,8 @@ const RO_DRAW = {
   tata: roSvg('<path d="M17 46v13M28 46v13" stroke="#34495e" stroke-width="8"/><path d="M33 33l8 13" stroke="#3f8fd9" stroke-width="6"/><path d="M10 48V35q0-6 6-6h14q6 0 6 6v13z" fill="#3f8fd9"/><circle cx="23" cy="17" r="10.500" fill="#f7c99b"/><circle cx="19" cy="15.500" r="1.400" fill="#222" stroke="none"/><circle cx="27" cy="15.500" r="1.400" fill="#222" stroke="none"/><path d="M23 19q-5-1-7 3 4 1 7-1 3 2 7 1-2-4-7-3z" fill="#4a2f1b" stroke="none"/><path d="M20.500 24q2.500 1.500 5 0" fill="none" stroke-width="1.500"/><path d="M12.500 14q0-11 10.500-11t10.500 11q-3-1-4-4-7 2-13 0-1 3-4 4z" fill="#4a2f1b"/><g stroke-width="1.800"><path d="M46 52v8M52 52v8" stroke="#f7c99b" stroke-width="4"/><path d="M42 43h14l1 11H41z" fill="#ffd75e"/><circle cx="49" cy="34" r="7.5" fill="#f7c99b"/><circle cx="46.1" cy="34" r="1.200" fill="#222" stroke="none"/><circle cx="51.9" cy="34" r="1.200" fill="#222" stroke="none"/><path d="M46.0 37.0q3.0 3.0 6.0 0" fill="none" stroke-width="1.500"/><path d="M41.500 33q0-8 7.500-8t7.500 8q-3-1-5-4-4 4-10 4z" fill="#c98a3c"/></g><path d="M50 20q-8-6-5-10 3-3 5 1 2-4 5-1 3 4-5 10z" fill="#e2453a" stroke-width="1.500"/>'),
   salut: roSvg('<g transform="translate(0 0) scale(1 1)"><path d="M15 47Q7 42 8 24" fill="none" stroke="#f0695e" stroke-width="6"/><path d="M13 60V48q0-5 5-5h8q5 0 5 5v12z" fill="#f0695e"/><g stroke-width="1.500"><path d="M2 16V9M5 14V6M8.500 14V6.500M12 16V9.500" stroke-width="4.600"/><path d="M2 16V9M5 14V6M8.500 14V6.500M12 16V9.500" stroke="#f7c99b" stroke-width="2.600"/><rect x="0" y="12" width="14" height="10" rx="4.500" fill="#f7c99b"/></g></g><g transform="translate(64 0) scale(-1 1)"><path d="M15 47Q7 42 8 24" fill="none" stroke="#4aa8e0" stroke-width="6"/><path d="M13 60V48q0-5 5-5h8q5 0 5 5v12z" fill="#4aa8e0"/><g stroke-width="1.500"><path d="M2 16V9M5 14V6M8.500 14V6.500M12 16V9.500" stroke-width="4.600"/><path d="M2 16V9M5 14V6M8.500 14V6.500M12 16V9.500" stroke="#f7c99b" stroke-width="2.600"/><rect x="0" y="12" width="14" height="10" rx="4.500" fill="#f7c99b"/></g></g><circle cx="23" cy="33" r="8" fill="#f7c99b"/><circle cx="20.0" cy="33" r="1.200" fill="#222" stroke="none"/><circle cx="26.0" cy="33" r="1.200" fill="#222" stroke="none"/><path d="M19.8 36.2q3.2 3.2 6.4 0" fill="none" stroke-width="1.500"/><circle cx="41" cy="33" r="8" fill="#f7c99b"/><circle cx="38.0" cy="33" r="1.200" fill="#222" stroke="none"/><circle cx="44.0" cy="33" r="1.200" fill="#222" stroke="none"/><path d="M37.8 36.2q3.2 3.2 6.4 0" fill="none" stroke-width="1.500"/><path d="M14 40V30q1-9 9-9t9 9v10q-2-5-2.500-10-7 1-13 0-.5 5-2.500 10z" fill="#e0a030"/><path d="M32.500 31q0-10 8.500-10t8.500 10q-8-5-17 0z" fill="#6b4226"/><path d="M19 6q3 3 2 8M45 6q-3 3-2 8" fill="none" stroke-width="2"/>'),
   tren: roSvg('<path d="M1 56h62" stroke-width="3"/><path d="M12 14q-6-1-5-6 1-5 6-4 3-4 8-2 5-1 6 3 4 3-1 5-3 4-8 2-3 3-6 2z" fill="#e6ebf0" stroke-width="1.500"/><path d="M8 17h9l-2 12h-5z" fill="#34495e"/><rect x="4" y="27" width="20" height="19" rx="4" fill="#3f8fd9"/><path d="M20 20h17v26H20z" fill="#e2453a"/><path d="M18 20h21" stroke-width="4"/><rect x="24" y="25" width="9" height="9" fill="#d8f0ff" stroke-width="1.800"/><path d="M4 46 0 53h8z" fill="#ffc93c" stroke-width="1.800"/><path d="M37 46h5" stroke-width="3"/><rect x="42" y="24" width="21" height="22" rx="2" fill="#57b560"/><path d="M45 29h6v7h-6zM54 29h6v7h-6z" fill="#d8f0ff" stroke-width="1.800"/><circle cx="14" cy="49" r="5" fill="#ffc93c"/><circle cx="29" cy="49" r="6" fill="#ffc93c"/><circle cx="47" cy="49" r="4.5" fill="#ffc93c"/><circle cx="58" cy="49" r="4.5" fill="#ffc93c"/>'),
+  strut: roSvg('<path d="M27 42v17M35 42v17M21 60h8M33 60h8" stroke="#d98f5f" stroke-width="3.500"/><path d="M40 33Q48 26 45 12" fill="none" stroke-width="9"/><path d="M40 33Q48 26 45 12" fill="none" stroke="#e8b898" stroke-width="6"/><path d="M14 30 3 24l4 9-5 4 10 3z" fill="#fff"/><ellipse cx="28" cy="33" rx="18" ry="12" fill="#3a3a44"/><path d="M15 33q8 9 20 3" fill="none" stroke="#fff"/><ellipse cx="46" cy="10" rx="7" ry="5.500" fill="#e8b898"/><path d="M52 8l9 3-9 3z" fill="#f5a623"/><circle cx="47" cy="9" r="1.800" fill="#222" stroke="none"/>'),
+  furculita: roSvg('<path d="M21 4v17q0 8 8 9l-1 27q0 4 4 4t4-4l-1-27q8-1 8-9V4h-4v16h-5V4h-4v16h-5V4z" fill="#c3ccd6"/>'),
 };
 
 // A word is [syllables, hungarian, picture]. The hyphenated syllables are the
@@ -2707,6 +2709,10 @@ const RO_WORDS = {
     ["as-cu-ți-toa-re", "hegyező", ""],
     ["vop-sea", "festék", ""],
     ["glob", "földgömb", RO_DRAW.glob],
+    ["școa-lă", "iskola", "\u{1F3EB}"],
+    ["sti-lou", "töltőtoll", ""],
+    ["ruc-sac", "hátizsák", ""],
+    ["lec-ți-e", "lecke", ""],
   ]},
   animale: { name: "Állatok", ro: "Animale", emoji: "\u{1F43E}", words: [
     ["pi-si-că", "macska", "\u{1F431}"],
@@ -2757,6 +2763,14 @@ const RO_WORDS = {
     ["vul-pe", "róka", "\u{1F98A}"],
     ["del-fin", "delfin", "\u{1F42C}"],
     ["leu", "oroszlán", "\u{1F981}"],
+    ["șar-pe", "kígyó", "\u{1F40D}"],
+    ["șoa-re-ce", "egér", "\u{1F42D}"],
+    ["mo-tan", "kandúr", ""],
+    ["a-ri-pă", "szárny", "\u{1FABD}"],
+    ["struț", "strucc", RO_DRAW.strut],
+    ["mis-treț", "vaddisznó", "\u{1F417}"],
+    ["buf-ni-ță", "bagoly", "\u{1F989}"],
+    ["țes-toa-să", "teknős", "\u{1F422}"],
   ]},
   familia: { name: "Család", ro: "Familia", emoji: "\u{1F46A}", words: [
     ["ma-ma", "anya", RO_DRAW.mama],
@@ -2778,6 +2792,10 @@ const RO_WORDS = {
     ["oa-meni", "emberek", ""],
     ["om", "ember", ""],
     ["i-ni-mă", "szív", "\u{2764}\u{FE0F}"],
+    ["fe-ti-ță", "kislány", ""],
+    ["dinți", "fogak", "\u{1F9B7}\u{1F9B7}"],
+    ["fe-bră", "láz", "\u{1F321}\u{FE0F}"],
+    ["a-ju-tor", "segítség", "\u{1F198}"],
   ]},
   meserii: { name: "Foglalkozások", ro: "Meserii", emoji: "\u{1F477}", words: [
     ["pom-pi-er", "tűzoltó", "\u{1F9D1}\u{200D}\u{1F692}"],
@@ -2800,6 +2818,7 @@ const RO_WORDS = {
     ["coa-fe-ză", "fodrásznő", "\u{1F487}\u{200D}\u{2640}\u{FE0F}\u{2702}\u{FE0F}"],
     ["jan-darm", "csendőr", ""],
     ["di-ri-jor", "karmester", ""],
+    ["poș-taș", "postás", ""],
   ]},
   culori: { name: "Színek", ro: "Culori", emoji: "\u{1F308}", words: [
     ["ro-șu", "piros", "\u{1F7E5}"],
@@ -2856,6 +2875,15 @@ const RO_WORDS = {
     ["ne-as-cul-tă-tor", "engedetlen", ""],
     ["or-do-nat", "rendes", ""],
     ["de-zor-do-nat", "rendetlen", ""],
+    ["su-pă-rat", "mérges", "\u{1F620}"],
+    ["cu-ra-jos", "bátor", ""],
+    ["pe-ri-cu-los", "veszélyes", "\u{26A0}\u{FE0F}"],
+    ["a-proa-pe", "közel", ""],
+    ["in-te-re-sant", "érdekes", ""],
+    ["dră-guț", "aranyos", ""],
+    ["ju-că-uș", "játékos kedvű", ""],
+    ["roș-cat", "vörösesbarna", ""],
+    ["mi-cuț", "pici", ""],
   ]},
   acasa: { name: "Otthon", ro: "Acasă", emoji: "\u{1F3E0}", words: [
     ["ca-să", "ház", "\u{1F3E0}"],
@@ -2891,6 +2919,17 @@ const RO_WORDS = {
     ["lo-pa-tă", "lapát", ""],
     ["pră-ji-tor", "kenyérpirító", ""],
     ["pa-har", "pohár", ""],
+    ["șam-pon", "sampon", "\u{1F9F4}"],
+    ["coș", "kosár", "\u{1F9FA}"],
+    ["duș", "zuhany", "\u{1F6BF}"],
+    ["cu-țit", "kés", "\u{1F52A}"],
+    ["fur-cu-li-ță", "villa", RO_DRAW.furculita],
+    ["pe-ri-u-ță", "fogkefe", "\u{1FAA5}"],
+    ["șer-ve-țel", "szalvéta", ""],
+    ["sol-ni-ță", "sótartó", "\u{1F9C2}"],
+    ["a-ță", "cérna", "\u{1F9F5}"],
+    ["lanț", "lánc", "\u{26D3}\u{FE0F}"],
+    ["cu-ră-țe-ni-e", "takarítás", "\u{1F9FD}"],
   ]},
   mancare: { name: "Ételek", ro: "Mâncare", emoji: "\u{1F37D}\u{FE0F}", words: [
     ["pâi-ne", "kenyér", "\u{1F35E}"],
@@ -2933,6 +2972,17 @@ const RO_WORDS = {
     ["sa-la-tă", "saláta", "\u{1F957}"],
     ["je-leu", "zselécukor", ""],
     ["coa-jă", "héj", ""],
+    ["vi-și-ne", "meggy", ""],
+    ["căp-șuni", "eper", "\u{1F353}\u{1F353}"],
+    ["ro-și-e", "paradicsom", "\u{1F345}"],
+    ["stru-guri", "szőlő", "\u{1F347}"],
+    ["cai-se", "sárgabarack", ""],
+    ["pier-si-că", "őszibarack", "\u{1F351}"],
+    ["șun-că", "sonka", ""],
+    ["caș-ca-val", "sárgasajt", ""],
+    ["bis-cu-iți", "keksz", "\u{1F36A}\u{1F36A}"],
+    ["câr-nați", "kolbász", ""],
+    ["friș-că", "tejszínhab", ""],
   ]},
   haine: { name: "Ruhák", ro: "Haine", emoji: "\u{1F455}", words: [
     ["blu-ză", "blúz", "\u{1F45A}"],
@@ -2959,6 +3009,8 @@ const RO_WORDS = {
     ["cu-rea", "öv", ""],
     ["pie-le", "bőr", ""],
     ["bu-zu-nar", "zseb", ""],
+    ["că-ma-șă", "ing", "\u{1F454}"],
+    ["șort", "rövidnadrág", "\u{1FA73}"],
   ]},
   zile: { name: "Napok és idő", ro: "Zilele", emoji: "\u{1F4C5}", words: [
     ["luni", "hétfő", ""],
@@ -3049,6 +3101,11 @@ const RO_WORDS = {
     ["ma-și-nă", "autó", "\u{1F697}"],
     ["drum", "út", "\u{1F6E3}\u{FE0F}"],
     ["mo-tor", "motor", ""],
+    ["o-raș", "város", "\u{1F3D9}\u{FE0F}"],
+    ["șez-long", "napozóágy", ""],
+    ["și-ne", "sínek", "\u{1F6E4}\u{FE0F}"],
+    ["cas-tel", "kastély", ""],
+    ["pia-ță", "piac", ""],
   ]},
   jucarii: { name: "Játék és szórakozás", ro: "Joacă", emoji: "\u{1FA80}", words: [
     ["te-ren de joa-că", "játszótér", "\u{1F6DD}"],
@@ -3067,6 +3124,13 @@ const RO_WORDS = {
     ["zmeu", "papírsárkány", "\u{1FA81}"],
     ["ba-lon", "léggömb", "\u{1F388}"],
     ["clovn", "bohóc", "\u{1F921}"],
+    ["pă-pu-șă", "játékbaba", "\u{1FA86}"],
+    ["șah", "sakk", "\u{265F}\u{FE0F}"],
+    ["țin-tă", "céltábla", "\u{1F3AF}"],
+    ["clo-po-țel", "csengő", "\u{1F514}"],
+    ["in-vi-ta-ți-e", "meghívó", "\u{1F48C}"],
+    ["in-vi-tat", "vendég", ""],
+    ["zi de naș-te-re", "születésnap", "\u{1F973}"],
   ]},
   actiuni: { name: "Mit csinál?", ro: "Acțiuni", emoji: "\u{1F3C3}", words: [
     ["se joa-că", "játszik", "\u{1F938}"],
@@ -3080,6 +3144,51 @@ const RO_WORDS = {
     ["sal-vea-ză", "megment", ""],
     ["vin-de-că", "meggyógyít", ""],
     ["zboa-ră", "repül", ""],
+    ["lo-cu-ieș-te", "lakik", ""],
+    ["aș-teap-tă", "vár", ""],
+    ["gă-seș-te", "talál", ""],
+    ["po-ves-teș-te", "mesél", ""],
+    ["că-lă-to-reș-te", "utazik", ""],
+    ["pri-veș-te", "néz", ""],
+    ["so-seș-te", "megérkezik", ""],
+    ["stri-gă", "kiált", ""],
+    ["dan-sea-ză", "táncol", "\u{1F483}"],
+    ["se dis-trea-ză", "szórakozik", ""],
+    ["îm-par-te", "szétoszt", ""],
+    ["pre-gă-teș-te", "készít", ""],
+    ["mul-țu-meș-te", "megköszöni", ""],
+  ]},
+
+  // textbook 46, 47 and 49: how a small one is named (cocoș, cocoșel; casă, căsuță)
+  diminutive: { name: "Kicsinyítő szavak", ro: "Diminutive", emoji: "\u{1F425}", words: [
+    ["co-co-șel", "kiskakas", ""],
+    ["mo-tă-nel", "kiskandúr", ""],
+    ["gre-ie-raș", "kistücsök", ""],
+    ["ie-pu-raș", "nyuszi", ""],
+    ["flu-tu-raș", "kispillangó", ""],
+    ["can-gu-raș", "kiskenguru", ""],
+    ["peș-ti-șor", "halacska", ""],
+    ["pui-șor", "kiscsibe", ""],
+    ["că-luț", "lovacska", ""],
+    ["ur-su-leț", "maci", "\u{1F9F8}"],
+    ["că-țel", "kölyökkutya", ""],
+    ["că-țe-luș", "kiskutya", ""],
+    ["pi-si-cu-ță", "cica", ""],
+    ["al-bi-nu-ță", "méhecske", ""],
+    ["bros-cu-ță", "kisbéka", ""],
+    ["ră-țuș-că", "kiskacsa", ""],
+    ["că-su-ță", "házikó", ""],
+    ["mă-su-ță", "kisasztal", ""],
+    ["lin-gu-ri-ță", "kiskanál", ""],
+    ["ma-și-nu-ță", "kisautó", ""],
+    ["tre-nu-leț", "kisvonat", ""],
+  ]},
+  numere: { name: "Számok", ro: "Numere", emoji: "\u{1F522}", words: [
+    ["trei", "három (3)", "3\u{FE0F}\u{20E3}"],
+    ["pa-tru", "négy (4)", "4\u{FE0F}\u{20E3}"],
+    ["șa-se", "hat (6)", "6\u{FE0F}\u{20E3}"],
+    ["șap-te", "hét (7)", "7\u{FE0F}\u{20E3}"],
+    ["no-uă", "kilenc (9)", "9\u{FE0F}\u{20E3}"],
   ]},
 
   // ---- Extra lessons: a picture scene that is not part of the textbook. Listed under
@@ -3158,6 +3267,51 @@ const RO_WORDS = {
     ["somn u-șor", "aludj jól", "\u{1F31B}"],
   ]},
 
+  bevasarlas: { name: "Bevásárlás", ro: "La cumpărături", emoji: "\u{1F6D2}", lesson: "images_ro/scenarios/bevasarlas.jpg",
+    uses: ["magazin", "piață", "raft", "vânzătoare"],
+    phrases: [
+      ["Cât costă?", "Mennyibe kerül?"], ["Asta face zece lei.", "Ez tíz lej lesz."],
+      ["Un kilogram de mere, vă rog!", "Egy kiló almát kérek!"], ["Jumătate de kilogram de brânză.", "Fél kiló sajt."],
+      ["Ce doriți?", "Mit parancsol?"], ["Mai doriți ceva?", "Kér még valamit?"], ["Asta e tot.", "Ennyi lesz."],
+      ["Plătim la casă.", "A pénztárnál fizetünk."],
+    ],
+    words: [
+    ["fa-ce lis-tă", "listát készít", "\u{1F4DD}"],
+    ["sac pen-tru cum-pă-ră-turi", "bevásárlószatyor", "\u{1F6CD}\u{FE0F}"],
+    ["fa-ce cum-pă-ră-turi", "bevásárol", ""],
+    ["ma-ga-zi-ne", "üzletek", "\u{1F3EA}\u{1F3EC}\u{1F3EA}"],
+    ["mă-ce-lar", "hentes", "\u{1F52A}\u{1F969}"],
+    ["ma-ga-zin de de-li-ca-te-se", "csemegeüzlet", ""],
+    ["ma-ga-zin a-li-men-tar", "élelmiszerüzlet", "\u{1F3EA}\u{1F95B}\u{1F34E}"],
+    ["bru-tă-ri-e", "pékség", "\u{1F3EA}\u{1F956}"],
+    ["pa-ti-se-ri-e", "cukrászda", "\u{1F3EA}\u{1F9C1}"],
+    ["pes-că-ri-e", "halbolt", "\u{1F3EA}\u{1F41F}"],
+    ["far-ma-ci-e", "gyógyszertár", "\u{1F3EA}\u{1F48A}"],
+    ["li-bră-ri-e", "könyvesbolt", "\u{1F3EA}\u{1F4DA}"],
+    ["mer-ce-ri-e", "rövidáruüzlet", "\u{1F3EA}\u{1F9F5}"],
+    ["flo-ră-ri-e", "virágüzlet", "\u{1F3EA}\u{1F490}"],
+    ["coa-fu-ră", "fodrászat", "\u{1F488}"],
+    ["ma-ga-zin de dis-curi", "lemezbolt", "\u{1F3EA}\u{1F4BF}"],
+    ["bu-tic", "butik", "\u{1F3EA}\u{1F457}"],
+    ["cum-pă-ră la pia-ță", "a piacon vásárol", ""],
+    ["ta-ra-bă", "árusítóstand", ""],
+    ["stă la rând", "sorban áll", "\u{1F9CD}\u{1F9CD}\u{1F9CD}"],
+    ["cân-tă-reș-te", "megmér", "\u{2696}\u{FE0F}"],
+    ["un ki-lo-gram", "egy kiló", ""],
+    ["ju-mă-ta-te de ki-lo-gram", "fél kiló", ""],
+    ["coș pen-tru cum-pă-ră-turi", "bevásárlókosár", ""],
+    ["că-ru-cior pen-tru mar-fă", "bevásárlókocsi", "\u{1F6D2}"],
+    ["di-fu-zor", "hangosbeszélő", "\u{1F4E2}"],
+    ["rând", "sor", ""],
+    ["con-ser-vă", "konzerv", "\u{1F96B}"],
+    ["pa-chet", "csomag", ""],
+    ["sti-clă", "üveg", "\u{1F37E}"],
+    ["in-tra-re", "bejárat", ""],
+    ["ie-și-re", "kijárat", ""],
+    ["la ca-să", "a pénztárnál", ""],
+    ["pla-să de mâ-nă", "szatyor", ""],
+    ["ca-si-e-ri-ță", "pénztárosnő", ""],
+  ]},
 
 };
 
@@ -3171,7 +3325,7 @@ for (const cat of Object.values(RO_WORDS)) {
   for (const cat of Object.values(RO_WORDS)) for (const r of cat.uses || []) cat.words.push(byRo[r]);
 }
 
-// ---- The textbook's table of contents (cuprins, page 4), up to page 43. The home page
+// ---- The textbook's table of contents (cuprins, page 4), up to page 49. The home page
 // lists these units and lessons in the book's order. A lesson names its words by their
 // Romanian spelling (each word lives once, in an RO_WORDS theme) and owns every RO_FILL /
 // RO_ORDER / RO_DIALOG / RO_TEXTS item tagged l: "<key>". A "recap" lesson practises its
@@ -3216,6 +3370,15 @@ const RO_BOOK = [
     { key: "u2_recap", kind: "recap", ro: "Recapitulare și evaluare", hu: "Ismétlés és dolgozat", emoji: "\u{1F4CB}", pages: [41, 43], wb: [33, 35],
       phrases: [["Iau umbrela pentru că plouă.", "Azért viszem az esernyőt, mert esik."], ["mare / mic, lung / scurt, puternic / slab", "nagy / kicsi, hosszú / rövid, erős / gyenge"]],
       words: "scoică coafeză colivie blană gustos sălbatic prietenos atent ordonat dezordonat slab mic mare lung scurt trist neascultător zgomotos" },
+  ]},
+  // Unit III as far as the photographed pages go (textbook 44-49); its title lists only the letters covered so far
+  { unit: "III", ro: "Sunetele și literele ș, ț", hu: "A ș és a ț hang és betű", pages: [44, 49], lessons: [
+    { key: "u3_sh", ro: "Sunetul și litera ș, Ș", hu: "A ș hang és betű", emoji: "\u{1F40D}", parts: ["Cocoșelul și șarpele"], pages: [44, 46], wb: [36, 38], letters: ["ș", "s"],
+      phrases: [["Vino mai aproape!", "Gyere közelebb!"], ["Ajutor!", "Segítség!"], ["Hai să fim prieteni!", "Legyünk barátok!"], ["Am grijă de tine.", "Vigyázok rád."], ["Mă doare!", "Fáj!"], ["Lasă-mă să plec!", "Engedj el!"], ["frumos / frumoși, bucuros / bucuroși", "szép / szépek, boldog / boldogok"], ["Cocoșul e mare, cocoșelul e mic.", "A kakas nagy, a kiskakas kicsi."]],
+      words: "șarpe motan cocoș cocoșel motănel greier greieraș iepure iepuraș fluture fluturaș cangur canguraș pește peștișor puișor șoarece aripă pene hrană pădure casă vișine căpșuni roșie struguri zmeură caise piersică șuncă cașcaval cămașă șort mănuși șosete șapcă fustă tricou trei șase șapte nouă școală oraș șampon coș duș poștaș păpușă șah șine șezlong stilou rucsac bebeluș mașină aproape ajutor supărat curajos periculos frumos prietenos zgomotos bucuros locuiește așteaptă găsește vorbește povestește călătorește privește sosește strigă salvează" },
+    { key: "u3_tz", ro: "Sunetul și litera ț, Ț", hu: "A ț hang és betű", emoji: "\u{1F3AF}", parts: ["Invitația"], pages: [47, 49], wb: [39, 41], letters: ["ț", "t"],
+      phrases: [["La mulți ani!", "Boldog születésnapot!"], ["Te invit la ziua mea de naștere.", "Meghívlak a születésnapomra."], ["Te aștept cu drag.", "Szeretettel várlak."], ["Ne vom juca, vom dansa.", "Játszani fogunk, táncolni fogunk."], ["Ne vom distra foarte bine.", "Nagyon jól fogunk szórakozni."], ["Mulțumesc pentru invitație.", "Köszönöm a meghívást."], ["Sunt bolnavă, am febră.", "Beteg vagyok, lázas vagyok."], ["casă, căsuță; urs, ursuleț", "ház, házikó; medve, maci"]],
+      words: "țintă lanț înghețată veveriță struț maimuță mistreț bufniță țestoasă cuțit furculiță lingură linguriță periuță șervețel solniță biscuiți cârnați dinți ață ascuțitoare clopoțel căluț ursuleț cățel cățeluș pisicuță trenuleț mașinuță căsuță măsuță albinuță broscuță rățușcă rață robot elefant fetiță băiat invitație invitat|zi de naștere|cadou tort frișcă balon castel duminică dansează|se distrează|împarte pregătește mulțumește interesant drăguț jucăuș roșcat micuț febră bolnav piață dimineață vacanță lecție curățenie" },
   ]},
 ];
 // key -> lesson, with its unit, its word objects and the item keys it covers (a recap covers its unit)
@@ -3608,6 +3771,107 @@ const RO_FILL = [
   { l: "u2_c", s: "Elefantul bea apă cu ___.", a: "trompa", o: ["trompa", "coada", "urechea"], hu: "Az elefánt az ormányával iszik vizet.", lvl: 2, t: "animale",
     why: "Ormány = trompă, az ormánya: <b>trompa</b>. Coada = a farka, urechea = a füle.",
     wr: "Elefantul bea apă cu <b>trompa</b>, nasul lui lung. Coada și urechea nu ajută la băut." },
+  // ---- III.1 ș: Cocoșelul și șarpele (textbook 44-46, workbook 36-38)
+  { l: "u3_sh", s: "___ nu are picioare.", a: "Șarpele", o: ["Șarpele", "Cocoșul", "Motanul"], hu: "A kígyónak nincs lába.", lvl: 1,
+    why: "A <b>kígyónak</b> (șarpe) nincs lába, a kakasnak és a kandúrnak van.", wr: "<b>Șarpele</b> nu are picioare. Cocoșul și motanul au." },
+  { l: "u3_sh", s: "Mă spăl pe cap cu ___.", a: "șampon", o: ["șampon", "șuncă", "șah"], hu: "Samponnal mosok hajat.", lvl: 1,
+    why: "Hajat <b>samponnal</b> (șampon) mosunk. Șuncă = sonka, șah = sakk.", wr: "Ne spălăm pe cap cu <b>șampon</b>." },
+  { l: "u3_sh", s: "Mama pune roșiile în ___.", a: "coș", o: ["coș", "duș", "oraș"], hu: "Anya a kosárba teszi a paradicsomot.", lvl: 1,
+    why: "A paradicsom a <b>kosárba</b> (coș) kerül. Duș = zuhany, oraș = város.", wr: "Roșiile stau în <b>coș</b>." },
+  { l: "u3_sh", s: "După cinci vine numărul ___.", a: "șase", o: ["șase", "șapte", "nouă"], hu: "Az öt után a hat jön.", lvl: 1,
+    why: "Cinci (5) után <b>șase</b> (6) jön, aztán șapte (7).", wr: "Numărăm: cinci, <b>șase</b>, șapte." },
+  { l: "u3_sh", s: "Bunica ___ o poveste despre un motan.", a: "povestește", o: ["povestește", "călătorește", "sosește"], hu: "A nagymama mesét mond egy kandúrról.", lvl: 1,
+    why: "Mesét <b>mesélünk</b>: povestește. Călătorește = utazik, sosește = megérkezik.", wr: "Bunica <b>povestește</b> o poveste." },
+  { l: "u3_sh", s: "Peștele e mare, ___ e mic.", a: "peștișorul", o: ["peștișorul", "cocoșelul", "fluturașul"], hu: "A hal nagy, a halacska kicsi.", lvl: 1,
+    why: "A kis hal: pește, <b>peștișor</b>.", wr: "Un pește mic este un <b>peștișor</b>." },
+  { l: "u3_sh", s: "Anișoara ___ cu avionul la mare.", a: "călătorește", o: ["călătorește", "găsește", "povestește"], hu: "Anișoara repülővel utazik a tengerhez.", lvl: 2,
+    why: "Repülővel <b>utazunk</b>: călătorește.", wr: "Cu avionul <b>călătorim</b>." },
+  { l: "u3_sh", s: "Avionul ___ la ora șapte.", a: "sosește", o: ["sosește", "privește", "povestește"], hu: "A repülő hét órakor érkezik meg.", lvl: 2,
+    why: "A repülő <b>megérkezik</b>: sosește. Privește = néz.", wr: "Avionul <b>sosește</b> la o anumită oră." },
+  { l: "u3_sh", s: "Șerban ___ pe strada Florilor.", a: "locuiește", o: ["locuiește", "găsește", "salvează"], hu: "Șerban a Virág utcában lakik.", lvl: 2,
+    why: "Lakik = <b>locuiește</b>. Găsește = talál, salvează = megment.", wr: "Strada este locul unde el <b>locuiește</b>." },
+  { l: "u3_sh", s: "Motanul și cocoșelul sunt ___.", a: "prietenoși", o: ["prietenoși", "prietenos", "prietenoasă"], hu: "A kandúr és a kiskakas barátságosak.", lvl: 2,
+    why: "Ketten vannak, ezért többes szám kell: prietenos, <b>prietenoși</b>. Az s-ből ș lesz!", wr: "Sunt doi, deci folosim pluralul: <b>prietenoși</b>, cu ș." },
+  { l: "u3_sh", s: "Trandafirul e frumos, trandafirii sunt ___.", a: "frumoși", o: ["frumoși", "frumos", "frumoase"], hu: "A rózsa szép, a rózsák szépek.", lvl: 2,
+    why: "Egy: frumos, több hímnemű: <b>frumoși</b>. A frumoase nőnemű többes szám.", wr: "Un trandafir frumos, mai mulți trandafiri <b>frumoși</b>." },
+  { l: "u3_sh", s: "Iepurele e mare, ___ e mic.", a: "iepurașul", o: ["iepurașul", "iepuraș", "iepurii"], hu: "A nyúl nagy, a nyuszi kicsi.", lvl: 2,
+    why: "„A nyuszi” névelővel: iepuraș, <b>iepurașul</b>.", wr: "Iepuraș, iar cu articol: <b>iepurașul</b>." },
+  { l: "u3_sh", s: "Motanul este ___: l-a salvat pe cocoșel.", a: "curajos", o: ["curajos", "curajoși", "curajoasă"], hu: "A kandúr bátor: megmentette a kiskakast.", lvl: 2,
+    why: "Egy hímnemű állat: <b>curajos</b>. Több: curajoși, nőnemű: curajoasă.", wr: "Un singur motan: <b>curajos</b>. Mai mulți: curajoși." },
+  { l: "u3_sh", s: "Șarpele ___ aripa cocoșelului.", a: "a prins", o: ["a prins", "au prins", "am prins"], hu: "A kígyó elkapta a kiskakas szárnyát.", lvl: 3,
+    why: "Egy állat a múltban: el <b>a prins</b>. Többen: ei au prins, én: eu am prins.", wr: "El <b>a prins</b>, ei au prins, eu am prins." },
+  { l: "u3_sh", s: "Șarpele s-a ___ și a plecat.", a: "supărat", o: ["supărat", "supărată", "supără"], hu: "A kígyó megharagudott, és elment.", lvl: 3,
+    why: "Múlt idő: s-a <b>supărat</b> (megharagudott). Az igénél itt nincs külön nőnemű alak.", wr: "La trecut spunem: s-a <b>supărat</b>." },
+  { l: "u3_sh", s: "Cocoșelul s-a apropiat ___ șarpe.", a: "de", o: ["de", "la", "pe"], hu: "A kiskakas közelebb ment a kígyóhoz.", lvl: 3,
+    why: "Valamihez közeledni: a se apropia <b>de</b> ceva. Ugyanígy: aproape <b>de</b> pădure.", wr: "Spunem: m-am apropiat <b>de</b>, aproape <b>de</b>." },
+  { l: "u3_sh", s: "Cocoșelule, ___ mai aproape!", a: "vino", o: ["vino", "vine", "venim"], hu: "Kiskakas, gyere közelebb!", lvl: 3,
+    why: "Amikor hívunk valakit: <b>vino!</b> (gyere!). El vine = ő jön.", wr: "Când chemăm pe cineva, spunem: <b>vino!</b>" },
+  { l: "u3_sh", s: "Elevii sunt ___ în pauză.", a: "zgomotoși", o: ["zgomotoși", "zgomotos", "zgomotoase"], hu: "A diákok zajosak a szünetben.", lvl: 3,
+    why: "Több diák: <b>zgomotoși</b>. Egy diák: zgomotos.", wr: "Un elev zgomotos, mai mulți elevi <b>zgomotoși</b>." },
+  // ---- III.2 ț: Invitația (textbook 47-49, workbook 39-41)
+  { l: "u3_tz", s: "Tai pâinea cu ___.", a: "cuțitul", o: ["cuțitul", "periuța", "solnița"], hu: "Késsel vágom a kenyeret.", lvl: 1,
+    why: "Kenyeret <b>késsel</b> (cuțit) vágunk. Periuță = fogkefe, solniță = sótartó.", wr: "Tăiem pâinea cu <b>cuțitul</b>." },
+  { l: "u3_tz", s: "Mă spăl pe dinți cu ___.", a: "periuța", o: ["periuța", "lingurița", "furculița"], hu: "Fogkefével mosok fogat.", lvl: 1,
+    why: "Fogat <b>fogkefével</b> (periuță) mosunk.", wr: "Ne spălăm pe dinți cu <b>periuța</b>." },
+  { l: "u3_tz", s: "În curte latră un ___.", a: "cățeluș", o: ["cățeluș", "căluț", "struț"], hu: "Az udvaron egy kiskutya ugat.", lvl: 1,
+    why: "Ugatni a <b>kiskutya</b> (cățeluș) szokott. Căluț = lovacska, struț = strucc.", wr: "Latră câinele, deci un <b>cățeluș</b>." },
+  { l: "u3_tz", s: "Codruț împarte ___ prietenilor.", a: "invitații", o: ["invitații", "dinți", "lanțuri"], hu: "Codruț meghívókat oszt a barátainak.", lvl: 1,
+    why: "A születésnapra <b>meghívót</b> (invitație) adunk.", wr: "La ziua lui, Codruț împarte <b>invitații</b>." },
+  { l: "u3_tz", s: "Pe tort este multă ___.", a: "frișcă", o: ["frișcă", "ață", "curățenie"], hu: "A tortán sok tejszínhab van.", lvl: 1,
+    why: "A tortán <b>tejszínhab</b> (frișcă) van. Ață = cérna, curățenie = takarítás.", wr: "Pe tort punem <b>frișcă</b>." },
+  { l: "u3_tz", s: "La piață cumpărăm fructe și ___.", a: "legume", o: ["legume", "bufnițe", "lecții"], hu: "A piacon gyümölcsöt és zöldséget veszünk.", lvl: 1,
+    why: "A piacon <b>zöldséget</b> (legume) veszünk. Bufniță = bagoly, lecție = lecke.", wr: "La piață găsim fructe și <b>legume</b>." },
+  { l: "u3_tz", s: "O casă mică este o ___.", a: "căsuță", o: ["căsuță", "căsuța", "căsuțe"], hu: "Egy kis ház: házikó.", lvl: 2,
+    why: "Az „o” után névelő nélküli alak kell: o <b>căsuță</b>. Căsuța = a házikó, căsuțe = házikók.", wr: "După „o” scriem: o <b>căsuță</b>." },
+  { l: "u3_tz", s: "O lingură mică este o ___.", a: "linguriță", o: ["linguriță", "furculiță", "măsuță"], hu: "Egy kis kanál: kiskanál.", lvl: 2,
+    why: "Lingură, kicsinyítve: <b>linguriță</b>. Furculiță = villa, măsuță = kisasztal.", wr: "O lingură mică este o <b>linguriță</b>." },
+  { l: "u3_tz", s: "Un urs mic este un ___.", a: "ursuleț", o: ["ursuleț", "căluț", "cățel"], hu: "Egy kis medve: maci.", lvl: 2,
+    why: "Urs, kicsinyítve: <b>ursuleț</b>. Căluț = lovacska.", wr: "Un urs mic este un <b>ursuleț</b>." },
+  { l: "u3_tz", s: "Am un robot. Tu ai doi ___.", a: "roboți", o: ["roboți", "robot", "roboate"], hu: "Nekem egy robotom van. Neked kettő.", lvl: 2,
+    why: "Egy: robot, több: <b>roboți</b>. A t-ből ț lesz!", wr: "Un robot, doi <b>roboți</b>: t devine ț." },
+  { l: "u3_tz", s: "Un băiat cântă, doi ___ dansează.", a: "băieți", o: ["băieți", "băiați", "băiat"], hu: "Egy fiú énekel, két fiú táncol.", lvl: 2,
+    why: "Egy: băiat, több: <b>băieți</b>.", wr: "Un băiat, doi <b>băieți</b>." },
+  { l: "u3_tz", s: "Fetițele ___ adus cadouri.", a: "au", o: ["au", "a", "am"], hu: "A kislányok ajándékokat hoztak.", lvl: 2,
+    why: "Többen a múltban: ele <b>au</b> adus. Egyvalaki: ea a adus.", wr: "Ele <b>au</b> adus, ea a adus, eu am adus." },
+  { l: "u3_tz", s: "Te invit ___ ziua mea.", a: "la", o: ["la", "de", "cu"], hu: "Meghívlak a születésnapomra.", lvl: 2,
+    why: "Valahová hívunk: te invit <b>la</b> ziua mea.", wr: "Spunem: te invit <b>la</b> ziua mea." },
+  { l: "u3_tz", s: "Duminică noi ne ___ juca la Codruț.", a: "vom", o: ["vom", "va", "vor"], hu: "Vasárnap Codruțnál fogunk játszani.", lvl: 3,
+    why: "Mi a jövőben: noi ne <b>vom</b> juca. Ő: se va juca, ők: se vor juca.", wr: "Noi ne <b>vom</b> juca, el se va juca, ei se vor juca." },
+  { l: "u3_tz", s: "Tincuța nu vine la școală pentru ___ este bolnavă.", a: "că", o: ["că", "să", "ca"], hu: "Tincuța nem jön iskolába, mert beteg.", lvl: 3,
+    why: "Mert = <b>pentru că</b>. A să kérés vagy akarat után áll: vreau să vin.", wr: "Spunem: <b>pentru că</b> este bolnavă." },
+  { l: "u3_tz", s: "Am un căluț de lemn. ___ este maro.", a: "Căluțul", o: ["Căluțul", "Căluț", "Căluții"], hu: "Van egy falovacskám. A lovacska barna.", lvl: 3,
+    why: "„A lovacska”: <b>căluțul</b>. A névelő a szó végére kerül. Căluții = a lovacskák.", wr: "Căluț, iar cu articol: <b>căluțul</b>." },
+  { l: "u3_tz", s: "Tortul ___ frișcă a fost gustos.", a: "cu", o: ["cu", "la", "pe"], hu: "A tejszínhabos torta finom volt.", lvl: 3,
+    why: "Tejszínhabos torta: tort <b>cu</b> frișcă (tejszínhabbal).", wr: "Spunem: tort <b>cu</b> frișcă." },
+  { l: "u3_tz", s: "Tincuța vine ___ se simte mai bine.", a: "dacă", o: ["dacă", "că", "ca"], hu: "Tincuța eljön, ha jobban érzi magát.", lvl: 3,
+    why: "Ha = <b>dacă</b>.", wr: "Punem o condiție cu <b>dacă</b>." },
+  // ---- extra lesson Bevásárlás (images_ro/scenarios/bevasarlas.jpg)
+  { l: "extra", s: "Cumpăr pâine de la ___.", a: "brutărie", o: ["brutărie", "florărie", "farmacie"], hu: "A pékségben veszek kenyeret.", lvl: 1, t: "bevasarlas",
+    why: "Kenyeret a <b>pékségben</b> (brutărie) árulnak.", wr: "Pâinea se vinde la <b>brutărie</b>." },
+  { l: "extra", s: "Cumpăr flori de la ___.", a: "florărie", o: ["florărie", "pescărie", "librărie"], hu: "A virágüzletben veszek virágot.", lvl: 1, t: "bevasarlas",
+    why: "Virágot a <b>virágüzletben</b> (florărie) árulnak: floare, florărie.", wr: "Florile se vând la <b>florărie</b>." },
+  { l: "extra", s: "Bunica ia medicamente de la ___.", a: "farmacie", o: ["farmacie", "patiserie", "florărie"], hu: "A nagymama a gyógyszertárban veszi a gyógyszert.", lvl: 1, t: "bevasarlas",
+    why: "Gyógyszert a <b>gyógyszertárban</b> (farmacie) adnak.", wr: "Medicamentele se vând la <b>farmacie</b>." },
+  { l: "extra", s: "Cumpărăm cărți de la ___.", a: "librărie", o: ["librărie", "brutărie", "pescărie"], hu: "A könyvesboltban veszünk könyveket.", lvl: 1, t: "bevasarlas",
+    why: "A <b>librărie</b> könyvesbolt. Vigyázz, nem könyvtár!", wr: "Cărțile se vând la <b>librărie</b>." },
+  { l: "extra", s: "Cumpărăm pește de la ___.", a: "pescărie", o: ["pescărie", "farmacie", "brutărie"], hu: "A halboltban veszünk halat.", lvl: 1, t: "bevasarlas",
+    why: "Halat a <b>halboltban</b> (pescărie) árulnak: pește, pescărie.", wr: "Peștele se vinde la <b>pescărie</b>." },
+  { l: "extra", s: "La magazin plătim la ___.", a: "casă", o: ["casă", "raft", "intrare"], hu: "A boltban a pénztárnál fizetünk.", lvl: 1, t: "bevasarlas",
+    why: "A <b>casă</b> nemcsak ház, hanem pénztár is! Raft = polc, intrare = bejárat.", wr: "În magazin, <b>casa</b> este locul unde plătim." },
+  { l: "extra", s: "Un ___ de mere, vă rog!", a: "kilogram", o: ["kilogram", "kilograme", "kilogramul"], hu: "Egy kiló almát kérek!", lvl: 2, t: "bevasarlas",
+    why: "Az „un” után egyes szám, névelő nélkül: un <b>kilogram</b>. Kettő: două kilograme.", wr: "Un <b>kilogram</b>, două kilograme." },
+  { l: "extra", s: "Oamenii ___ la rând.", a: "stau", o: ["stau", "stă", "stăm"], hu: "Az emberek sorban állnak.", lvl: 2, t: "bevasarlas",
+    why: "Ők állnak: ei <b>stau</b>. Ő áll: el stă, mi állunk: noi stăm.", wr: "Ei <b>stau</b>, el stă, noi stăm." },
+  { l: "extra", s: "Vreau ___ de kilogram de brânză.", a: "jumătate", o: ["jumătate", "două", "multă"], hu: "Fél kiló sajtot szeretnék.", lvl: 2, t: "bevasarlas",
+    why: "Fél = <b>jumătate</b>: jumătate de kilogram.", wr: "Spunem: <b>jumătate</b> de kilogram." },
+  { l: "extra", s: "Vânzătoarea ___ roșiile.", a: "cântărește", o: ["cântărește", "cântă", "costă"], hu: "Az eladónő megméri a paradicsomot.", lvl: 2, t: "bevasarlas",
+    why: "Megmér = <b>cântărește</b>. Ne keverd: cântă = énekel!", wr: "Cu cântarul, vânzătoarea <b>cântărește</b>." },
+  { l: "extra", s: "Mama ___ cumpărături sâmbăta.", a: "face", o: ["face", "fac", "facem"], hu: "Anya szombatonként bevásárol.", lvl: 3, t: "bevasarlas",
+    why: "Ő csinálja: ea <b>face</b> cumpărături. Én: eu fac, mi: noi facem.", wr: "Ea <b>face</b>, eu fac, noi facem." },
+  { l: "extra", s: "Intrăm pe la intrare și ieșim pe la ___.", a: "ieșire", o: ["ieșire", "raft", "rând"], hu: "A bejáraton megyünk be, és a kijáraton jövünk ki.", lvl: 3, t: "bevasarlas",
+    why: "Az intrare (bejárat) ellentéte az <b>ieșire</b> (kijárat).", wr: "Opusul lui „intrare” este <b>ieșire</b>." },
+  { l: "extra", s: "Cât ___ merele?", a: "costă", o: ["costă", "cost", "costăm"], hu: "Mennyibe kerül az alma?", lvl: 3, t: "bevasarlas",
+    why: "Árat így kérdezünk: cât <b>costă</b>? Egy és több dologra is: costă.", wr: "Întrebăm prețul: cât <b>costă</b>?" },
 ];
 
 // Build a sentence from shuffled words. The capital first word and the final
@@ -3793,6 +4057,50 @@ const RO_ORDER = [
   { l: "u1_vacanta", s: "În vacanță am fost la mare cu părinții.", alt: ["În vacanță am fost cu părinții la mare.", "Am fost la mare cu părinții în vacanță.", "Am fost cu părinții la mare în vacanță.", "Am fost în vacanță la mare cu părinții."], hu: "A vakációban a tengernél voltam a szüleimmel.", lvl: 3, t: "vacanta",
     alt: ["În vacanță am fost cu părinții la mare."] },
   { l: "extra", s: "Dimineața mănânc pâine cu unt.", alt: ["Mănânc dimineața pâine cu unt.", "Mănânc pâine cu unt dimineața."], hu: "Reggel vajas kenyeret eszem.", lvl: 3, t: "mancare" },
+  // ---- III.1 ș: Cocoșelul și șarpele (textbook 44-46, workbook 36-38)
+  { l: "u3_sh", s: "Șarpele este foarte periculos.", hu: "A kígyó nagyon veszélyes.", lvl: 1 },
+  { l: "u3_sh", s: "Cocoșelul are pene colorate.", hu: "A kiskakasnak színes tollai vannak.", lvl: 1 },
+  { l: "u3_sh", s: "Mama spală cămașa albă.", hu: "Anya kimossa a fehér inget.", lvl: 1 },
+  { l: "u3_sh", s: "În coș sunt șapte roșii.", alt: ["Șapte roșii sunt în coș.", "Sunt șapte roșii în coș.", "Sunt în coș șapte roșii."], hu: "A kosárban hét paradicsom van.", lvl: 1 },
+  { l: "u3_sh", s: "Motanul caută hrană în pădure.", alt: ["În pădure motanul caută hrană.", "Motanul caută în pădure hrană.", "În pădure caută motanul hrană."], hu: "A kandúr élelmet keres az erdőben.", lvl: 1 },
+  { l: "u3_sh", s: "Nicușor așteaptă trenul la gară.", alt: ["La gară Nicușor așteaptă trenul.", "Nicușor așteaptă la gară trenul."], hu: "Nicușor az állomáson várja a vonatot.", lvl: 1 },
+  { l: "u3_sh", s: "Șapca roșie este pe scaun.", alt: ["Pe scaun este șapca roșie.", "Este pe scaun șapca roșie."], hu: "A piros sapka a széken van.", lvl: 2 },
+  { l: "u3_sh", s: "Șoarecele fuge repede de motan.", alt: ["Șoarecele fuge de motan repede.", "Repede fuge șoarecele de motan."], hu: "Az egér gyorsan elfut a kandúr elől.", lvl: 2 },
+  { l: "u3_sh", s: "Bunica povestește despre un șarpe periculos.", alt: ["Despre un șarpe periculos povestește bunica."], hu: "A nagymama egy veszélyes kígyóról mesél.", lvl: 2 },
+  { l: "u3_sh", s: "Ștefania vorbește la telefon cu mama.", alt: ["Ștefania vorbește cu mama la telefon."], hu: "Ștefania anyával beszél telefonon.", lvl: 2 },
+  { l: "u3_sh", s: "Motanul și cocoșelul locuiesc lângă pădure.", alt: ["Cocoșelul și motanul locuiesc lângă pădure.", "Lângă pădure locuiesc motanul și cocoșelul.", "Lângă pădure locuiesc cocoșelul și motanul."], hu: "A kandúr és a kiskakas az erdő mellett laknak.", lvl: 2 },
+  { l: "u3_sh", s: "Motanul curajos și-a salvat prietenul.", alt: ["Prietenul curajos și-a salvat motanul."], hu: "A bátor kandúr megmentette a barátját.", lvl: 3 },
+  { l: "u3_sh", s: "Motanul a auzit strigătele și a venit repede.", alt: ["Motanul a auzit strigătele și repede a venit."], hu: "A kandúr meghallotta a kiáltásokat, és gyorsan odajött.", lvl: 3 },
+  { l: "u3_sh", s: "Cocoșelul crede că șarpele este prietenul lui.", alt: ["Șarpele crede că cocoșelul este prietenul lui.", "Cocoșelul crede că prietenul lui este șarpele."], hu: "A kiskakas azt hiszi, hogy a kígyó a barátja.", lvl: 3 },
+  { l: "u3_sh", s: "Poștașul aduce o scrisoare de la bunici.", alt: ["Poștașul aduce de la bunici o scrisoare."], hu: "A postás levelet hoz a nagyszülőktől.", lvl: 3 },
+  // ---- III.2 ț: Invitația (textbook 47-49, workbook 39-41)
+  { l: "u3_tz", s: "Codruț împarte invitațiile prietenilor.", alt: ["Codruț împarte prietenilor invitațiile."], hu: "Codruț kiosztja a meghívókat a barátainak.", lvl: 1 },
+  { l: "u3_tz", s: "Maimuța mănâncă o banană.", hu: "A majom banánt eszik.", lvl: 1 },
+  { l: "u3_tz", s: "Cățelușul doarme pe covor.", alt: ["Pe covor doarme cățelușul."], hu: "A kiskutya a szőnyegen alszik.", lvl: 1 },
+  { l: "u3_tz", s: "Fetița are un trenuleț lung.", hu: "A kislánynak hosszú kisvonata van.", lvl: 1 },
+  { l: "u3_tz", s: "Pun o linguriță pe masă.", alt: ["Pun pe masă o linguriță.", "Pe masă pun o linguriță."], hu: "Egy kiskanalat teszek az asztalra.", lvl: 1 },
+  { l: "u3_tz", s: "Tortul cu frișcă este gustos.", alt: ["Este gustos tortul cu frișcă."], hu: "A tejszínhabos torta finom.", lvl: 1 },
+  { l: "u3_tz", s: "Duminică este ziua lui Codruț.", alt: ["Ziua lui Codruț este duminică.", "Este duminică ziua lui Codruț."], hu: "Vasárnap van Codruț születésnapja.", lvl: 2 },
+  { l: "u3_tz", s: "Prietenii aduc cadouri pentru Codruț.", alt: ["Prietenii aduc pentru Codruț cadouri.", "Pentru Codruț prietenii aduc cadouri."], hu: "A barátok ajándékot hoznak Codruțnak.", lvl: 2 },
+  { l: "u3_tz", s: "Bufnița zboară noaptea prin pădure.", alt: ["Noaptea bufnița zboară prin pădure.", "Bufnița zboară prin pădure noaptea.", "Noaptea zboară bufnița prin pădure.", "Prin pădure bufnița zboară noaptea."], hu: "A bagoly éjjel repül az erdőben.", lvl: 2 },
+  { l: "u3_tz", s: "Fetițele și băieții dansează împreună.", alt: ["Băieții și fetițele dansează împreună.", "Împreună dansează fetițele și băieții.", "Împreună dansează băieții și fetițele."], hu: "A kislányok és a fiúk együtt táncolnak.", lvl: 2 },
+  { l: "u3_tz", s: "Veverița roșcată mănâncă o nucă.", hu: "A vörösesbarna mókus diót eszik.", lvl: 2 },
+  { l: "u3_tz", s: "Te invit duminică la ziua mea de naștere.", alt: ["Te invit la ziua mea de naștere duminică.", "Duminică te invit la ziua mea de naștere."], hu: "Meghívlak vasárnap a születésnapomra.", lvl: 3 },
+  { l: "u3_tz", s: "Ne vom juca și vom dansa împreună.", alt: ["Vom dansa și ne vom juca împreună.", "Ne vom juca împreună și vom dansa.", "Vom dansa împreună și ne vom juca.", "Împreună ne vom juca și vom dansa.", "Împreună vom dansa și ne vom juca."], hu: "Játszani fogunk, és együtt fogunk táncolni.", lvl: 3 },
+  { l: "u3_tz", s: "Tincuța este bolnavă și are febră.", alt: ["Tincuța are febră și este bolnavă."], hu: "Tincuța beteg és lázas.", lvl: 3 },
+  { l: "u3_tz", s: "De la piață am cumpărat legume și fructe.", alt: ["De la piață am cumpărat fructe și legume.", "Am cumpărat legume și fructe de la piață.", "Am cumpărat fructe și legume de la piață.", "Am cumpărat de la piață legume și fructe.", "Am cumpărat de la piață fructe și legume."], hu: "A piacról zöldséget és gyümölcsöt vettem.", lvl: 3 },
+  // ---- extra lesson Bevásárlás (images_ro/scenarios/bevasarlas.jpg)
+  { l: "extra", s: "Cât costă merele?", alt: ["Merele cât costă?"], hu: "Mennyibe kerül az alma?", lvl: 1, t: "bevasarlas" },
+  { l: "extra", s: "Mama face o listă lungă.", alt: ["Mama face o lungă listă."], hu: "Anya hosszú listát készít.", lvl: 1, t: "bevasarlas" },
+  { l: "extra", s: "Pâinea este pe raft.", alt: ["Pe raft este pâinea.", "Este pe raft pâinea."], hu: "A kenyér a polcon van.", lvl: 1, t: "bevasarlas" },
+  { l: "extra", s: "Tata împinge căruciorul plin.", hu: "Apa tolja a tele bevásárlókocsit.", lvl: 1, t: "bevasarlas" },
+  { l: "extra", s: "Un kilogram de roșii, vă rog!", alt: ["Vă rog, un kilogram de roșii!"], hu: "Egy kiló paradicsomot kérek!", lvl: 1, t: "bevasarlas" },
+  { l: "extra", s: "Cumpărăm legume proaspete de la piață.", alt: ["De la piață cumpărăm legume proaspete.", "Cumpărăm de la piață legume proaspete."], hu: "Friss zöldséget veszünk a piacon.", lvl: 2, t: "bevasarlas" },
+  { l: "extra", s: "Oamenii stau la rând la casă.", alt: ["La casă oamenii stau la rând.", "Oamenii stau la casă la rând.", "La casă stau oamenii la rând."], hu: "Az emberek sorban állnak a pénztárnál.", lvl: 2, t: "bevasarlas" },
+  { l: "extra", s: "Vreau jumătate de kilogram de brânză.", hu: "Fél kiló sajtot szeretnék.", lvl: 2, t: "bevasarlas" },
+  { l: "extra", s: "Vânzătoarea cântărește merele la tarabă.", alt: ["La tarabă vânzătoarea cântărește merele.", "Vânzătoarea cântărește la tarabă merele.", "Vânzătoarea la tarabă cântărește merele."], hu: "Az eladónő megméri az almát a standnál.", lvl: 3, t: "bevasarlas" },
+  { l: "extra", s: "Casierița pune cumpărăturile într-o plasă.", alt: ["Casierița pune într-o plasă cumpărăturile."], hu: "A pénztárosnő szatyorba teszi a vásárolt dolgokat.", lvl: 3, t: "bevasarlas" },
+  { l: "extra", s: "După piață mergem la brutărie și la farmacie.", alt: ["După piață mergem la farmacie și la brutărie.", "Mergem la brutărie și la farmacie după piață.", "Mergem la farmacie și la brutărie după piață.", "Mergem după piață la brutărie și la farmacie.", "Mergem după piață la farmacie și la brutărie."], hu: "A piac után a pékségbe és a gyógyszertárba megyünk.", lvl: 3, t: "bevasarlas" },
 ];
 
 // A question and its answer. The game shows one side and asks for the other;
@@ -3889,6 +4197,44 @@ const RO_DIALOG = [
   { l: "extra", q: "Ce ai mâncat la micul dejun?", qh: "Mit ettél reggelire?", a: "Am mâncat pâine cu unt.", ah: "Vajas kenyeret ettem.", lvl: 3 },
   { l: "extra", q: "De ce nu ai făcut tema?", qh: "Miért nem írtad meg a házit?", a: "Am fost bolnav ieri.", ah: "Tegnap beteg voltam.", lvl: 3, k: "dece" },
   { l: "extra", q: "Cât este ceasul?", qh: "Hány óra van?", a: "Este ora opt.", ah: "Nyolc óra van.", lvl: 3, k: "ora" },
+  // ---- III.1 ș: Cocoșelul și șarpele (textbook 44-46, workbook 36-38)
+  { l: "u3_sh", q: "Unde locuiesc motanul și cocoșelul?", qh: "Hol lakik a kandúr és a kiskakas?", a: "Într-o casă, aproape de pădure.", ah: "Egy házban, közel az erdőhöz.", lvl: 1, k: "undelocuieste" },
+  { l: "u3_sh", q: "Cine a ieșit din casă?", qh: "Ki jött ki a házból?", a: "Cocoșelul a ieșit din casă.", ah: "A kiskakas jött ki a házból.", lvl: 1, k: "cine" },
+  { l: "u3_sh", q: "Ce mănâncă cocoșul?", qh: "Mit eszik a kakas?", a: "Cocoșul mănâncă boabe.", ah: "A kakas magokat eszik.", lvl: 1 },
+  { l: "u3_sh", q: "Cum este șarpele?", qh: "Milyen a kígyó?", a: "Este lung și periculos.", ah: "Hosszú és veszélyes.", lvl: 1 },
+  { l: "u3_sh", q: "Cine a salvat cocoșelul?", qh: "Ki mentette meg a kiskakast?", a: "L-a salvat prietenul lui, motanul.", ah: "A barátja, a kandúr mentette meg.", lvl: 2, k: "cine" },
+  { l: "u3_sh", q: "Ajutor! Ajutor!", qh: "Segítség! Segítség!", a: "Vin imediat să te ajut!", ah: "Azonnal jövök segíteni!", lvl: 2 },
+  { l: "u3_sh", q: "Hai să fim prieteni!", qh: "Legyünk barátok!", a: "Cu plăcere! Vrei să ne jucăm?", ah: "Szívesen! Akarsz játszani?", lvl: 2 },
+  { l: "u3_sh", q: "Când sosește trenul?", qh: "Mikor érkezik a vonat?", a: "Trenul sosește la ora șapte.", ah: "A vonat hét órakor érkezik.", lvl: 2, k: "ora" },
+  { l: "u3_sh", q: "Cu ce călătorește Anișoara?", qh: "Mivel utazik Anișoara?", a: "Anișoara călătorește cu avionul.", ah: "Anișoara repülővel utazik.", lvl: 2 },
+  { l: "u3_sh", q: "De ce a strigat cocoșelul?", qh: "Miért kiáltott a kiskakas?", a: "Pentru că șarpele i-a prins aripa.", ah: "Mert a kígyó elkapta a szárnyát.", lvl: 3, k: "dece" },
+  { l: "u3_sh", q: "Unde locuiește Șerban?", qh: "Hol lakik Șerban?", a: "În oraș, pe strada Florilor.", ah: "A városban, a Virág utcában.", lvl: 3, k: "undelocuieste" },
+  { l: "u3_sh", q: "Ce a făcut motanul când a auzit strigătele?", qh: "Mit csinált a kandúr, amikor meghallotta a kiáltásokat?", a: "A venit repede și și-a salvat prietenul.", ah: "Gyorsan odajött, és megmentette a barátját.", lvl: 3 },
+  // ---- III.2 ț: Invitația (textbook 47-49, workbook 39-41)
+  { l: "u3_tz", q: "Când este ziua lui Codruț?", qh: "Mikor van Codruț születésnapja?", a: "Ziua lui este duminică.", ah: "Vasárnap van a születésnapja.", lvl: 1 },
+  { l: "u3_tz", q: "Unde este petrecerea?", qh: "Hol lesz a buli?", a: "La Castelul Jocurilor.", ah: "A Játékok Kastélyában.", lvl: 1 },
+  { l: "u3_tz", q: "La mulți ani, Codruț!", qh: "Boldog születésnapot, Codruț!", a: "Mulțumesc! Mă bucur că ați venit.", ah: "Köszönöm! Örülök, hogy eljöttetek.", lvl: 1 },
+  { l: "u3_tz", q: "Câte fetițe a invitat Codruț?", qh: "Hány kislányt hívott meg Codruț?", a: "Codruț a invitat trei fetițe.", ah: "Codruț három kislányt hívott meg.", lvl: 1 },
+  { l: "u3_tz", q: "Poți veni la ziua mea?", qh: "El tudsz jönni a születésnapomra?", a: "Da, vin cu drag!", ah: "Igen, szívesen megyek!", lvl: 2, k: "vii" },
+  { l: "u3_tz", q: "Alo, Tincuța? Sunt Codruț.", qh: "Halló, Tincuța? Codruț vagyok.", a: "Servus, Codruț! Te ascult.", ah: "Szervusz, Codruț! Hallgatlak.", lvl: 2 },
+  { l: "u3_tz", q: "De ce nu ai fost la școală?", qh: "Miért nem voltál iskolában?", a: "Pentru că am febră.", ah: "Mert lázas vagyok.", lvl: 2, k: "dece" },
+  { l: "u3_tz", q: "Ce cadou i-ai adus lui Codruț?", qh: "Milyen ajándékot hoztál Codruțnak?", a: "I-am adus o carte cu animale.", ah: "Egy állatos könyvet hoztam neki.", lvl: 2 },
+  { l: "u3_tz", q: "Ce vom face la petrecere?", qh: "Mit fogunk csinálni a bulin?", a: "Ne vom juca și vom dansa.", ah: "Játszani és táncolni fogunk.", lvl: 2 },
+  { l: "u3_tz", q: "Vii la mine dacă ești bolnavă?", qh: "Eljössz hozzám, ha beteg vagy?", a: "Nu, vin doar dacă mă simt mai bine.", ah: "Nem, csak akkor megyek, ha jobban leszek.", lvl: 3, k: "vii" },
+  { l: "u3_tz", q: "Cum a fost tortul?", qh: "Milyen volt a torta?", a: "Tortul cu frișcă a fost foarte gustos.", ah: "A tejszínhabos torta nagyon finom volt.", lvl: 3 },
+  { l: "u3_tz", q: "Cine a venit la petrecere?", qh: "Ki jött el a bulira?", a: "Au venit toți invitații: șase copii.", ah: "Minden vendég eljött: hat gyerek.", lvl: 3 },
+  // ---- extra lesson Bevásárlás (images_ro/scenarios/bevasarlas.jpg)
+  { l: "extra", q: "Bună ziua! Ce doriți?", qh: "Jó napot! Mit parancsol?", a: "Un kilogram de mere, vă rog.", ah: "Egy kiló almát kérek.", lvl: 1, t: "bevasarlas", k: "dorinte" },
+  { l: "extra", q: "Cât costă pâinea?", qh: "Mennyibe kerül a kenyér?", a: "Pâinea costă cinci lei.", ah: "A kenyér öt lejbe kerül.", lvl: 1, t: "bevasarlas", k: "pret" },
+  { l: "extra", q: "Mai doriți ceva?", qh: "Kér még valamit?", a: "Nu, mulțumesc. Asta e tot.", ah: "Nem, köszönöm. Ennyi lesz.", lvl: 1, t: "bevasarlas", k: "dorinte" },
+  { l: "extra", q: "Unde cumpărăm flori?", qh: "Hol veszünk virágot?", a: "La florărie, lângă brutărie.", ah: "A virágüzletben, a pékség mellett.", lvl: 1, t: "bevasarlas", k: "undebolt" },
+  { l: "extra", q: "Unde plătim?", qh: "Hol fizetünk?", a: "La casă, lângă ieșire.", ah: "A pénztárnál, a kijárat mellett.", lvl: 2, t: "bevasarlas", k: "undebolt" },
+  { l: "extra", q: "Avem tot ce e pe listă?", qh: "Megvan minden, ami a listán van?", a: "Nu, mai trebuie să luăm lapte.", ah: "Nem, még tejet is kell vennünk.", lvl: 2, t: "bevasarlas" },
+  { l: "extra", q: "Doriți o plasă?", qh: "Kér szatyrot?", a: "Nu, am un sac de acasă.", ah: "Nem, hoztam szatyrot otthonról.", lvl: 2, t: "bevasarlas", k: "dorinte" },
+  { l: "extra", q: "Cine cântărește merele?", qh: "Ki méri meg az almát?", a: "Vânzătoarea de la tarabă.", ah: "Az eladónő a standnál.", lvl: 2, t: "bevasarlas" },
+  { l: "extra", q: "Cât fac roșiile și brânza?", qh: "Mennyi lesz a paradicsom és a sajt?", a: "Asta face douăzeci de lei.", ah: "Ez húsz lej lesz.", lvl: 3, t: "bevasarlas", k: "pret" },
+  { l: "extra", q: "De ce stau oamenii la rând?", qh: "Miért állnak sorban az emberek?", a: "Pentru că vor să plătească.", ah: "Mert fizetni szeretnének.", lvl: 3, t: "bevasarlas", k: "dece" },
+  { l: "extra", q: "Unde este laptele?", qh: "Hol van a tej?", a: "Pe raftul al doilea, în stânga.", ah: "A második polcon, balra.", lvl: 3, t: "bevasarlas", k: "undebolt" },
 ];
 
 // "Citește! Scrie cuvintele care denumesc desenele!" (textbook page 43, exercise 1): a thing
@@ -3914,6 +4260,11 @@ const RO_COLOR_NOUNS = [
   ["avion", "avioane", "n", "\u{2708}\u{FE0F}", "repülő"], ["vapor", "vapoare", "n", "\u{1F6A2}", "hajó"],
   ["scuter", "scutere", "n", "\u{1F6F5}", "robogó"], ["carte", "cărți", "f", "\u{1F4D6}", "könyv"],
   ["ardei", "ardei", "m", "\u{1FAD1}", "paprika"], ["acadea", "acadele", "f", "\u{1F36D}", "nyalóka"],
+  // Unit III and the shopping lesson
+  ["șapcă", "șepci", "f", "\u{1F9E2}", "sapka"], ["cămașă", "cămăși", "f", "\u{1F454}", "ing"],
+  ["tricou", "tricouri", "n", "\u{1F455}", "póló"], ["șort", "șorturi", "n", "\u{1FA73}", "rövidnadrág"],
+  ["coș", "coșuri", "n", "\u{1F9FA}", "kosár"], ["periuță", "periuțe", "f", "\u{1FAA5}", "fogkefe"],
+  ["clopoțel", "clopoței", "m", "\u{1F514}", "csengő"], ["sticlă", "sticle", "f", "\u{1F37E}", "üveg"],
 ];
 // a colour: [masc. sg, fem. sg, masc. pl, fem. pl], its colour square, its Hungarian name
 const RO_COLORS = [
@@ -4137,6 +4488,64 @@ const RO_BANK = [
     ["Paltonul Silviei este lung, paltonul lui Andrei este ___.", "scurt", "Silvia kabátja hosszú, Andreié rövid."]],
     why: "A <b>veselă</b> nőnemű alak: csigára, Sorinra vagy kabátra nem mondhatjuk. Sorinra: vesel.",
     wr: "<b>Veselă</b> se spune despre o fată sau o femeie. Despre Sorin spunem: vesel." },
+  // ---- III.1 ș: Cocoșelul și șarpele (textbook 44-46, workbook 36-38)
+  { l: "u3_sh", lvl: 1, extra: "șampon", items: [
+    ["Pun cireșele în ___.", "coș", "A cseresznyét a kosárba teszem."],
+    ["Trenul sosește la ora ___.", "șapte", "A vonat hét órakor érkezik."],
+    ["Pe cap am o ___ roșie.", "șapcă", "A fejemen piros sapka van."]],
+    why: "A <b>șampon</b> (sampon) egyik mondatba sem illik.", wr: "Cuvântul <b>șampon</b> nu se potrivește în niciun enunț." },
+  { l: "u3_sh", lvl: 1, extra: "periculoasă", items: [
+    ["Cocoșelul are pene ___.", "colorate", "A kiskakasnak színes tollai vannak."],
+    ["Șarpele are corpul ___.", "lung", "A kígyónak hosszú teste van."],
+    ["Motanul și cocoșelul sunt ___.", "prieteni", "A kandúr és a kiskakas barátok."]],
+    why: "A <b>periculoasă</b> nőnemű, egyes számú alak (veszélyes), ezért egyik mondatba sem illik.", wr: "<b>Periculoasă</b> se spune despre un singur lucru, la feminin, deci nu se potrivește." },
+  { l: "u3_sh", lvl: 2, extra: "șarpe", items: [
+    ["Petrișor nu își ___ cartea.", "găsește", "Petrișor nem találja a könyvét."],
+    ["Ștefania ___ la telefon cu mama.", "vorbește", "Ștefania anyával beszél telefonon."],
+    ["Trenul ___ la ora două.", "sosește", "A vonat két órakor érkezik."]],
+    why: "Mindhárom mondatból az ige hiányzik. A <b>șarpe</b> (kígyó) nem ige, ezért fölösleges.", wr: "În fiecare enunț lipsește un verb. <b>Șarpe</b> nu este verb." },
+  { l: "u3_sh", lvl: 2, extra: "peștișori", items: [
+    ["Un cocoș mic este un ___.", "cocoșel", "Egy kis kakas: kiskakas."],
+    ["Un iepure mic este un ___.", "iepuraș", "Egy kis nyúl: nyuszi."],
+    ["Un fluture mic este un ___.", "fluturaș", "Egy kis pillangó: kispillangó."]],
+    why: "Un után egyes szám áll. A <b>peștișori</b> többes szám (halacskák), ezért fölösleges.", wr: "După „un” folosim singularul. <b>Peștișori</b> este la plural." },
+  // ---- III.2 ț: Invitația (textbook 47-49, workbook 39-41)
+  { l: "u3_tz", lvl: 1, extra: "bufniță", items: [
+    ["Tai carnea cu ___.", "cuțitul", "Késsel vágom a húst."],
+    ["Mănânc supa cu ___.", "lingura", "Kanállal eszem a levest."],
+    ["Mă spăl pe dinți cu ___.", "periuța", "Fogkefével mosok fogat."]],
+    why: "A <b>bufniță</b> (bagoly) egyik mondatba sem illik.", wr: "Cuvântul <b>bufniță</b> nu se potrivește în niciun enunț." },
+  { l: "u3_tz", lvl: 1, extra: "cățeluși", items: [
+    ["Un cal mic este un ___.", "căluț", "Egy kis ló: lovacska."],
+    ["O pisică mică este o ___.", "pisicuță", "Egy kis macska: cica."],
+    ["O albină mică este o ___.", "albinuță", "Egy kis méh: méhecske."]],
+    why: "Un és o után egyes szám áll. A <b>cățeluși</b> többes szám (kiskutyák), ezért fölösleges.", wr: "După „un” și „o” folosim singularul. <b>Cățeluși</b> este la plural." },
+  { l: "u3_tz", lvl: 2, extra: "gustos", items: [
+    ["Te ___ la ziua mea de naștere.", "invit", "Meghívlak a születésnapomra."],
+    ["Vino ___, la ora cinci!", "duminică", "Gyere vasárnap, öt órakor!"],
+    ["Te aștept cu ___, Codruț.", "drag", "Szeretettel várlak, Codruț."]],
+    why: "A <b>gustos</b> (ízletes) egyik mondatba sem illik.", wr: "Cuvântul <b>gustos</b> nu se potrivește în niciun enunț." },
+  { l: "u3_tz", lvl: 2, extra: "cățel", items: [
+    ["Copiii așteaptă ___ de vară.", "vacanța", "A gyerekek várják a nyári vakációt."],
+    ["Cumpărăm mere de la ___.", "piață", "A piacon veszünk almát."],
+    ["Am învățat o ___ nouă la română.", "lecție", "Új leckét tanultam románból."]],
+    why: "A <b>cățel</b> (kölyökkutya) egyik mondatba sem illik.", wr: "Cuvântul <b>cățel</b> nu se potrivește în niciun enunț." },
+  // ---- extra lesson Bevásárlás (images_ro/scenarios/bevasarlas.jpg)
+  { l: "extra", lvl: 1, t: "bevasarlas", extra: "listă", items: [
+    ["Iau pastile de la ___.", "farmacie", "A gyógyszertárban veszek tablettát."],
+    ["Iau trandafiri de la ___.", "florărie", "A virágüzletben veszek rózsát."],
+    ["Iau o carte cu povești de la ___.", "librărie", "A könyvesboltban veszek mesekönyvet."]],
+    why: "A <b>listă</b> (lista) egyik mondatba sem illik.", wr: "Cuvântul <b>listă</b> nu se potrivește în niciun enunț." },
+  { l: "extra", lvl: 2, t: "bevasarlas", extra: "intrare", items: [
+    ["Merele ___ patru lei.", "costă", "Az alma négy lejbe kerül."],
+    ["Mama ___ o listă de cumpărături.", "face", "Anya bevásárlólistát készít."],
+    ["Vânzătoarea ___ roșiile pe cântar.", "cântărește", "Az eladónő megméri a paradicsomot a mérlegen."]],
+    why: "Mindhárom mondatból az ige hiányzik. Az <b>intrare</b> (bejárat) nem ige.", wr: "În fiecare enunț lipsește un verb. <b>Intrare</b> nu este verb." },
+  { l: "extra", lvl: 2, t: "bevasarlas", extra: "casierițe", items: [
+    ["Pun laptele în ___.", "cărucior", "A tejet a bevásárlókocsiba teszem."],
+    ["La casă stăm la ___.", "rând", "A pénztárnál sorban állunk."],
+    ["Deschid o ___ de pește.", "conservă", "Kinyitok egy halkonzervet."]],
+    why: "A <b>casierițe</b> többes szám (pénztárosnők), egyik mondatba sem illik.", wr: "Cuvântul <b>casierițe</b> este la plural și nu se potrivește în niciun enunț." },
 ];
 
 // Short reading texts, like "Citește textul!" in the workbook. Questions are
@@ -4759,15 +5168,164 @@ const RO_TEXTS = [
       { tf: true, s: "Irina nu îl mai poate vedea pe Bobi.", h: "Irina többé nem láthatja Bobit.", ok: false,
         why: "„Poți veni <b>oricând</b> să te joci cu Bobi” = bármikor jöhetsz Bobival játszani.", wr: "În text scrie: „Poți veni <b>oricând</b> să te joci cu Bobi”" },
     ] },
+  // ---- III.1 ș: Cocoșelul și șarpele (textbook 44-46, workbook 36-38)
+  { l: "u3_sh", id: "cocoselul", title: "Cocoșelul și șarpele", lvl: 1,
+    text: "Un motan și un cocoșel locuiesc într-o casă, aproape de pădure. Într-o zi, motanul pleacă după hrană. Cocoșelul rămâne singur și iese din casă. Un șarpe îl vede. „Ce frumos ești, cocoșelule! Vino lângă mine!” Cocoșelul se apropie, iar șarpele îi prinde aripa. „Ajutor!”, strigă cocoșelul. Motanul aude strigătele, vine repede și își salvează prietenul. Șarpele pleacă supărat. Cei doi prieteni sunt bucuroși.",
+    hu: "Egy kandúr és egy kiskakas egy házban lakik, közel az erdőhöz. Egy nap a kandúr elmegy élelemért. A kiskakas egyedül marad, és kijön a házból. Egy kígyó meglátja. „Milyen szép vagy, kiskakas! Gyere ide mellém!” A kiskakas közelebb megy, a kígyó pedig elkapja a szárnyát. „Segítség!”, kiáltja a kiskakas. A kandúr meghallja a kiáltásokat, gyorsan odajön, és megmenti a barátját. A kígyó mérgesen elmegy. A két barát boldog.",
+    qs: [
+      { q: "Unde locuiesc motanul și cocoșelul?", h: "Hol lakik a kandúr és a kiskakas?", o: ["Aproape de pădure.", "În oraș.", "La mare."],
+        why: "„locuiesc într-o casă, <b>aproape de pădure</b>” = egy házban laknak, közel az erdőhöz.", wr: "În text scrie: „locuiesc într-o casă, <b>aproape de pădure</b>”" },
+      { tf: true, s: "Cocoșelul pleacă după hrană.", h: "A kiskakas elmegy élelemért.", ok: false,
+        why: "„<b>motanul</b> pleacă după hrană” = a kandúr megy el élelemért, nem a kiskakas.", wr: "În text scrie: „<b>motanul</b> pleacă după hrană”" },
+      { q: "Cine îl vede pe cocoșel?", h: "Ki látja meg a kiskakast?", o: ["Un șarpe.", "Un șoarece.", "Un iepure."],
+        why: "„<b>Un șarpe</b> îl vede.” = egy kígyó látja meg.", wr: "În text scrie: „<b>Un șarpe</b> îl vede.”" },
+      { q: "Ce prinde șarpele?", h: "Mit kap el a kígyó?", o: ["Aripa cocoșelului.", "Coada motanului.", "Hrana."],
+        why: "„șarpele îi prinde <b>aripa</b>” = a kígyó elkapja a szárnyát.", wr: "În text scrie: „șarpele îi prinde <b>aripa</b>”" },
+      { tf: true, s: "Motanul își salvează prietenul.", h: "A kandúr megmenti a barátját.", ok: true,
+        why: "„vine repede și <b>își salvează prietenul</b>” = gyorsan odajön, és megmenti a barátját.", wr: "În text scrie: „vine repede și <b>își salvează prietenul</b>”" },
+      { q: "Cum pleacă șarpele?", h: "Hogyan megy el a kígyó?", o: ["Supărat.", "Vesel.", "Bolnav."],
+        why: "„Șarpele pleacă <b>supărat</b>.” = a kígyó mérgesen megy el.", wr: "În text scrie: „Șarpele pleacă <b>supărat</b>.”" },
+      { tf: true, s: "La sfârșit, prietenii sunt triști.", h: "A végén a barátok szomorúak.", ok: false,
+        why: "„Cei doi prieteni sunt <b>bucuroși</b>.” = a két barát boldog.", wr: "În text scrie: „Cei doi prieteni sunt <b>bucuroși</b>.”" },
+    ] },
+  { l: "u3_sh", id: "stefan_gara", title: "Ștefan la gară", lvl: 2,
+    text: "Ștefan și bunicul așteaptă trenul la gară. Este ora șase. Trenul sosește la ora șapte. Ștefan are o șapcă roșie și un rucsac mare. Bunicul are un coș cu vișine și căpșuni. Ei călătoresc la oraș, la mătușa Anișoara. În tren, bunicul povestește despre un șarpe periculos. Ștefan ascultă atent și se sperie puțin. „În oraș nu sunt șerpi!”, spune bunicul și râde.",
+    hu: "Ștefan és a nagypapa a vonatot várja az állomáson. Hat óra van. A vonat hét órakor érkezik. Ștefannak piros sapkája és nagy hátizsákja van. A nagypapánál egy kosár meggy és eper van. A városba utaznak, Anișoara nénihez. A vonaton a nagypapa egy veszélyes kígyóról mesél. Ștefan figyelmesen hallgatja, és kicsit megijed. „A városban nincsenek kígyók!”, mondja a nagypapa, és nevet.",
+    qs: [
+      { q: "Ce așteaptă Ștefan și bunicul?", h: "Mit vár Ștefan és a nagypapa?", o: ["Trenul.", "Autobuzul.", "Avionul."],
+        why: "„Ștefan și bunicul așteaptă <b>trenul</b> la gară.” = a vonatot várják az állomáson.", wr: "În text scrie: „Ștefan și bunicul așteaptă <b>trenul</b> la gară.”" },
+      { tf: true, s: "Trenul sosește la ora șase.", h: "A vonat hat órakor érkezik.", ok: false,
+        why: "„Trenul sosește la ora <b>șapte</b>.” = hét órakor érkezik; hat óra most van.", wr: "În text scrie: „Trenul sosește la ora <b>șapte</b>.”" },
+      { q: "Ce are bunicul în coș?", h: "Mi van a nagypapa kosarában?", o: ["Vișine și căpșuni.", "Roșii și struguri.", "Șuncă și cașcaval."],
+        why: "„un coș cu <b>vișine și căpșuni</b>” = egy kosár meggy és eper.", wr: "În text scrie: „un coș cu <b>vișine și căpșuni</b>”" },
+      { tf: true, s: "Ștefan are o șapcă roșie.", h: "Ștefannak piros sapkája van.", ok: true,
+        why: "„Ștefan are o <b>șapcă roșie</b>” = Ștefannak piros sapkája van.", wr: "În text scrie: „Ștefan are o <b>șapcă roșie</b>”" },
+      { q: "La cine merg ei?", h: "Kihez mennek?", o: ["La mătușa Anișoara.", "La bunica.", "La poștaș."],
+        why: "„Ei călătoresc la oraș, la <b>mătușa Anișoara</b>.” = a városba utaznak, Anișoara nénihez.", wr: "În text scrie: „Ei călătoresc la oraș, la <b>mătușa Anișoara</b>.”" },
+      { q: "Despre ce povestește bunicul?", h: "Miről mesél a nagypapa?", o: ["Despre un șarpe.", "Despre un motan.", "Despre un șoarece."],
+        why: "„bunicul povestește despre <b>un șarpe periculos</b>” = a nagypapa egy veszélyes kígyóról mesél.", wr: "În text scrie: „bunicul povestește despre <b>un șarpe periculos</b>”" },
+      { tf: true, s: "În oraș sunt mulți șerpi.", h: "A városban sok kígyó van.", ok: false,
+        why: "„În oraș <b>nu sunt</b> șerpi!” = a városban nincsenek kígyók.", wr: "În text scrie: „În oraș <b>nu sunt</b> șerpi!”" },
+    ] },
+  { l: "u3_sh", id: "doua_animale", title: "Cocoșul și șarpele", lvl: 3,
+    text: "Cocoșul trăiește lângă casa omului. El are două aripi și pene colorate. Mănâncă boabe și cântă dimineața devreme. Șarpele este un animal sălbatic. El trăiește în pădure sau pe câmp. Are corpul lung și nu are picioare. Mănâncă șoareci și alte animale mici. Unii șerpi sunt periculoși. Dacă vezi un șarpe, nu te apropia de el și cheamă un adult!",
+    hu: "A kakas az ember háza mellett él. Két szárnya és színes tollai vannak. Magokat eszik, és kora reggel kukorékol. A kígyó vadállat. Az erdőben vagy a mezőn él. Hosszú teste van, és nincs lába. Egereket és más kis állatokat eszik. Néhány kígyó veszélyes. Ha kígyót látsz, ne menj közel hozzá, és hívj egy felnőttet!",
+    qs: [
+      { q: "Unde trăiește cocoșul?", h: "Hol él a kakas?", o: ["Lângă casa omului.", "În pădure.", "În apă."],
+        why: "„Cocoșul trăiește <b>lângă casa omului</b>.” = a kakas az ember háza mellett él.", wr: "În text scrie: „Cocoșul trăiește <b>lângă casa omului</b>.”" },
+      { q: "Ce mănâncă cocoșul?", h: "Mit eszik a kakas?", o: ["Boabe.", "Șoareci.", "Pește."],
+        why: "„Mănâncă <b>boabe</b> și cântă dimineața devreme.” = magokat eszik, és kora reggel kukorékol.", wr: "În text scrie: „Mănâncă <b>boabe</b> și cântă dimineața devreme.”" },
+      { tf: true, s: "Șarpele este un animal sălbatic.", h: "A kígyó vadállat.", ok: true,
+        why: "„Șarpele este un animal <b>sălbatic</b>.” = a kígyó vadállat.", wr: "În text scrie: „Șarpele este un animal <b>sălbatic</b>.”" },
+      { tf: true, s: "Șarpele are picioare scurte.", h: "A kígyónak rövid lábai vannak.", ok: false,
+        why: "„Are corpul lung și <b>nu are picioare</b>.” = hosszú teste van, és nincs lába.", wr: "În text scrie: „Are corpul lung și <b>nu are picioare</b>.”" },
+      { tf: true, s: "Toți șerpii sunt periculoși.", h: "Minden kígyó veszélyes.", ok: false,
+        why: "„<b>Unii</b> șerpi sunt periculoși.” = csak néhány kígyó veszélyes.", wr: "În text scrie: „<b>Unii</b> șerpi sunt periculoși.”" },
+      { q: "Ce faci dacă vezi un șarpe?", h: "Mit csinálsz, ha kígyót látsz?", o: ["Nu mă apropii de el.", "Mă joc cu el.", "Îl iau acasă."],
+        why: "„<b>nu te apropia de el</b> și cheamă un adult” = ne menj közel hozzá, és hívj egy felnőttet.", wr: "În text scrie: „<b>nu te apropia de el</b> și cheamă un adult”" },
+    ] },
+  // ---- III.2 ț: Invitația (textbook 47-49, workbook 39-41)
+  { l: "u3_tz", id: "invitatia", title: "Invitația", lvl: 1,
+    text: "Duminică, Codruț își sărbătorește ziua de naștere. El scrie invitații pentru prieteni. Petruț citește invitația lui: „Dragă Petruț, vino duminică la Castelul Jocurilor, la ora 17! Ne jucăm, dansăm și ne distrăm. Te aștept cu drag, Codruț.” Primesc invitații și Lucreția, Ancuța, Luminița, Laurențiu și Ionuț. Fetițele și băieții pregătesc cadouri interesante.",
+    hu: "Codruț vasárnap ünnepli a születésnapját. Meghívókat ír a barátainak. Petruț elolvassa a meghívóját: „Kedves Petruț, gyere vasárnap a Játékok Kastélyába, 17 órára! Játszunk, táncolunk és szórakozunk. Szeretettel várlak, Codruț.” Meghívót kap Lucreția, Ancuța, Luminița, Laurențiu és Ionuț is. A kislányok és a fiúk érdekes ajándékokat készítenek.",
+    qs: [
+      { q: "Cine scrie invitațiile?", h: "Ki írja a meghívókat?", o: ["Codruț.", "Petruț.", "Ionuț."],
+        why: "„<b>Codruț</b> își sărbătorește ziua de naștere. El scrie invitații” = Codruț születésnapja lesz, ő írja a meghívókat.", wr: "În text scrie: „<b>Codruț</b> își sărbătorește ziua de naștere. El scrie invitații”" },
+      { q: "Unde este petrecerea?", h: "Hol lesz a buli?", o: ["La Castelul Jocurilor.", "La școală.", "Acasă la Petruț."],
+        why: "„vino duminică la <b>Castelul Jocurilor</b>” = gyere vasárnap a Játékok Kastélyába.", wr: "În text scrie: „vino duminică la <b>Castelul Jocurilor</b>”" },
+      { q: "Când este ziua lui Codruț?", h: "Mikor van Codruț születésnapja?", o: ["Duminică.", "Sâmbătă.", "Joi."],
+        why: "„<b>Duminică</b>, Codruț își sărbătorește ziua de naștere.” = Codruț vasárnap ünnepli a születésnapját.", wr: "În text scrie: „<b>Duminică</b>, Codruț își sărbătorește ziua de naștere.”" },
+      { tf: true, s: "Petrecerea începe la ora 15.", h: "A buli 15 órakor kezdődik.", ok: false,
+        why: "„vino duminică la Castelul Jocurilor, la <b>ora 17</b>” = 17 órára kell jönni.", wr: "În text scrie: „vino duminică la Castelul Jocurilor, la <b>ora 17</b>”" },
+      { tf: true, s: "Codruț invită fetițe și băieți.", h: "Codruț kislányokat és fiúkat is meghív.", ok: true,
+        why: "„<b>Fetițele și băieții</b> pregătesc cadouri interesante.” = a kislányok és a fiúk is készülnek.", wr: "În text scrie: „<b>Fetițele și băieții</b> pregătesc cadouri interesante.”" },
+      { q: "Câte fetițe primesc invitații?", h: "Hány kislány kap meghívót?", o: ["Trei.", "Patru.", "Două."],
+        why: "„<b>Lucreția, Ancuța, Luminița</b>, Laurențiu și Ionuț” = három kislány: Lucreția, Ancuța és Luminița.", wr: "În text scrie: „<b>Lucreția, Ancuța, Luminița</b>, Laurențiu și Ionuț”" },
+      { q: "Ce pregătesc prietenii?", h: "Mit készítenek a barátok?", o: ["Cadouri.", "Biscuiți.", "Invitații."],
+        why: "„pregătesc <b>cadouri interesante</b>” = érdekes ajándékokat készítenek.", wr: "În text scrie: „pregătesc <b>cadouri interesante</b>”" },
+    ] },
+  { l: "u3_tz", id: "telefon", title: "La telefon", lvl: 2,
+    text: "Codruț o sună pe Tincuța. „Nu te-am văzut azi la școală”, spune băiatul. „Sunt bolnavă și am febră”, răspunde fetița. Codruț o invită la ziua lui, duminică, la ora 17. Tincuța este bucuroasă. „Mulțumesc! Vin dacă mă simt mai bine.” Ea bea ceai cald și doarme mult. Duminică, Tincuța este sănătoasă. Ea îi aduce lui Codruț un ursuleț de pluș.",
+    hu: "Codruț felhívja Tincuțát. „Nem láttalak ma az iskolában”, mondja a fiú. „Beteg vagyok és lázas”, feleli a kislány. Codruț meghívja a születésnapjára, vasárnap 17 órára. Tincuța boldog. „Köszönöm! Megyek, ha jobban leszek.” Meleg teát iszik, és sokat alszik. Vasárnap Tincuța már egészséges. Egy plüssmacit visz Codruțnak.",
+    qs: [
+      { q: "Pe cine sună Codruț?", h: "Kit hív fel Codruț?", o: ["Pe Tincuța.", "Pe Ancuța.", "Pe Petruț."],
+        why: "„Codruț o sună <b>pe Tincuța</b>.” = Codruț Tincuțát hívja fel.", wr: "În text scrie: „Codruț o sună <b>pe Tincuța</b>.”" },
+      { q: "De ce nu a fost Tincuța la școală?", h: "Miért nem volt Tincuța iskolában?", o: ["Este bolnavă.", "Este în vacanță.", "Este la piață."],
+        why: "„Sunt <b>bolnavă</b> și am febră” = beteg vagyok és lázas.", wr: "În text scrie: „Sunt <b>bolnavă</b> și am febră”" },
+      { tf: true, s: "Tincuța este supărată pe Codruț.", h: "Tincuța haragszik Codruțra.", ok: false,
+        why: "„Tincuța este <b>bucuroasă</b>.” = Tincuța boldog, mert meghívták.", wr: "În text scrie: „Tincuța este <b>bucuroasă</b>.”" },
+      { q: "Când vine Tincuța la petrecere?", h: "Mikor megy el Tincuța a bulira?", o: ["Dacă se simte mai bine.", "Dacă plouă.", "Dacă primește un cadou."],
+        why: "„Vin <b>dacă mă simt mai bine</b>.” = megyek, ha jobban leszek.", wr: "În text scrie: „Vin <b>dacă mă simt mai bine</b>.”" },
+      { tf: true, s: "Tincuța bea ceai cald.", h: "Tincuța meleg teát iszik.", ok: true,
+        why: "„Ea bea <b>ceai cald</b> și doarme mult.” = meleg teát iszik, és sokat alszik.", wr: "În text scrie: „Ea bea <b>ceai cald</b> și doarme mult.”" },
+      { q: "Ce cadou aduce Tincuța?", h: "Milyen ajándékot visz Tincuța?", o: ["Un ursuleț de pluș.", "O mașinuță.", "Un căluț de lemn."],
+        why: "„Ea îi aduce lui Codruț <b>un ursuleț de pluș</b>.” = egy plüssmacit visz Codruțnak.", wr: "În text scrie: „Ea îi aduce lui Codruț <b>un ursuleț de pluș</b>.”" },
+    ] },
+  { l: "u3_tz", id: "petrecerea", title: "La mulți ani, Codruț!", lvl: 3,
+    text: "Invitații au sosit la Castelul Jocurilor cu baloane și cadouri. Luminița i-a adus lui Codruț o carte cu animale. Ancuța i-a dat un tricou verde, iar Petruț o minge nouă. Tortul avea frișcă și nouă lumânări. Codruț s-a gândit la o dorință și a stins lumânările. Apoi copiii s-au jucat și au dansat. Ionuț a mâncat trei bucăți de tort! Seara, Codruț a spus: „Vă mulțumesc! A fost cea mai frumoasă zi.”",
+    hu: "A vendégek léggömbökkel és ajándékokkal érkeztek a Játékok Kastélyába. Luminița egy állatos könyvet hozott Codruțnak. Ancuța egy zöld pólót adott neki, Petruț pedig egy új labdát. A tortán tejszínhab és kilenc gyertya volt. Codruț kívánt valamit, és elfújta a gyertyákat. Aztán a gyerekek játszottak és táncoltak. Ionuț három szelet tortát evett! Este Codruț azt mondta: „Köszönöm nektek! Ez volt a legszebb nap.”",
+    qs: [
+      { q: "Ce a adus Luminița?", h: "Mit hozott Luminița?", o: ["O carte cu animale.", "O minge nouă.", "Un tricou verde."],
+        why: "„Luminița i-a adus lui Codruț <b>o carte cu animale</b>.” = Luminița egy állatos könyvet hozott.", wr: "În text scrie: „Luminița i-a adus lui Codruț <b>o carte cu animale</b>.”" },
+      { q: "Cine i-a dat un tricou verde?", h: "Ki adott neki zöld pólót?", o: ["Ancuța.", "Luminița.", "Petruț."],
+        why: "„<b>Ancuța</b> i-a dat un tricou verde” = Ancuța adott neki zöld pólót.", wr: "În text scrie: „<b>Ancuța</b> i-a dat un tricou verde”" },
+      { q: "Câte lumânări erau pe tort?", h: "Hány gyertya volt a tortán?", o: ["Nouă.", "Șase.", "Șapte."],
+        why: "„Tortul avea frișcă și <b>nouă lumânări</b>.” = a tortán tejszínhab és kilenc gyertya volt.", wr: "În text scrie: „Tortul avea frișcă și <b>nouă lumânări</b>.”" },
+      { tf: true, s: "Tortul avea ciocolată.", h: "A torta csokoládés volt.", ok: false,
+        why: "„Tortul avea <b>frișcă</b>” = a tortán tejszínhab volt.", wr: "În text scrie: „Tortul avea <b>frișcă</b>”" },
+      { tf: true, s: "Ionuț a mâncat trei bucăți de tort.", h: "Ionuț három szelet tortát evett.", ok: true,
+        why: "„Ionuț a mâncat <b>trei bucăți</b> de tort!” = Ionuț három szelet tortát evett.", wr: "În text scrie: „Ionuț a mâncat <b>trei bucăți</b> de tort!”" },
+      { q: "Ce au făcut copiii după tort?", h: "Mit csináltak a gyerekek a torta után?", o: ["S-au jucat și au dansat.", "Au plecat acasă.", "Au făcut curățenie."],
+        why: "„Apoi copiii <b>s-au jucat și au dansat</b>.” = aztán a gyerekek játszottak és táncoltak.", wr: "În text scrie: „Apoi copiii <b>s-au jucat și au dansat</b>.”" },
+      { tf: true, s: "Lui Codruț i-a plăcut ziua.", h: "Codruțnak tetszett ez a nap.", ok: true,
+        why: "„A fost <b>cea mai frumoasă zi</b>.” = ez volt a legszebb nap.", wr: "În text scrie: „A fost <b>cea mai frumoasă zi</b>.”" },
+    ] },
+  // ---- extra lesson Bevásárlás (images_ro/scenarios/bevasarlas.jpg)
+  { l: "extra", id: "la_piata", title: "La piață", lvl: 1, t: "bevasarlas",
+    text: "Sâmbătă, Ana și mama merg la piață. Mama are o listă și un sac mare. La tarabă sunt mere, roșii și struguri. „Cât costă roșiile?”, întreabă mama. „Șase lei kilogramul”, răspunde vânzătoarea. „Un kilogram, vă rog!” Vânzătoarea cântărește roșiile. Apoi Ana alege flori pentru bunica. Acasă, Ana și mama fac o salată.",
+    hu: "Szombaton Ana és anya a piacra megy. Anyánál lista és egy nagy szatyor van. A standon alma, paradicsom és szőlő van. „Mennyibe kerül a paradicsom?”, kérdezi anya. „Hat lej kilója”, feleli az eladónő. „Egy kilót kérek!” Az eladónő megméri a paradicsomot. Aztán Ana virágot választ a nagymamának. Otthon Ana és anya salátát készítenek.",
+    qs: [
+      { q: "Când merg la piață?", h: "Mikor mennek a piacra?", o: ["Sâmbătă.", "Duminică.", "Luni."],
+        why: "„<b>Sâmbătă</b>, Ana și mama merg la piață.” = szombaton mennek a piacra.", wr: "În text scrie: „<b>Sâmbătă</b>, Ana și mama merg la piață.”" },
+      { q: "Cât costă un kilogram de roșii?", h: "Mennyibe kerül egy kiló paradicsom?", o: ["Șase lei.", "Zece lei.", "Doi lei."],
+        why: "„<b>Șase lei</b> kilogramul” = hat lej kilója.", wr: "În text scrie: „<b>Șase lei</b> kilogramul”" },
+      { tf: true, s: "Mama cumpără două kilograme de roșii.", h: "Anya két kiló paradicsomot vesz.", ok: false,
+        why: "„<b>Un kilogram</b>, vă rog!” = anya egy kilót kér.", wr: "În text scrie: „<b>Un kilogram</b>, vă rog!”" },
+      { q: "Cine cântărește roșiile?", h: "Ki méri meg a paradicsomot?", o: ["Vânzătoarea.", "Mama.", "Ana."],
+        why: "„<b>Vânzătoarea</b> cântărește roșiile.” = az eladónő méri meg.", wr: "În text scrie: „<b>Vânzătoarea</b> cântărește roșiile.”" },
+      { tf: true, s: "Ana alege flori pentru bunica.", h: "Ana virágot választ a nagymamának.", ok: true,
+        why: "„Ana alege <b>flori pentru bunica</b>.” = Ana virágot választ a nagymamának.", wr: "În text scrie: „Ana alege <b>flori pentru bunica</b>.”" },
+      { q: "Ce fac ele acasă?", h: "Mit készítenek otthon?", o: ["O salată.", "O prăjitură.", "O supă."],
+        why: "„Acasă, Ana și mama fac <b>o salată</b>.” = otthon salátát készítenek.", wr: "În text scrie: „Acasă, Ana și mama fac <b>o salată</b>.”" },
+    ] },
+  { l: "extra", id: "la_magazin", title: "La magazinul alimentar", lvl: 2, t: "bevasarlas",
+    text: "Tata și Radu merg la magazinul alimentar. Radu împinge căruciorul. Ei iau lapte, pâine și o conservă de pește. Radu vede ciocolata pe raft. „Tată, luăm și ciocolată?” „Nu este pe listă, dar luăm una mică”, spune tata. La casă, ei stau la rând. Casierița spune: „Asta face treizeci de lei.” Tata plătește și pune totul în sac. La ieșire, Radu râde: „Am uitat lista în cărucior!”",
+    hu: "Apa és Radu az élelmiszerüzletbe megy. Radu tolja a bevásárlókocsit. Tejet, kenyeret és egy halkonzervet vesznek. Radu meglátja a csokoládét a polcon. „Apa, veszünk csokoládét is?” „Nincs a listán, de veszünk egy kicsit”, mondja apa. A pénztárnál sorban állnak. A pénztárosnő azt mondja: „Ez harminc lej lesz.” Apa fizet, és mindent a szatyorba tesz. A kijáratnál Radu nevet: „A kocsiban felejtettem a listát!”",
+    qs: [
+      { q: "Cine împinge căruciorul?", h: "Ki tolja a bevásárlókocsit?", o: ["Radu.", "Tata.", "Casierița."],
+        why: "„<b>Radu</b> împinge căruciorul.” = Radu tolja a kocsit.", wr: "În text scrie: „<b>Radu</b> împinge căruciorul.”" },
+      { q: "Ce conservă cumpără ei?", h: "Milyen konzervet vesznek?", o: ["De pește.", "De roșii.", "De fructe."],
+        why: "„o conservă <b>de pește</b>” = egy halkonzervet.", wr: "În text scrie: „o conservă <b>de pește</b>”" },
+      { tf: true, s: "Ciocolata este pe listă.", h: "A csokoládé rajta van a listán.", ok: false,
+        why: "„<b>Nu este pe listă</b>, dar luăm una mică” = nincs a listán, de vesznek egy kicsit.", wr: "În text scrie: „<b>Nu este pe listă</b>, dar luăm una mică”" },
+      { q: "Unde stau ei la rând?", h: "Hol állnak sorban?", o: ["La casă.", "La intrare.", "La brutărie."],
+        why: "„<b>La casă</b>, ei stau la rând.” = a pénztárnál állnak sorban.", wr: "În text scrie: „<b>La casă</b>, ei stau la rând.”" },
+      { q: "Cât plătește tata?", h: "Mennyit fizet apa?", o: ["Treizeci de lei.", "Trei lei.", "Douăzeci de lei."],
+        why: "„Asta face <b>treizeci de lei</b>.” = ez harminc lej lesz.", wr: "În text scrie: „Asta face <b>treizeci de lei</b>.”" },
+      { q: "Ce a uitat Radu în cărucior?", h: "Mit felejtett Radu a kocsiban?", o: ["Lista.", "Ciocolata.", "Sacul."],
+        why: "„Am uitat <b>lista</b> în cărucior!” = a kocsiban felejtettem a listát.", wr: "În text scrie: „Am uitat <b>lista</b> în cărucior!”" },
+      { tf: true, s: "Tata pune totul în sac.", h: "Apa mindent a szatyorba tesz.", ok: true,
+        why: "„Tata plătește și <b>pune totul în sac</b>.” = apa fizet, és mindent a szatyorba tesz.", wr: "În text scrie: „Tata plătește și <b>pune totul în sac</b>.”" },
+    ] },
 ];
 
 // The letters and letter groups the workbook drills, with the mistakes a
 // Hungarian speaker tends to make for each, and why the right one is right.
-const RO_SPOTS = ['ea', 'oa', 'ia', 'ie', 'uă', 'ch', 'gh', 'ă', 'â', 'î', 'ș', 'ț', 'j', 's'];
+const RO_SPOTS = ['ea', 'oa', 'ia', 'ie', 'uă', 'ch', 'gh', 'ă', 'â', 'î', 'ș', 'ț', 'j', 's', 't'];   // 't' only in a lesson that teaches it
 const RO_CONFUSE = {
   ea: ['e', 'a'], oa: ['o', 'ua'], ia: ['ea', 'a'], ie: ['ia', 'e'], ch: ['k', 'c'], gh: ['gy', 'g'],
   'ă': ['a', 'e'], 'â': ['î', 'a'], 'î': ['â', 'i'], 'ș': ['s', 'sz'], 'ț': ['t', 'c'], s: ['ș', 'sz'],
-  'uă': ['ua', 'ă'], j: ['zs', 'g'],
+  'uă': ['ua', 'ă'], j: ['zs', 'g'], t: ['ț', 'ty'],
 };
 const RO_TIPS = {
   'ă': "Az <b>ă</b> tompa hang, a magyar „ö” és „a” között van. Gyakran a szó végén áll: casă, pară.",
@@ -4784,6 +5342,7 @@ const RO_TIPS = {
   gh: "A <b>gh</b> az e és az i előtt <b>g</b>-nek hangzik: <b>gh</b>e-te = „gete”.",
   'uă': "Az <b>uă</b> a szó végén áll, és ă-val írjuk: do-<b>uă</b>, no-<b>uă</b>, plo-<b>uă</b>, o-<b>uă</b>.",
   j: "A román <b>j</b> úgy hangzik, mint a magyar <b>zs</b>: <b>j</b>oc = „zsok”, pi<b>j</b>ama = „pizsama”.",
+  t: "Itt sima <b>t</b> van, vessző nélkül, mint a magyar t. A vesszős <b>ț</b> magyar <b>c</b>-nek hangzik.",
 };
 // the same rules the way a Romanian teacher would put them, for "Csak románul"
 const RO_TIPS_RO = {
@@ -4801,6 +5360,7 @@ const RO_TIPS_RO = {
   gh: "Înainte de e și i, sunetul „g” tare se scrie <b>gh</b>: <b>gh</b>e-te, <b>gh</b>ioz-dan.",
   'uă': "La sfârșitul cuvântului scriem <b>uă</b>, cu ă: do-<b>uă</b>, no-<b>uă</b>, plo-<b>uă</b>, o-<b>uă</b>.",
   j: "Sunetul <b>j</b> se scrie cu litera j: <b>j</b>oc, pi<b>j</b>ama, vră<b>j</b>itoare.",
+  t: "Aici scriem <b>t</b>, fără virgulă: tort, tren.",
 };
 
 const RO_MODES = {
@@ -5037,7 +5597,7 @@ function renderRoHome() {
     card(null, "\u{1F310}", taught ? 'Összes eddigi szó' : 'Összes szó', `${allWords} szó`) +
     (missed ? card('miss', "\u{1F501}", 'Hibáim', `${missed} szó gyakorlásra`) : '');
 
-  // the two lessons from the scenario pictures, which are not part of the book
+  // the lessons from the scenario pictures, which are not part of the book
   const extras = Object.entries(RO_WORDS).filter(([, cat]) => cat.lesson);
   document.getElementById('roLessons').innerHTML = extras.map(([key, cat]) =>
     card(key, cat.emoji, cat.name, `${cat.ro}, ${cat.words.length} szó, ${items(it => it.t === key)} feladat`)).join('');
@@ -5298,7 +5858,8 @@ function renderRoPic() {
 // pictures that name one clear thing: no phrases, verbs, qualities, colours, days or instruction words
 // words whose picture only makes sense next to the word: actions, ideas, and people a drawing cannot tell apart
 const RO_NOT_DRAWABLE = new Set(["mama", "tata", "salut", "matematică", "copil", "scriitor", "surpriză", "mulțumesc", "vorbește", "nume", "prenume", "vârstă",
-  "tânăr", "bătrân", "stropește", "adoarme", "doarme", "visează", "sforăie"]);
+  "tânăr", "bătrân", "stropește", "adoarme", "doarme", "visează", "sforăie",
+  "ajutor", "febră", "invitație", "șine", "păpușă", "șampon", "curățenie", "măcelar", "magazine", "mercerie", "coafură", "difuzor", "cântărește", "șah"]);
 function roPicWritePool() {
   const skip = new Set(['culori', 'insusiri', 'actiuni', 'exercitii', 'zile'].flatMap(k => RO_WORDS[k].words));
   const ok = w => w.pic && !w.ro.includes(' ') && !skip.has(w) && !RO_NOT_DRAWABLE.has(w.ro);
@@ -5383,7 +5944,7 @@ function roLetterPool(level) {
 function roSpots(word, level) {
   const spots = [];
   for (let i = 0; i < word.length; ) {
-    const t = RO_SPOTS.find(t => word.startsWith(t, i) && (t !== 's' || level > 1 || (roFocus() || []).includes('s')));
+    const t = RO_SPOTS.find(t => word.startsWith(t, i) && (t !== 's' || level > 1 || (roFocus() || []).includes('s')) && (t !== 't' || (roFocus() || []).includes('t')));
     if (t) { spots.push({ i, t }); i += t.length; } else i++;
   }
   return spots;
@@ -6008,7 +6569,7 @@ const RO_EVAL_ORDER_MIN = 4, RO_EVAL_ORDER_MAX = 6;   // words in a Felmérő se
 let roNameSet = null;
 function roNames() {
   if (roNameSet) return roNameSet;
-  roNameSet = new Set(["Eduard", "Julieta", "Simona", "Jenica", "Silvia", "Claudiu", "Mădălina", "Călin", "Ionel", "Irinel", "Sorin", "Sandu", "Oana", "Croco", "Miau-Miau"]);
+  roNameSet = new Set(["Eduard", "Julieta", "Simona", "Jenica", "Silvia", "Claudiu", "Mădălina", "Călin", "Ionel", "Irinel", "Sorin", "Sandu", "Oana", "Croco", "Miau-Miau", "Nicușor", "Ștefania", "Petrișor"]);
   const texts = [...RO_ORDER.map(x => x.s), ...RO_FILL.map(x => x.s), ...RO_DIALOG.flatMap(x => [x.q, x.a]), ...RO_TEXTS.map(x => x.text)];
   for (const t of texts) for (const sen of t.split(/[.!?…]+\s*|[„”]/))
     for (const w of sen.trim().split(/\s+/).slice(1)) { const x = w.replace(/[^\p{L}-]/gu, ''); if (/^\p{Lu}/u.test(x)) roNameSet.add(x); }
