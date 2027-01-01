@@ -5503,9 +5503,12 @@ function roPool() { return [...roScope().words]; }
 // round never feels repeated. This is the "reinforce what you got wrong" loop.
 // While a test is put together, words it already asks (roUsed) come last.
 let roUsed = null;
+// A Dolgozat draws purely at random: while it is put together (roRandom), mistakes, unlearned words,
+// the level and the least-read story get no preference. Practice and the Felmérő keep theirs.
+let roRandom = false;
 function pickWords(pool, n) {
   return shuffle(pool
-    .map(w => ({ w, s: (roUsed && roUsed.has(w.ro) ? -1000 : 0) + (ro.miss[w.ro] || 0) * 3 + (ro.wordsLearned.has(w.ro) ? 0 : 1.5) + Math.random() * 2.5 }))
+    .map(w => ({ w, s: (roUsed && roUsed.has(w.ro) ? -1000 : 0) + (roRandom ? 0 : (ro.miss[w.ro] || 0) * 3 + (ro.wordsLearned.has(w.ro) ? 0 : 1.5)) + Math.random() * 2.5 }))
     .sort((a, b) => b.s - a.s)
     .slice(0, n)
     .map(x => x.w));
@@ -5527,7 +5530,7 @@ function pickItems(list, level, n) {
     }
   }
   return shuffle(pool
-    .map(it => ({ it, s: ((it.lvl || 1) === level ? 1.5 : 0) + Math.random() * 2 }))
+    .map(it => ({ it, s: (!roRandom && (it.lvl || 1) === level ? 1.5 : 0) + Math.random() * 2 }))
     .sort((a, b) => b.s - a.s)
     .slice(0, n)
     .map(x => x.it));
@@ -6315,7 +6318,7 @@ function roPickText(level) {
   if (sc.strict && !own.length) return [];          // a lesson without a reading text has no Olvasás
   const pool = sc.strict ? own : RO_TEXTS.filter(t => t.lvl <= level);
   const score = t => (ro.readDone[t.id] || 0) * 10 - (sc.has && sc.has(t) ? 5 : 0) - (t.lvl === level ? 2 : 0) + Math.random();
-  const tx = pool.sort((a, b) => score(a) - score(b))[0];
+  const tx = roRandom ? shuffle(pool)[0] : pool.sort((a, b) => score(a) - score(b))[0];
   return tx.qs.map(q => ({ ...q, text: tx }));
 }
 
@@ -6627,9 +6630,10 @@ function startRoTest() {
   const first = ['picwrite', 'letters', 'split', 'pic', 'listen', 'write', 'syllables', 'colors', 'match'];
   const modes = Object.keys(RO_MODES), picked = {};
   roUsed = new Set();
+  roRandom = true;
   try {
     for (const mode of [...first, ...modes.filter(m => !first.includes(m))]) picked[mode] = roTestPick(mode);
-  } finally { roUsed = null; }
+  } finally { roUsed = null; roRandom = false; }
   roStartTest(modes.flatMap(mode => picked[mode].map(items => ({ mode, items }))), null);
 }
 function roStartTest(exercises, kind) {

@@ -298,7 +298,9 @@ leaderboards (Romanian rounds are always untimed: they are for learning, with ex
   exercise, and beside a lesson's best score.
 - **Dialogue meaning groups**: `RO_DIALOG` items that ask the same thing (`Cum te numești?` /
   `Cum te cheamă?`) share a `k`, and are never offered as each other's wrong options.
-- **Dolgozat (test)**: `startRoTest()` asks 27 questions covering every `RO_MODES` type:
+- **Dolgozat (test)**: the draw is **purely random on purpose** (`roRandom`): missed or unlearned words, the
+  current level and the least-read story get no preference, unlike practice and the Felmérő. The level still caps the
+  difficulty of sentence items. `startRoTest()` asks 27 questions covering every `RO_MODES` type:
   `RO_TEST_COUNT` says how many of each (unlisted types get one). `roTestPick()` takes that many different
   random items, or the whole board for `board` modes, from `roScope()` (a lesson with too little material
   gets fewer; the Olvasás questions share one story), and splits exactly 100 points over them (`roTestPoints()`). The exercises are the
